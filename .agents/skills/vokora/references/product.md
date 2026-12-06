@@ -24,6 +24,8 @@ Persönliche Standards gelten für neue Kartensätze. Jeder Kartensatz speichert
 
 ## Einstieg und Konten
 
+Sammlungskacheln besitzen ein Drei-Punkte-Menü zum Umbenennen, Verschieben und Löschen. „Anordnen“ unterstützt mehrere Ordner/Kartensätze gemeinsam, Zielordnersuche und manuelle Reihenfolge unter Geschwistern. Ein verschobener Ordner behält seine Hierarchie, Kartenkennungen und Sitzungen. Eigene Unterordner sind als Ziel gesperrt; Namenskonflikte werden vor dem Speichern gemeldet. Export eines Kartensatzes ist in seinen Einstellungen zu finden.
+
 Startseite: begonnene Sitzungen zum Fortsetzen, eigene Flows, Zugang zur Ordnersammlung. Kein Statistik-Dashboard. Kartensatzseite: Titel/Anzahl, direkte Modusknöpfe und Testknopf, zentrale Einstellungen, Kartenliste und Bearbeitungs-/Importaktionen. Gestaltung siehe `design.md`.
 
 Erstinstallation erstellt ein Admin-Konto, das selbst normal lernen kann. Weitere Konten erstellt ausschließlich der Admin; keine öffentliche Registrierung. Normale Login-Seite mit Benutzername/Passwort und Passwortmanager-Unterstützung, kein HTTP-Basic-Auth-Popup. Admin verwaltet Konten und Server-Backups über die Oberfläche, private Inhalte erscheinen nicht automatisch in seiner Lernbibliothek. Passwortzurücksetzung über Admin ist geplant; kein notwendiger Mailserver.

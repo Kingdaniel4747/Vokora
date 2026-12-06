@@ -35,9 +35,9 @@ Die Tabelle beschreibt die Herkunft aus Quenti. Verbindliche aktuelle Tokenwerte
 
 ## Ansichten
 
-- **Start:** Fortsetzen, Flows, Sammlung gemäß `product.md`; Quenti-artige Kacheln. Kein Statistik-/Streak-Dashboard.
-- **Ordner:** Pfadnavigation, Unterordner und Kartensätze, Aktionen zum Erstellen und Auswählen mehrerer Quellen.
-- **Kartensatz:** Pfad, Titel, Anzahl, zentraler Einstellungsknopf, Direktstart für Karteikarten/Schreiben/Multiple Choice/Test, darunter zweispaltige Kartenliste. Bearbeiten/Importieren/Exportieren ohne überflüssige Einrichtungsschritte.
+- **Start:** Nur „Hallo Name“, „Weiter, wo du warst“ und „Deine Sammlung“. Keine Eyebrows wie „Dein Lernraum“, Motivationssätze oder Untertitel „Deine offenen Runden“. Flows sind unterhalb der Sammlung vorgesehen, aber noch nicht implementiert.
+- **Sammlung/Ordner:** Titel „Deine Sammlung“ bzw. Ordnername, darunter „In diesem Ordner“ mit Anzahl. Kompakte Symbolleiste für Suche, Import, neuen Ordner, Anordnen und neuen Kartensatz. Lupe öffnet und fokussiert das Suchfeld. Kacheln zeigen ein Drei-Punkte-Menü für Umbenennen, Verschieben und Löschen. Keine losgelösten Ordneraktionen am Seitenende. Anordnen erlaubt Mehrfachauswahl, gemeinsames Verschieben und Reihenfolgeänderung innerhalb der Ordner-/Kartensatzgruppe.
+- **Kartensatz:** Pfad, Titel, Anzahl, oben ausschließlich Einstellungen; Exportieren innerhalb dieses Dialogs. Name und Zielordner bleiben dort bearbeitbar. Direktstart für Karteikarten/Schreiben/Multiple Choice/Test, darunter Kartenliste mit Importieren, Karte hinzufügen und Speichern.
 - **Lernen:** große zentrale Arbeitsfläche. Desktop Moduszugänge neben/über Karte im Stil der Vorlage; mobil platzsparend und ohne horizontales Scrollen. Genauen Aufbau noch mit Nutzer prüfen.
 - **Schreiben:** Eingabe, danach Lösung oberhalb eigener Eingabe; präzise Zeichenmarkierungen und unten „Falsch“/„Richtig“.
 - **Multiple Choice:** vier gut erreichbare Antwortflächen mit klaren Zuständen, stilistisch an Quenti orientiert.
@@ -45,6 +45,8 @@ Die Tabelle beschreibt die Herkunft aus Quenti. Verbindliche aktuelle Tokenwerte
 - **Einstellungen/Import/Backups:** dieselben Schriften, Flächen, Formfelder, Knöpfe, Abstände und Dialogmuster wie im Rest der App.
 
 ## Mobile und Feedback
+
+Texte kurz und einheitlich halten. Keine Werbesprüche oder zusätzlichen erklärenden Absätze bei eindeutigen Aktionen. Funktionale Hinweise zu Fehlern, Datenverlust, Speicherung oder unklaren Einstellungen bleiben. Symbolknöpfe bekommen eindeutige zugängliche Namen und Tooltips. Die Sammlungs-Werkzeugleiste steht immer oben rechts auf Höhe der Begrüßung beziehungsweise des Seitentitels, nicht neben dem unteren Sammlungsabschnitt. Die bestehende Fußleiste bleibt.
 
 Android und iPhone sind vollwertige Zielgeräte. Bedienelemente bei schmalen Ansichten sinnvoll stapeln, ausreichende Tippflächen, Bildschirmtastatur berücksichtigen und lange Wörter umbrechen. Primäre Aktionen erreichbar halten; nicht einfach Desktop verkleinern. Neue Mobile-Muster zuerst als Vorschlag kennzeichnen, dann verbindlich hier festhalten.
 

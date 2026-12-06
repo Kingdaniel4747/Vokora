@@ -5,7 +5,7 @@ import {
   IconCloudOff, IconDownload, IconEdit, IconFileImport, IconFolder, IconFolderPlus,
   IconHome, IconLoader2, IconLogout, IconMoon, IconPlus, IconSearch, IconSettings,
   IconSparkles, IconSun, IconTrash, IconUser, IconUsers, IconX, IconWriting,
-  IconListCheck, IconDots, IconRotateClockwise, IconPlayerPlay, IconDeviceFloppy,
+  IconListCheck, IconDots, IconRotateClockwise, IconPlayerPlay, IconDeviceFloppy, IconArrowsMove,
 } from '@tabler/icons-react';
 
 export const I = {
@@ -17,7 +17,7 @@ export const I = {
   logout: IconLogout, moon: IconMoon, plus: IconPlus, search: IconSearch,
   settings: IconSettings, sparkles: IconSparkles, sun: IconSun, trash: IconTrash,
   user: IconUser, users: IconUsers, x: IconX, write: IconWriting, test: IconListCheck,
-  dots: IconDots, restart: IconRotateClockwise, play: IconPlayerPlay, save: IconDeviceFloppy,
+  dots: IconDots, restart: IconRotateClockwise, play: IconPlayerPlay, save: IconDeviceFloppy, move: IconArrowsMove,
 };
 export function Icon({ name, size = 20, ...props }) { const Component = I[name] || I.cards; return <Component size={size} stroke={1.7} aria-hidden="true" {...props} />; }
 export const modes = [
@@ -31,7 +31,7 @@ export function Brand() { return <span className="brand"><img src="/icon.svg" wi
 export function Button({ icon, children, variant = 'secondary', className = '', loading, ...props }) {
   return <button className={`button ${variant} ${className}`} {...props} disabled={props.disabled || loading}>{(icon || loading) && <Icon name={loading ? 'loader' : icon} className={loading ? 'spin' : ''} />}{children}</button>;
 }
-export function IconButton({ icon, label, ...props }) { return <button type="button" className="icon-button" aria-label={label} title={label} {...props}><Icon name={icon} /></button>; }
+export function IconButton({ icon, label, className = '', ...props }) { return <button type="button" className={`icon-button ${className}`} aria-label={label} title={label} {...props}><Icon name={icon} /></button>; }
 export function Modal({ title, children, onClose, wide = false }) {
   const ref = useRef(null), previousFocus = useRef(document.activeElement);
   useEffect(() => {
@@ -52,6 +52,6 @@ export function SettingsFields({ value, onChange }) {
   </div>;
 }
 export function ModeButtons({ onStart, sessions = [], compact = false }) {
-  return <div className={`mode-grid ${compact ? 'compact' : ''}`}>{modes.map(mode => <button key={mode.id} className={`mode-button mode-${mode.id}`} onClick={() => onStart(mode.id)}><span className="mode-icon"><Icon name={mode.icon} size={23} /></span><span><strong>{mode.label}</strong><small>{sessions.some(session => session.state.mode === mode.id) ? 'Sitzung fortsetzen' : mode.description}</small></span><Icon name="chevron" size={17} /></button>)}</div>;
+  return <div className={`mode-grid ${compact ? 'compact' : ''}`}>{modes.map(mode => <button key={mode.id} className={`mode-button mode-${mode.id}`} onClick={() => onStart(mode.id)}><span className="mode-icon"><Icon name={mode.icon} size={23} /></span><span><strong>{mode.label}</strong>{sessions.some(session => session.state.mode === mode.id) && <small>Fortsetzen</small>}</span><Icon name="chevron" size={17} /></button>)}</div>;
 }
 export function Notice({ children, error = false }) { return <div className={`notice ${error ? 'error' : ''}`} role={error ? 'alert' : 'status'}><Icon name={error ? 'offline' : 'saved'} size={18} /><span>{children}</span></div>; }

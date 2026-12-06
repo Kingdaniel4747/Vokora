@@ -18,6 +18,8 @@ Sammlung wird je Konto als versioniertes Dokument gespeichert, Sitzungen separat
 
 ## Tests und Betrieb
 
+[shared/collection.js](../../../../shared/collection.js) bündelt Verschieben, Pfade und Geschwisterreihenfolge; [tests/collection.test.mjs](../../../../tests/collection.test.mjs) prüft den Erhalt der Hierarchie und Karten, Mehrfachauswahl, Zyklen und Namenskonflikte. Kachelmenüs und Zielordnerwahl stehen in [src/CollectionActions.jsx](../../../../src/CollectionActions.jsx).
+
 [tests/learning.test.mjs](../../../../tests/learning.test.mjs) prüft sichtbares Lernverhalten, Import und Zeichenvergleich. [tests/api.test.mjs](../../../../tests/api.test.mjs) prüft die HTTP-Grenze einschließlich Kontotrennung, Konflikten, Testabgabe und Serverneustart; echte temporäre SQLite statt Datenbank-Mocks.
 
 [Dockerfile](../../../../Dockerfile) baut die Oberfläche und liefert einen Node-24-Container aus. Im Laufzeit-Image nur Server und fflate; Einstieg bereitet eingebundene Datenordner vor und startet die App anschließend als Benutzer `node`. [compose.local.yaml](../../../../compose.local.yaml) ermöglicht einen lokalen Build ohne veröffentlichtes Image. [compose.yaml](../../../../compose.yaml) bleibt für das spätere GHCR-Image.
