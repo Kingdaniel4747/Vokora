@@ -1,0 +1,51 @@
+# Designvertrag
+
+## Richtung und Verbindlichkeit
+
+Der Nutzer wünscht eine **enge visuelle Orientierung an Quenti**: Anordnung, Kacheln, Ansichten, Lernoberfläche und Icons. Unsere Produktlogik bleibt eigenständig. Kein freies Neudesign bei jedem Feature. App-Name Vokora; eigenes Logo noch offen. Quenti-Code wurde recherchiert, nicht importiert. Vor tatsächlicher Code-/Assetübernahme Herkunft und Lizenz dokumentieren; keine pauschale Übernahme sämtlicher Quenti-Funktionen.
+
+Bei jeder UI-Aufgabe diese Datei lesen. Bei Nutzerkorrekturen die betroffene Regel hier ersetzen, statt Varianten in einem Änderungsprotokoll zu stapeln. Vorhandene Komponenten erweitern. Ein neues wiederverwendbares Muster hier ergänzen, sobald es beschlossen wird. Status „geplant“ und „im Code vorhanden“ auseinanderhalten; derzeit alles geplant.
+
+## Verifizierte Vorlage
+
+Geprüft am 2026-12-06: Website, eingebettete App-Vorschau, Live-Login und öffentliche Komponenten. Angemeldete Live-Ansichten ohne Konto nicht vollständig geprüft. Keine erfundenen Aussagen über deren mobile Bedienung.
+
+- [Quenti-Website](https://quenti.io/), [Repository](https://github.com/quenti-io/quenti).
+- [Designkonfiguration](https://github.com/quenti-io/quenti/blob/b8fa3527c662c6a059875a0add36389f447b7d47/packages/lib/chakra-theme.ts): Schriften, Farben, helle/dunkle Flächen, Rundungen.
+- [Kacheln](https://github.com/quenti-io/quenti/blob/b8fa3527c662c6a059875a0add36389f447b7d47/apps/next/src/components/generic-card.tsx): Rahmen, Schatten, Abstände, Hover.
+- [Ordnerkacheln](https://github.com/quenti-io/quenti/blob/b8fa3527c662c6a059875a0add36389f447b7d47/apps/next/src/components/folder-card.tsx), [Kartensatzkacheln](https://github.com/quenti-io/quenti/blob/b8fa3527c662c6a059875a0add36389f447b7d47/apps/next/src/components/study-set-card.tsx).
+- [Lernkarte](https://github.com/quenti-io/quenti/blob/b8fa3527c662c6a059875a0add36389f447b7d47/apps/next/src/components/flashcard.tsx), [Bedienleiste](https://github.com/quenti-io/quenti/blob/b8fa3527c662c6a059875a0add36389f447b7d47/apps/next/src/modules/flashcards/controls-bar.tsx).
+
+## Gestaltungsgrundlage
+
+| Element | Fortzuführende Regel |
+| --- | --- |
+| Schriften | Outfit für Überschriften und Lernbegriffe; Open Sans für normale Texte. Lokal ausliefern, keine Netzwerkpflicht beim Lernen. |
+| Heller Modus | Hellgrauer Seitenhintergrund, weiße Karten, dunkler Text, graue Nebeninformationen und Rahmen. |
+| Dunkler Modus | Dunkle neutrale Flächen, abgestufte Kartenflächen, heller Text. Quenti definiert u.a. #171923, #191D28 und #242C3A. |
+| Primärfarbe | App-Referenz Blau #1a5fff; Hover #4b83ff. Die blauviolette Marketingseite ist nicht die alleinige Farbquelle. |
+| Fortschritt | Schmaler Balken; Quenti-Referenz Orange #ffa54c. Bedeutung/Zähler aus `learning.md`, nicht Quentis Zählweise übernehmen. |
+| Icons | Tabler Icons, konsistente Strichstärke/Größe. Icons mit Text bei wichtigen Aktionen; rein ikonische Knöpfe verständlich benennen. |
+| Sammlungskacheln | Referenz: ca. 8px Rundung, 2px feiner Rahmen, 20px Innenabstand, Schatten, klarer Titel und Anzahl, kleines Menü. Hover/Fokus dezent hervorheben; Referenz hebt 2px in 150ms an. |
+| Große Lernkarte | Referenz: ca. 12px Rundung, großer zentrierter Text, großzügiger Innenraum, klare Bedienknöpfe. Höhe responsiv statt pauschal 500px auf Handys. |
+| Zustände | Richtig/Falsch zusätzlich durch Text und Haken/Kreuz unterscheiden, nicht nur Farbe. Tastaturfokus sichtbar. |
+| Bewegung | Kurze, ruhige Übergänge; Karte per Tippen mit Umdrehanimation. Reduzierte Bewegung respektieren. |
+
+Diese Werte sind aus der Vorlage abgeleitete Planungswerte; bei späterer Token-/Komponentenimplementierung an einer zentralen Stelle im Code definieren und hier auf deren Pfad verweisen statt Werte dauerhaft zu duplizieren.
+
+## Ansichten
+
+- **Start:** Fortsetzen, Flows, Sammlung gemäß `product.md`; Quenti-artige Kacheln. Kein Statistik-/Streak-Dashboard.
+- **Ordner:** Pfadnavigation, Unterordner und Kartensätze, Aktionen zum Erstellen und Auswählen mehrerer Quellen.
+- **Kartensatz:** Pfad, Titel, Anzahl, zentraler Einstellungsknopf, Direktstart für Karteikarten/Schreiben/Multiple Choice/Test, darunter zweispaltige Kartenliste. Bearbeiten/Importieren/Exportieren ohne überflüssige Einrichtungsschritte.
+- **Lernen:** große zentrale Arbeitsfläche. Desktop Moduszugänge neben/über Karte im Stil der Vorlage; mobil platzsparend und ohne horizontales Scrollen. Genauen Aufbau noch mit Nutzer prüfen.
+- **Schreiben:** Eingabe, danach Lösung oberhalb eigener Eingabe; präzise Zeichenmarkierungen und unten „Falsch“/„Richtig“.
+- **Multiple Choice:** vier gut erreichbare Antwortflächen mit klaren Zuständen, stilistisch an Quenti orientiert.
+- **Test:** fokussierte Schreibfragen; nach Abgabe schlichte Ergebnisliste statt dauerhaftem Dashboard.
+- **Einstellungen/Import/Backups:** dieselben Schriften, Flächen, Formfelder, Knöpfe, Abstände und Dialogmuster wie im Rest der App.
+
+## Mobile und Feedback
+
+Android und iPhone sind vollwertige Zielgeräte. Bedienelemente bei schmalen Ansichten sinnvoll stapeln, ausreichende Tippflächen, Bildschirmtastatur berücksichtigen und lange Wörter umbrechen. Primäre Aktionen erreichbar halten; nicht einfach Desktop verkleinern. Neue Mobile-Muster zuerst als Vorschlag kennzeichnen, dann verbindlich hier festhalten.
+
+Fehler knapp mit konkretem Grund nahe Aktion beziehungsweise als Hinweis unten zeigen; Eingaben und Auswahl erhalten. Keine ungefragten Pop-ups oder pro Start wiederholten Einstellungen. Sync-/Offline-/Updatezustände dezent, aber verständlich anzeigen.

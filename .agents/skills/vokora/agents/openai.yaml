@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vokora"
+  short_description: "Vokoras Funktionen, Design und Kontext fortführen"
+  default_prompt: "Nutze $vokora, lies den Arbeitsstand und führe meine Aufgabe mit den passenden Projektreferenzen aus."

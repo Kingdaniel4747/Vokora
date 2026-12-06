@@ -1,0 +1,7 @@
+{
+  "cards": [
+    { "front": "la rue", "back": "die Straße" },
+    { "front": "aller", "back": "gehen, laufen" },
+    { "front": "la maison", "back": "das Haus" }
+  ]
+}

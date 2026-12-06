@@ -1,0 +1,29 @@
+# Betrieb, Updates und Sicherungen
+
+## Installation
+
+Ein selbst gehosteter Docker-Container und ein dauerhafter Datenordner. Eigene Domain via HTTPS. Nutzer sollen nur Compose und `.env` benötigen, keinen Quellcode-Klon und keinen lokalen Build. Veröffentlichtes Image per GitHub Actions/GHCR beziehen. Der vorbereitete Compose-Vertrag nutzt Port 8080 im Container, `/data` für dauerhafte Daten und `/backups` für den Sicherungsordner; Implementierung muss diesen Vertrag erfüllen oder dokumentiert anpassen.
+
+Compose/Env möglichst klein: Image, Port, Daten-/Backup-Pfade und Zeitzone. Netzwerk über normales Compose konfigurierbar. Falls der gewählte Stack weitere Secrets erfordert, minimal und nachvollziehbar ergänzen. Konten, Backups und sonstige Anwendungseinstellungen über Weboberfläche. Keine unnötigen zusätzlichen Datenbank-/Cache-Container. Datenbank/Framework noch nicht festgelegt.
+
+## Updates
+
+Admin zieht neues Image und erstellt Container neu. Alle Konten, Karten, Einstellungen und laufenden Sitzungen bleiben im dauerhaften Datenordner erhalten. Migrationen müssen bestehende Daten übernehmen. Keine Anwendung selbst aktualisierende Verwaltung in der ersten Version.
+
+Installierte PWA bleibt bestehen. Neue Oberfläche zentral vom Server ausliefern; bei offener alter Version „Update verfügbar“ anbieten, aktuellen Sitzungsstand speichern, dann neue Oberfläche aktivieren/neuladen. Kein Datenverlust durch Service-Worker-Cachewechsel. Offline zunächst gecachte Version; Versionsverträglichkeit bei späterem Sync berücksichtigen.
+
+## Vokabel-Backup
+
+Admin verwaltet automatische Sicherungen und manuelle Sicherung. Täglich, wöchentlich oder monatlich, mit frei gewähltem Zeitpunkt/Uhrzeit und Anzahl aufzubewahrender Sicherungen. Keine fest vorgeschriebene Uhrzeit; Nutzer muss Überschneidungen mit anderen Backups/Shutdowns/Updates vermeiden können. Neuester Erfolg und Fehler sichtbar. Älteste Sicherung erst entfernen, nachdem eine neue erfolgreich erstellt wurde. Zeitplan-Randfälle und Standardanzahl noch offen.
+
+Eine ZIP für die Instanz, darin getrennte Sammlungen je Benutzername. **Nur** Ordnerhierarchie, Kartensatznamen, Karteninhalt und Kartenreihenfolge. Keine Kontodaten/Passwörter, Einstellungen, Flows, Auswahlgedächtnisse, Sitzungen oder Lernhistorie. Dieses Backup ist bewusst keine vollständige Instanzsicherung. Normale Container-Updates erhalten diese zusätzlichen Daten dennoch über `/data`.
+
+Backup-Verzeichnis vom Admin als Volume auf gewünschte HDD/anderen Mount legen. Keine automatische Einrichtung externer Laufwerke oder Cloud-Sicherung. Personenbezogene Lerninhalte niemals ins Repository übernehmen.
+
+## Wiederherstellung
+
+Admin erstellt auf neuer Instanz Konten erneut. ZIP-Sammlungen automatisch anhand **eindeutiger Benutzernamen** bestehenden Konten zuordnen. Konten, die nicht existieren, überspringen und im Ergebnis nennen. Nutzer hat diese einfache Zuordnung ausdrücklich gewählt; keine verpflichtende manuelle Kontozuordnung.
+
+Ordnerpfad + Kartensatzname identifizieren den zu ersetzenden Kartensatz. Enthaltene Kartensätze vollständig auf Backup-Stand setzen, fehlende anlegen. Zusätzliche vorhandene Kartensätze unangetastet lassen. Später ergänzte Karten innerhalb eines ersetzten Kartensatzes gehen verloren. Beispiel: Backup enthält Französisch/7a und 7b; vorhandenes 8a bleibt bestehen, 7a und 7b werden ersetzt. Vor Anwendung Übersicht der Ersetzungen zeigen; keine ungefragte komplette Kontolöschung oder zusätzlicher Wiederherstellungsordner.
+
+Identität für Umbenennungen, doppelte Namen in demselben Ordner sowie Import-Sicherheit sind vor Implementierung zu konkretisieren. Backup-Schema versionieren, ZIP-Pfade prüfen, erst nach gültiger Prüfung atomar anwenden und Fehler verständlich melden.

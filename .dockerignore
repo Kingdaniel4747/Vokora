@@ -1,0 +1,15 @@
+.git
+.agents
+.github
+.env
+.env.*
+node_modules
+.next
+coverage
+data
+backups
+uploads
+work
+*.db
+*.sqlite*
+*.zip
