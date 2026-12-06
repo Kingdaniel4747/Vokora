@@ -5,7 +5,7 @@ import {
   IconCloudOff, IconDownload, IconEdit, IconFileImport, IconFolder, IconFolderPlus,
   IconHome, IconLoader2, IconLogout, IconMoon, IconPlus, IconSearch, IconSettings,
   IconSparkles, IconSun, IconTrash, IconUser, IconUsers, IconX, IconWriting,
-  IconListCheck, IconDots, IconRotateClockwise, IconPlayerPlay, IconDeviceFloppy, IconArrowsMove,
+  IconListCheck, IconDots, IconRotateClockwise, IconPlayerPlay, IconDeviceFloppy,
 } from '@tabler/icons-react';
 
 export const I = {
@@ -17,7 +17,7 @@ export const I = {
   logout: IconLogout, moon: IconMoon, plus: IconPlus, search: IconSearch,
   settings: IconSettings, sparkles: IconSparkles, sun: IconSun, trash: IconTrash,
   user: IconUser, users: IconUsers, x: IconX, write: IconWriting, test: IconListCheck,
-  dots: IconDots, restart: IconRotateClockwise, play: IconPlayerPlay, save: IconDeviceFloppy, move: IconArrowsMove,
+  dots: IconDots, restart: IconRotateClockwise, play: IconPlayerPlay, save: IconDeviceFloppy,
 };
 export function Icon({ name, size = 20, ...props }) { const Component = I[name] || I.cards; return <Component size={size} stroke={1.7} aria-hidden="true" {...props} />; }
 export const modes = [

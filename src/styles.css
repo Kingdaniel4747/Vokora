@@ -108,11 +108,11 @@ strong { font-weight: 600; }
 .collection-heading .collection-toolbar { flex-shrink: 0; margin-left: auto; }
 .collection-toolbar { display: flex; align-items: center; gap: 5px; }
 .collection-toolbar .icon-button { min-width: 44px; min-height: 44px; }
-.collection-toolbar .icon-button[aria-pressed='true'] { background: var(--tint); color: var(--tint-text); }
 .primary-icon { background: var(--primary); color: #fff; }
 .primary-icon:hover:not(:disabled) { background: var(--primary-hover); color: #fff; }
 .collection-search-row { display: flex; align-items: center; gap: 10px; padding: 5px 12px; margin-bottom: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--muted); }
 .collection-search-row input[type='search'] { width: 100%; background: transparent; border: none; padding: 8px 0; }
+.collection-search-row input[type='search']:focus, .collection-search-row input[type='search']:focus-visible { outline: none; box-shadow: none; }
 .card-top-controls { display: flex; align-items: center; gap: 12px; }
 .tile-menu { position: relative; z-index: 3; }
 .tile-menu[open], .collection-card:has(.tile-menu[open]) { z-index: 9; }
@@ -122,7 +122,6 @@ strong { font-weight: 600; }
 .tile-menu-items button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; background: transparent; border: none; border-radius: 5px; padding: 10px; font-size: 13px; color: var(--text); text-align: left; }
 .tile-menu-items button:hover { background: var(--soft); }
 .tile-menu-items .delete-action { color: var(--red); }
-.tile-order { display: flex; justify-content: flex-end; gap: 3px; position: relative; z-index: 2; border-top: 1px solid var(--border); padding-top: 9px; margin-top: auto; }
 .folder-picker { display: flex; flex-direction: column; gap: 6px; max-height: 330px; overflow-y: auto; }
 .folder-picker > button { display: flex; align-items: center; gap: 12px; padding: 12px; min-height: 54px; text-align: left; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 8px; }
 .folder-picker > button > span { flex: 1; min-width: 0; }
@@ -168,7 +167,6 @@ label small { font-size: 11px; font-weight: 400; color: var(--muted); line-heigh
 input:not([type='checkbox']), textarea, select { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); min-height: 44px; padding: 11px 13px; min-width: 0; font-size: 14px; }
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: .8; }
 .search-box input[type='search'], .card-list-search input[type='search'] { border: none; background: transparent; padding-left: 0; padding-right: 0; }
-.search-box:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
 textarea { resize: vertical; line-height: 1.6; }
 input[type='checkbox'] { accent-color: var(--primary); width: 18px; height: 18px; flex-shrink: 0; }
 .check-label { flex-direction: row; align-items: center; font-weight: 400; gap: 10px; line-height: 1.5; }
