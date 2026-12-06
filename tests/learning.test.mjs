@@ -68,4 +68,7 @@ test('one missing middle character does not mark the remaining suffix as wrong',
     { char: 'e', kind: 'missing' }, { char: 'n', kind: 'same' },
   ]);
   assert.equal(characterDiff('Straße', 'Strase').filter(part => part.kind !== 'same').length, 1);
+  const paragraph = 'a'.repeat(140) + 'e' + 'b'.repeat(140);
+  const changes = characterDiff(paragraph, 'a'.repeat(140) + 'b'.repeat(140)).filter(part => part.kind !== 'same');
+  assert.deepEqual(changes, [{ char: 'e', kind: 'missing' }]);
 });

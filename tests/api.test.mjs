@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { request as rawRequest } from 'node:http';
 import { unzipSync, strFromU8 } from 'fflate';
 import { createApp } from '../server/app.mjs';
 import { DEFAULT_SETTINGS, rateCard } from '../shared/learning.js';
@@ -42,6 +43,23 @@ test('accounts, resumable sessions, conflict protection and restart persistence 
     assert.equal(conflict.value.current.state.done.length, 1);
     assert.equal((await request(`/api/sessions/${cards.value.id}`, 'DELETE', { revision: 0 }, cookie)).status, 409);
     assert.equal((await request('/api/collection', 'PUT', null, cookie)).status, 400);
+    let sendSlow;
+    const bodyStarted = Promise.withResolvers();
+    const slowResult = new Promise((resolve, reject) => {
+      const req = rawRequest(base + `/api/sessions/${cards.value.id}`, { method: 'PUT', headers: { Cookie: cookie, 'Content-Type': 'application/json', Expect: '100-continue' } }, response => {
+        const chunks = []; response.on('data', chunk => chunks.push(chunk));
+        response.on('end', () => resolve({ status: response.statusCode, value: JSON.parse(Buffer.concat(chunks).toString()) }));
+      });
+      req.on('error', reject); req.on('continue', () => bodyStarted.resolve());
+      sendSlow = () => req.end(JSON.stringify({ revision: 1, state: { ...progress, input: 'older' } }));
+      req.flushHeaders();
+    });
+    await bodyStarted.promise;
+    const newer = await request(`/api/sessions/${cards.value.id}`, 'PUT', { revision: 1, state: { ...progress, input: 'newer' } }, cookie);
+    assert.equal(newer.status, 200);
+    sendSlow();
+    assert.equal((await slowResult).status, 409);
+    assert.equal((await request(`/api/sessions/${cards.value.id}`, 'GET', undefined, cookie)).value.state.input, 'newer');
     const changed = structuredClone(stored.value); changed.decks[0].cards[0].front = 'changed';
     assert.equal((await request('/api/collection', 'PUT', changed, cookie)).status, 200);
     assert.equal((await request(`/api/sessions/${cards.value.id}`, 'GET', undefined, cookie)).value.state.cards.some(card => card.question === 'un'), true);
@@ -50,6 +68,9 @@ test('accounts, resumable sessions, conflict protection and restart persistence 
     assert.equal((await request('/api/collection', 'GET', undefined, learner.cookie)).value.decks.length, 0);
     assert.equal((await request(`/api/sessions/${cards.value.id}`, 'GET', undefined, learner.cookie)).status, 404);
     assert.equal((await request('/api/users', 'GET', undefined, learner.cookie)).status, 403);
+    for (let attempt = 0; attempt < 12; attempt++) await request('/api/login', 'POST', { username: 'admin', password: 'a-wrong-fixture-password' });
+    assert.equal((await request('/api/login', 'POST', { username: 'admin', password: 'a-strong-fixture-password' })).status, 429);
+    assert.equal((await request('/api/login', 'POST', { username: 'learner', password: 'a-second-fixture-password' })).status, 200);
     const blocked = await fetch(base + '/api/logout', { method: 'POST', headers: { Cookie: cookie, Origin: 'https://other.invalid' } });
     assert.equal(blocked.status, 403);
     const exported = await fetch(base + '/api/export', { headers: { Cookie: cookie } });

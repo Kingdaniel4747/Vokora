@@ -57,9 +57,23 @@ export function Study({ id, user, refresh, notify, start }) {
   }, [state, conflict]);
   useEffect(() => {
     const online = () => flush();
-    const hide = () => { if (document.hidden) flush(); };
-    window.addEventListener('online', online); window.addEventListener('pagehide', online); document.addEventListener('visibilitychange', hide);
-    return () => { window.removeEventListener('online', online); window.removeEventListener('pagehide', online); document.removeEventListener('visibilitychange', hide); flush(); };
+    let checking = false;
+    async function syncFromServer() {
+      if (checking || !latest.current || conflictRef.current || !mounted.current) return;
+      checking = true;
+      try {
+        if (!(await flush())) return;
+        const whenRequested = generation.current;
+        const remote = await api(`/sessions/${id}`);
+        if (!mounted.current || remote.revision === revision.current) return;
+        if (whenRequested !== generation.current) { conflictRef.current = true; setConflict(remote); return; }
+        revision.current = remote.revision; latest.current = remote.state; setState(remote.state); setSaveStatus('saved');
+      } catch (error) { if (mounted.current) setError(error.message); }
+      finally { checking = false; }
+    }
+    const visibility = () => { if (document.hidden) flush(); else syncFromServer(); };
+    window.addEventListener('online', syncFromServer); window.addEventListener('focus', syncFromServer); window.addEventListener('pagehide', online); document.addEventListener('visibilitychange', visibility);
+    return () => { window.removeEventListener('online', syncFromServer); window.removeEventListener('focus', syncFromServer); window.removeEventListener('pagehide', online); document.removeEventListener('visibilitychange', visibility); flush(); };
   }, []);
   const currentIndex = state ? (state.mode === 'test' ? state.index : state.queue[0]) : 0;
   const choices = useMemo(() => state?.mode === 'choice' && currentIndex !== undefined ? choiceOptions(state, currentIndex) : [], [state?.cards, currentIndex]);

@@ -85,8 +85,6 @@ export function choiceOptions(session, index) {
 export function characterDiff(expected, actual) {
   const a = Array.from(expected.normalize('NFC'));
   const b = Array.from(actual.normalize('NFC'));
-  // shortcut: long paragraphs show whole-text comparison; use cards <= 250 characters for detailed alignment.
-  if (a.length > 250 || b.length > 250) return b.map(char => ({ char, kind: expected === actual ? 'same' : 'wrong' }));
   const matrix = Array.from({ length: a.length + 1 }, () => new Uint16Array(b.length + 1));
   for (let i = 0; i <= a.length; i++) matrix[i][0] = i;
   for (let j = 0; j <= b.length; j++) matrix[0][j] = j;

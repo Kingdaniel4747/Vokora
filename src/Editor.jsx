@@ -17,19 +17,25 @@ export function Editor({ deck, user, collection, saveCollection, sessions, refre
   const [conflict, setConflict] = useState(null);
   const original = useRef(initial.current?.original || deck);
   const currentDeck = { ...deck, name, parent, settings: preferences, cards };
+  const latestDeck = useRef(currentDeck);
+  latestDeck.current = currentDeck;
   const dirty = JSON.stringify({ ...original.current, settings: original.current.settings || DEFAULT_SETTINGS }) !== JSON.stringify(currentDeck);
+  function persistDraft(value, baseline) {
+    try { localStorage.setItem(draftKey, JSON.stringify({ ...value, original: baseline })); }
+    catch { notify('Der lokale Speicher ist voll. Bitte speichere deine Änderungen auf dem Server, bevor du diese Seite verlässt.', true); }
+  }
   useEffect(() => {
-    try {
-      if (dirty) localStorage.setItem(draftKey, JSON.stringify({ ...currentDeck, original: original.current }));
-      else localStorage.removeItem(draftKey);
-    } catch { notify('Der lokale Speicher ist voll. Bitte speichere deine Änderungen auf dem Server, bevor du diese Seite verlässt.', true); }
+    if (dirty) persistDraft(currentDeck, original.current);
+    else localStorage.removeItem(draftKey);
   }, [name, parent, preferences, cards, dirty]);
   useEffect(() => { if (!dialog && importOpen) go(`/deck/${deck.id}`); }, [dialog, importOpen]);
+  useEffect(() => { if (!dirty && JSON.stringify(deck) !== JSON.stringify(original.current)) applyRemote(deck); }, [deck]);
   useEffect(() => { const warn = event => { if (dirty) { event.preventDefault(); event.returnValue = ''; } }; window.addEventListener('beforeunload', warn); return () => window.removeEventListener('beforeunload', warn); }, [dirty]);
   function applyRemote(remote) {
     original.current = remote; setCards(remote.cards); setName(remote.name); setParent(remote.parent); setPreferences(remote.settings); localStorage.removeItem(draftKey); setConflict(null);
   }
   async function save(nextDeck = currentDeck, remoteCollection = null, force = false) {
+    const sentFrom = JSON.stringify(currentDeck);
     setBusy(true);
     try {
       const base = remoteCollection || collection;
@@ -37,7 +43,10 @@ export function Editor({ deck, user, collection, saveCollection, sessions, refre
       if (!serverDeck) throw new Error('Der Kartensatz wurde inzwischen gelöscht. Exportiere deine lokalen Karten, bevor du den Serverstand lädst.');
       if (!force && JSON.stringify(serverDeck) !== JSON.stringify(original.current)) { setConflict({ remote: base, local: nextDeck }); return false; }
       const result = await saveCollection({ ...base, decks: base.decks.map(item => item.id === deck.id ? nextDeck : item) });
-      applyRemote(result.decks.find(item => item.id === deck.id)); notify('Kartensatz gespeichert.'); return true;
+      const saved = result.decks.find(item => item.id === deck.id);
+      if (JSON.stringify(latestDeck.current) === sentFrom) applyRemote(saved);
+      else { original.current = saved; persistDraft(latestDeck.current, saved); }
+      notify('Kartensatz gespeichert.'); return true;
     } catch (error) {
       if (error.status === 409) {
         try { const remote = await api('/collection'); setConflict({ remote, local: nextDeck }); }
@@ -83,7 +92,7 @@ export function Editor({ deck, user, collection, saveCollection, sessions, refre
     {dialog === 'settings' && <Modal title="Kartensatz-Einstellungen" onClose={() => setDialog(null)}><form className="form-stack" onSubmit={async event => { event.preventDefault(); if (await save()) setDialog(null); }}><label>Name<input value={name} onChange={event => setName(event.target.value)} required maxLength="120" /></label><label>Ordner<select value={parent || ''} onChange={event => setParent(event.target.value || null)}><option value="">Meine Sammlung</option>{collection.folders.map(folder => <option key={folder.id} value={folder.id}>{folder.name}</option>)}</select></label><SettingsFields value={preferences} onChange={setPreferences} /><div className="dialog-actions split"><Button type="button" variant="ghost-danger" icon="trash" onClick={() => setDialog('delete')}>Kartensatz löschen</Button><Button variant="primary" type="submit" loading={busy}>Speichern</Button></div></form></Modal>}
     {dialog === 'delete' && <Modal title="Kartensatz löschen?" onClose={() => setDialog(null)}><p>„{deck.name}“, seine {deck.cards.length} Karten und die zugehörigen direkten Lernsitzungen werden gelöscht.</p><div className="dialog-actions"><Button onClick={() => setDialog(null)}>Abbrechen</Button><Button variant="danger" onClick={async () => { try { await saveCollection({ ...collection, decks: collection.decks.filter(item => item.id !== deck.id) }); localStorage.removeItem(draftKey); go(deck.parent ? `/folder/${deck.parent}` : '/library'); refresh(); } catch (error) { notify(error.message, true); } }}>Löschen</Button></div></Modal>}
     {dialog === 'import' && <Modal title="Vokabeln importieren" wide onClose={() => setDialog(null)}>{!preview ? <div className="form-stack"><p className="muted">Foto und Prompt in deinen Chat geben. Die Antwort kopieren und hier einfügen.</p><div className="import-tools"><Button icon="clipboard" onClick={copyPrompt}>Prompt kopieren</Button><label className="button secondary file-button"><Icon name="import" />Datei öffnen<input type="file" accept=".json,.txt,application/json,text/plain" onChange={async event => { const file = event.target.files[0]; if (!file) return; if (file.size > 8 * 1024 * 1024) { setImportError('Die Datei ist zu groß.'); return; } setImportText(await file.text()); }} /></label></div><label>Text aus deinem Chat<textarea className="code-input" rows="9" placeholder={'{"cards":[{"front":"la rue","back":"die Straße"}]}'} value={importText} onChange={event => setImportText(event.target.value)} /></label>{importError && <p className="field-error" role="alert">{importError}</p>}<div className="dialog-actions"><Button onClick={() => setDialog(null)}>Abbrechen</Button><Button variant="primary" icon="next" disabled={!importText.trim()} onClick={parse}>Vorschau anzeigen</Button></div></div>
-      : <div className="form-stack"><p><strong>{preview.length} Karten erkannt.</strong> Prüfe beide Seiten, bevor du sie übernimmst.</p><div className="import-preview">{preview.map((card, index) => <div key={index}><span>{index + 1}</span><input aria-label={`Import ${index + 1} Vorderseite`} value={card.front} onChange={event => setPreview(current => current.map((item, i) => i === index ? { ...item, front: event.target.value } : item))} /><input aria-label={`Import ${index + 1} Rückseite`} value={card.back} onChange={event => setPreview(current => current.map((item, i) => i === index ? { ...item, back: event.target.value } : item))} /></div>)}</div><label className="check-label"><input type="checkbox" checked={skipDuplicates} onChange={event => setSkipDuplicates(event.target.checked)} /><span>Exakt doppelte Karten überspringen</span></label><div className="dialog-actions"><Button onClick={() => setPreview(null)}>Zurück zum Text</Button><Button variant="primary" loading={busy} onClick={importCards}>Karten übernehmen</Button></div></div>}</Modal>}
+      : <div className="form-stack"><p><strong>{preview.length} Karten erkannt.</strong> Prüfe beide Seiten, bevor du sie übernimmst.</p><div className="import-preview">{preview.map((card, index) => <div key={index}><span>{index + 1}</span><textarea rows="2" disabled={busy} maxLength="2000" aria-label={`Import ${index + 1} Vorderseite`} value={card.front} onChange={event => setPreview(current => current.map((item, i) => i === index ? { ...item, front: event.target.value } : item))} /><textarea rows="2" disabled={busy} maxLength="2000" aria-label={`Import ${index + 1} Rückseite`} value={card.back} onChange={event => setPreview(current => current.map((item, i) => i === index ? { ...item, back: event.target.value } : item))} /></div>)}</div><label className="check-label"><input type="checkbox" checked={skipDuplicates} onChange={event => setSkipDuplicates(event.target.checked)} /><span>Exakt doppelte Karten überspringen</span></label><div className="dialog-actions"><Button onClick={() => setPreview(null)}>Zurück zum Text</Button><Button variant="primary" loading={busy} onClick={importCards}>Karten übernehmen</Button></div></div>}</Modal>}
     {dialog === 'prompt' && <Modal title="Prompt für deinen Chat" onClose={() => setDialog('import')}><p>Markiere und kopiere den Text. Füge ihn zusammen mit deinem Foto im Chat ein.</p><textarea className="code-input" rows="12" readOnly value={IMPORT_PROMPT} onFocus={event => event.target.select()} /><div className="dialog-actions"><Button onClick={() => setDialog('import')}>Zurück zum Import</Button></div></Modal>}
     {conflict && <Modal title="Zwei unterschiedliche Stände" onClose={() => setConflict(null)}><p>Dieser Kartensatz wurde auch auf einem anderen Gerät geändert. Deine lokalen Eingaben sind weiterhin vorhanden.</p><div className="dialog-actions vertical"><Button onClick={() => { const remote = conflict.remote.decks.find(item => item.id === deck.id); if (remote) applyRemote(remote); else notify('Der Kartensatz wurde auf dem Server gelöscht. Exportiere zuerst deine lokalen Karten.', true); refresh(); }}>Serverstand übernehmen</Button><Button variant="primary" loading={busy} onClick={async () => { if (await save(conflict.local, conflict.remote, true)) { setConflict(null); refresh(); } }}>Meine Fassung speichern</Button><Button onClick={() => download('vokora-lokale-karten.json', { cards: cards.map(({ front, back }) => ({ front, back })) })}>Lokale Karten exportieren</Button></div></Modal>}
   </>;

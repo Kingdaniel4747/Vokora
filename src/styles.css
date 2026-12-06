@@ -411,7 +411,7 @@ input[type='checkbox'] { accent-color: var(--primary); width: 18px; height: 18px
   .dialog h2 { font-size: 22px; }
   .dialog-actions .button { flex: 1; }
   .import-preview > div { grid-template-columns: 18px 1fr; }
-  .import-preview input:last-child { grid-column: 2; }
+  .import-preview textarea:last-child { grid-column: 2; }
   .auth-brand { padding: 24px; }
   .auth-card { padding-top: 15px; }
   .auth-card h1 { font-size: 35px; }

@@ -87,13 +87,13 @@ export function createApp({ dataDir, publicDir = resolve('dist') }) {
       }
       if (method === 'GET' && path === '/api/bootstrap') return json(res, 200, { setupRequired: !db.prepare('SELECT 1 FROM users LIMIT 1').get(), user: authenticate(req) ? userView(authenticate(req)) : null });
       if (method === 'POST' && ['/api/setup', '/api/login'].includes(path)) {
-        const key = req.socket.remoteAddress || 'local';
+        const body = credentials(await readJson(req));
+        const key = `${req.socket.remoteAddress || 'local'}:${body.username}`;
         const window = attempts.get(key);
         if (window && window.until > Date.now() && window.count >= 12) fail('Zu viele Anmeldeversuche. Bitte in 15 Minuten erneut versuchen.', 429);
         if (!window || window.until <= Date.now()) attempts.set(key, { count: 1, until: Date.now() + 900000 });
         else window.count++;
         if (attempts.size > 10000) for (const [address, entry] of attempts) if (entry.until <= Date.now()) attempts.delete(address);
-        const body = credentials(await readJson(req));
         if (path === '/api/setup') {
           const hash = await passwordHash(body.password);
           db.exec('BEGIN IMMEDIATE');
@@ -174,14 +174,18 @@ export function createApp({ dataDir, publicDir = resolve('dist') }) {
         if (method === 'GET' && !match[2]) return json(res, 200, sessionView(row));
         if (method === 'DELETE' && !match[2]) {
           const body = await readJson(req);
-          if (body.revision !== row.revision) return json(res, 409, { error: 'Diese Sitzung wurde auf einem anderen Gerät fortgesetzt.', current: sessionView(row) });
+          const current = db.prepare('SELECT * FROM sessions WHERE id=? AND user_id=?').get(row.id, user.id);
+          if (!current) fail('Diese Sitzung ist nicht mehr vorhanden.', 404);
+          if (body.revision !== current.revision) return json(res, 409, { error: 'Diese Sitzung wurde auf einem anderen Gerät fortgesetzt.', current: sessionView(current) });
           db.prepare('DELETE FROM sessions WHERE id=? AND user_id=?').run(row.id, user.id);
           return json(res, 200, { ok: true });
         }
         if (method === 'PUT' || (method === 'POST' && match[2])) {
           const body = await readJson(req);
-          if (body.revision !== row.revision) return json(res, 409, { error: 'Diese Sitzung wurde auf einem anderen Gerät fortgesetzt.', current: sessionView(row) });
-          const state = sessionProgress(body, JSON.parse(row.content));
+          const current = db.prepare('SELECT * FROM sessions WHERE id=? AND user_id=?').get(row.id, user.id);
+          if (!current) fail('Diese Sitzung ist nicht mehr vorhanden.', 404);
+          if (body.revision !== current.revision) return json(res, 409, { error: 'Diese Sitzung wurde auf einem anderen Gerät fortgesetzt.', current: sessionView(current) });
+          const state = sessionProgress(body, JSON.parse(current.content));
           if (match[2]) {
             if (state.mode !== 'test') fail('Nur Vokabeltests können abgegeben werden.');
             const results = state.cards.map((card, index) => ({ ...card, given: state.answers[index] || '', correct: isCorrect(state.answers[index] || '', card.answer, state.settings) }));
@@ -190,7 +194,7 @@ export function createApp({ dataDir, publicDir = resolve('dist') }) {
           }
           const updated = Date.now();
           db.prepare('UPDATE sessions SET content=?,revision=revision+1,updated=? WHERE id=?').run(JSON.stringify(state), updated, row.id);
-          return json(res, 200, { id: row.id, revision: row.revision + 1, updated, state });
+          return json(res, 200, { id: row.id, revision: current.revision + 1, updated, state });
         }
       }
       if (path === '/api/users') {
