@@ -10,6 +10,7 @@ Lies zuerst [status.md](references/status.md). Der Stand nennt aktuelle Freigabe
 | Aufgabe | Verbindliche Referenz |
 | --- | --- |
 | Umfang, Begriffe, Ordner, Konten, Startseite | [product.md](references/product.md) |
+| Technischer Aufbau und Entwicklungsbefehle | [architecture.md](references/architecture.md) |
 | Lernmodi, Bewertung, Wiederholung, Test | [learning.md](references/learning.md) |
 | Flows, Quellen, Erneuerung | [flows.md](references/flows.md) |
 | Sitzungen, Gerätewechsel, Offline, Konflikte | [sync.md](references/sync.md) |

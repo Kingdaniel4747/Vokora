@@ -13,5 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-fund --no-audit
       - name: Check documentation links and import example
         run: node scripts/check-context.mjs
+      - name: Verify learning logic and HTTP persistence
+        run: npm test
+      - name: Build production UI
+        run: npm run build

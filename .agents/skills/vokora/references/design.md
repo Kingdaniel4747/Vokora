@@ -4,7 +4,7 @@
 
 Der Nutzer wünscht eine **enge visuelle Orientierung an Quenti**: Anordnung, Kacheln, Ansichten, Lernoberfläche und Icons. Unsere Produktlogik bleibt eigenständig. Kein freies Neudesign bei jedem Feature. App-Name Vokora; eigenes Logo noch offen. Quenti-Code wurde recherchiert, nicht importiert. Vor tatsächlicher Code-/Assetübernahme Herkunft und Lizenz dokumentieren; keine pauschale Übernahme sämtlicher Quenti-Funktionen.
 
-Bei jeder UI-Aufgabe diese Datei lesen. Bei Nutzerkorrekturen die betroffene Regel hier ersetzen, statt Varianten in einem Änderungsprotokoll zu stapeln. Vorhandene Komponenten erweitern. Ein neues wiederverwendbares Muster hier ergänzen, sobald es beschlossen wird. Status „geplant“ und „im Code vorhanden“ auseinanderhalten; derzeit alles geplant.
+Bei jeder UI-Aufgabe diese Datei lesen. Bei Nutzerkorrekturen die betroffene Regel hier ersetzen, statt Varianten in einem Änderungsprotokoll zu stapeln. Vorhandene Komponenten erweitern. Ein neues wiederverwendbares Muster hier ergänzen, sobald es beschlossen wird. Grundansichten sind jetzt implementiert; Flows und Server-Backups noch nicht.
 
 ## Verifizierte Vorlage
 
@@ -31,7 +31,7 @@ Geprüft am 2026-12-06: Website, eingebettete App-Vorschau, Live-Login und öffe
 | Zustände | Richtig/Falsch zusätzlich durch Text und Haken/Kreuz unterscheiden, nicht nur Farbe. Tastaturfokus sichtbar. |
 | Bewegung | Kurze, ruhige Übergänge; Karte per Tippen mit Umdrehanimation. Reduzierte Bewegung respektieren. |
 
-Diese Werte sind aus der Vorlage abgeleitete Planungswerte; bei späterer Token-/Komponentenimplementierung an einer zentralen Stelle im Code definieren und hier auf deren Pfad verweisen statt Werte dauerhaft zu duplizieren.
+Die Tabelle beschreibt die Herkunft aus Quenti. Verbindliche aktuelle Tokenwerte stehen zentral in [src/styles.css](../../../../src/styles.css), gemeinsame Bausteine in [src/ui.jsx](../../../../src/ui.jsx). Werte dort ändern; keine zweite Token-Datei anlegen. Im aktuellen mobilen Aufbau stehen Sammlungskacheln unter 460px einspaltig, Modusknöpfe zweispaltig und die Lernkarte ohne seitliche Spalte. Die obere Navigation bleibt erhalten. Der Nutzer kann diese erste Umsetzung im Praxistest korrigieren.
 
 ## Ansichten
 

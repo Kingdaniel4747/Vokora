@@ -8,7 +8,7 @@ Selbst gehosteter Vokabeltrainer. Deutsch mit dem Nutzer kommunizieren.
 2. Lade nur die zur Aufgabe verlinkten Themendateien. Sie sind die verbindliche Projektbeschreibung.
 3. Vergleiche bei Implementierungsaufgaben den dokumentierten Stand mit dem tatsächlichen Code.
 
-Aktuelle Freigabe: Projektgerüst und Dokumentation einrichten. Die App selbst bleibt in Planung, bis der Nutzer die Implementierung beauftragt. Ein vorhandener Plan ist keine Behauptung über implementierte Funktionen.
+Aktuelle Freigabe: erste testbare Grundversion implementieren (Login, Sammlung/Import, drei Lernmodi, schriftlicher Test, fortsetzbare Sitzungen, Quenti-Stil und Docker). Flows, automatische Backups und vollständige Offline-Synchronisierung folgen nach dem Praxistest. Details und tatsächlichen Stand aus `references/status.md` lesen.
 
 ## Kontext pflegen
 

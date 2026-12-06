@@ -1,25 +1,21 @@
 # Arbeitsstand
 
-Stand: 2026-12-06. App-Name Vokora vom Nutzer gewählt.
+Stand: 2026-12-06. Vokora, erste testbare Grundversion ausdrücklich beauftragt.
 
-## Aktuelle Freigabe und Umsetzung
+## Umgesetzt
 
-Beauftragt: neues lokales Git-Repository unter `Documents/GitHub/Vokora`, Projektgerüst und verdichtetes Wissen aus der Planung einschließlich Design. Die App selbst ist weiterhin in Planung.
+React/Vite + Node 24/SQLite, ein Container. Erstes Admin-Konto, Login/Logout, private Konten und Admin-Verwaltung. Ordner, Kartensätze, Kartenliste/Bearbeitung/Sortieren/Verschieben, JSON-Chatimport mit Vorschau, Kartensatz-JSON-Export und Gesamt-ZIP-Export/-Import. Lernrichtung und persönliche/Kartensatz-Standards. Karteikarten mit Umdrehen, Schreiben mit Zeichenvergleich, Multiple Choice und schriftlicher Test. Wiederholungen innerhalb der Runde, parallele Sitzungen mit Revisionskonflikten und serverseitiger Fortsetzung. Quenti-orientierte responsive Oberfläche, helle/dunkle Darstellung, lokale Schriften und Installationsmanifest.
 
-Vorhanden: Repository-Grunddateien, projektspezifischer Skill mit Themenreferenzen, Kontextprüfung, CI, vorbereiteter Docker-Publish-Workflow und Compose-/Env-Vertrag. Keine lauffähige Anwendung, kein Dockerfile, kein veröffentlichtes Image, kein GitHub-Remote. Quenti-Quellcode wurde gelesen, nicht übernommen.
+Dockerfile, lokales Build-Compose, späteres Image-Compose und GitHub-CI/Publish-Workflow vorhanden. Noch kein GitHub-Remote oder veröffentlichtes Image. Umsetzung und Tests stehen im [Architektur-Einstieg](architecture.md).
 
-Geprüft: offizieller Skill-Validator, YAML-Syntax von Workflows/Compose/Skill-Metadaten, JavaScript-Syntax, interne Markdown-Verweise und gültiges Importbeispiel. GitHub Actions und Docker-Installation wurden noch nicht auf einem Server ausgeführt.
+## Geprüft / Grenzen
 
-## Offene Entscheidungen
+Acht Verhaltenstests: Antwortregeln, Wiederholungen, Zeichenabgleich, Import, Kontotrennung, parallele Sitzungen, Revisionskonflikte, Export, Testabgabe und Daten nach Serverneustart. Produktionsbuild und Kontextverweise geprüft. Im Browser: Import, Karteikartenrunde bis Abschluss, Schreiben mit Tippfehler, Multiple Choice, Pause/Fortsetzen und Vokabeltest-Auswertung; Desktop und 390px-Breite. Keine Browser-Konsolenfehler beobachtet.
 
-- Implementierungsfreigabe und technischer Stack; eingebettete Datenbank als Kandidat für einen Container, noch nicht festgelegt.
-- Konkrete Open-Source-Lizenz, GitHub-Owner/Remote, tatsächliche Image-Adresse, Domain und Reverse-Proxy-Einrichtung.
-- UI-Details mit dem Nutzer anhand von Ansichten prüfen; bisheriger Stil steht in `design.md`.
-- Zeitpläne: Verhalten an Monatsenden, bei Zeitumstellung und nach ausgefallenen Backup-Terminen. Weder Nachholen noch eine Standarduhrzeit ist bestätigt.
-- Gleichzeitige Sitzungen: je Modus/Kartensatz ist bestätigt; mehrere unabhängige Sitzungen desselben Modus für dieselbe Quelle sind nicht ausdrücklich spezifiziert.
-- Antwortnormalisierung ist eine vom Nutzer delegierte Festlegung; konkrete Vergleichsbeispiele vor Implementierung prüfen.
-- Normaler Austauschimport: Verhalten bei Namenskonflikten in Ordner-ZIPs ist vom Backup-Restore zu unterscheiden und noch festzulegen.
+Docker fehlt auf diesem Windows-PC: Containerbuild und echtes Android/iPhone noch nicht geprüft. Keine Zusage zu vollständigem Offline-Betrieb. Server nötig; lokale Entwürfe helfen bei Unterbrechung. Ergebnisübersicht lebt nur bis Verlassen/Neuladen der abgeschlossenen Sitzung. Sammlungskonflikte betreffen derzeit das gesamte Dokument, noch keine automatische Zusammenführung unabhängiger Offline-Kartenänderungen.
 
-## Nächster Schritt
+## Nächste Schritte
 
-Mit dem Nutzer die Bildschirmabläufe und verbleibenden Fragen prüfen. Danach einen konkreten ersten Implementierungsschritt vereinbaren. Kein impliziter App-Bau aus dieser Dokumentation.
+Nutzer probiert mit eigenen Vokabeln und gibt Bedienungs-/Designfeedback. Änderungen direkt in den betroffenen Referenzen konsolidieren. Anschließend Flows, automatische Backups/Restore und vollständigen PWA-Offline-/Updateablauf ausbauen; die Zielregeln stehen bereits in den Themenreferenzen.
+
+Offen: konkrete Open-Source-Lizenz, GitHub-Owner/Remote, Image-Adresse, Domain/Proxy; Zeitplan-Randfälle; mehrere Instanzen desselben Modus für dieselbe Quelle. Erste Version hält eine Sitzung pro Quellenauswahl und Modus. ZIP-Austauschimport ergänzt einen neuen Ordner, überschreibt keine bestehende Sammlung; Admin-Backup-Restore ist noch nicht implementiert.

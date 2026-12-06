@@ -1,0 +1,14 @@
+services:
+  vokora:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${VOKORA_PORT:-8080}:8080"
+    environment:
+      TZ: ${VOKORA_TIMEZONE:-Europe/Berlin}
+    volumes:
+      - vokora-data:/data
+      - vokora-backups:/backups
+volumes:
+  vokora-data:
+  vokora-backups:
