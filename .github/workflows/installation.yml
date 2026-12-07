@@ -1,0 +1,42 @@
+name: Verify image installation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    env:
+      VOKORA_PORT: '18080'
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Fetch only the two installation files and the independent test client
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/compose.yaml" --output compose.yaml
+          curl --fail --silent --show-error --location "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/.env.example" --output .env
+          mkdir work
+          curl --fail --silent --show-error --location "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/scripts/container-smoke.mjs" --output work/test-client.mjs
+      - name: Install published image anonymously without cloning source
+        run: |
+          docker compose config --quiet
+          docker compose pull
+          docker compose up -d
+          node work/test-client.mjs seed
+      - name: Preserve data through restart and container replacement
+        run: |
+          docker compose restart
+          node work/test-client.mjs verify
+          docker compose down
+          docker compose up -d
+          node work/test-client.mjs verify
+      - name: Diagnostics and cleanup
+        if: always()
+        run: |
+          docker compose logs || true
+          docker compose down || true
