@@ -1,6 +1,6 @@
 # Arbeitsstand
 
-Stand: 2026-12-07. Vokora 0.2.1; beauftragte Fertigstellung und anschließende UI-Vereinfachung implementiert.
+Stand: 2026-12-07. Vokora 0.2.2; beauftragte Fertigstellung und anschließende UI-Vereinfachung implementiert.
 
 ## Umgesetzt
 
@@ -25,6 +25,10 @@ Zusätzliche [Compose-Abnahme](https://github.com/Kingdaniel4747/Vokora/actions/
 ## UI-Abnahme 0.2.1
 
 UI-Korrektur nach den Handyfotos umgesetzt: leicht gedämpfter heller Modus, mobil fokussierte Lernfläche, kompakte Kartensatzwerkzeuge, Darstellung/Version in Einstellungen, einzelner Abmelden-Knopf, keine globale Fußleiste oder dauerhafte Offline-Erfolgsmeldung. Verbindliche Regeln ausschließlich in [design.md](design.md). Browserprüfung mit isolierter SQLite und erfundenen Testkarten: vier Lernmodi, Bewertung/Fortschritt, Neustart-Abbruch, Pause, Editoränderung/Hinzufügen/Speichern/Suche und Importdialog. Hell mobil und Dunkel auf Desktop geprüft; keine echte Sammlung importiert oder geändert. 23 Verhaltenstests, Produktionsbuild, Kontext- und Diffprüfung erfolgreich. Testeingabe und Fortschritt über Pause/Update erhalten; keine Browser-Konsolenfehler. Auch 320px ohne horizontalen Überlauf geprüft; Zurück/Neustart mindestens 44px groß. 0.2.1 veröffentlicht und öffentlich abrufbar. Isolierter Testserver beendet.
+
+## Tipp-Korrektur 0.2.2
+
+Lernkarte unterdrückt jetzt den nativen mobilen Tipp-Highlight und versehentliche Textauswahl direkt am anklickbaren Container. Umdrehen per Klick/Enter und sichtbarer Tastaturfokus im isolierten Browser geprüft; 23 Tests, Build und Kontextprüfung erfolgreich. Kein echter Smartphone-Touchtest verfügbar. Image-Veröffentlichung läuft.
 
 ## Nächster Schritt / Grenzen
 

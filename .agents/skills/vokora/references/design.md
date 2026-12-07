@@ -29,7 +29,7 @@ Geprüft am 2026-12-06: Website, eingebettete App-Vorschau, Live-Login und öffe
 | Sammlungskacheln | Referenz: ca. 8px Rundung, 2px feiner Rahmen, 20px Innenabstand, Schatten, klarer Titel und Anzahl, kleines Menü. Hover/Fokus dezent hervorheben; Referenz hebt 2px in 150ms an. |
 | Große Lernkarte | Referenz: ca. 12px Rundung, großer zentrierter Text, großzügiger Innenraum, klare Bedienknöpfe. Höhe responsiv statt pauschal 500px auf Handys. |
 | Zustände | Richtig/Falsch zusätzlich durch Text und Haken/Kreuz unterscheiden, nicht nur Farbe. Tastaturfokus sichtbar. |
-| Bewegung | Kurze, ruhige Übergänge; Karte per Tippen mit Umdrehanimation. Reduzierte Bewegung respektieren. |
+| Bewegung | Kurze, ruhige Übergänge; Karte per Tippen mit Umdrehanimation, ohne natives mobiles Tipp-Aufleuchten oder versehentliche Textauswahl. Der sichtbare Tastaturfokus bleibt erhalten. Reduzierte Bewegung respektieren. |
 
 Die Tabelle beschreibt die Herkunft aus Quenti. Verbindliche aktuelle Tokenwerte stehen zentral in [src/styles.css](../../../../src/styles.css), gemeinsame Bausteine in [src/ui.jsx](../../../../src/ui.jsx). Werte dort ändern; keine zweite Token-Datei anlegen. Im aktuellen mobilen Aufbau stehen Sammlungskacheln unter 460px einspaltig, Modusknöpfe zweispaltig und die Lernkarte ohne seitliche Spalte. Die obere Navigation entfällt mobil während einer Lernrunde; Desktop behält die Navigation und seitliche Modusansicht.
 
