@@ -6,6 +6,7 @@ COPY index.html vite.config.js ./
 COPY src ./src
 COPY shared ./shared
 COPY public ./public
+COPY scripts/build.mjs scripts/sw-template.js ./scripts/
 RUN npm run build
 
 FROM node:24-alpine AS production
