@@ -504,3 +504,12 @@ input[type='checkbox'] { accent-color: var(--primary); width: 18px; height: 18px
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .collection-card:hover, .mode-button:hover, .resume-card:hover { transform: none; }
 }
+
+.flows-section { margin-top: 40px; }
+.flow-modes { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.flow-sources { max-height:320px; overflow:auto; border:1px solid var(--border); padding:16px; border-radius:8px; }
+.flow-sources details { padding:8px 0; }
+.flow-sources .check-label { padding:6px 0; overflow-wrap:anywhere; }
+
+.offline-status { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; padding:16px 24px; color:var(--muted); font-size:12px; }
+.offline-status .button { font-size:12px; }

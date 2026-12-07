@@ -1,19 +1,33 @@
-export async function api(path, options = {}) {
+import { createOfflineClient } from './offline-client';
+import { offlineStore } from './offline-store';
+const offlineSupported = window.isSecureContext && Boolean(navigator.locks) && Boolean(window.indexedDB);
+let syncStatus = {offline:!navigator.onLine,pending:0,prepared:false,conflict:null,supported:offlineSupported};
+export const getSyncStatus = () => syncStatus;
+async function network(path, options = {}) {
   let response;
   try {
     response = await fetch(`/api${path}`, {
       credentials: 'same-origin',
+      signal: AbortSignal.timeout(12000),
       ...options,
-      headers: { 'Content-Type': 'application/json', ...options.headers },
+      headers: { 'Content-Type': 'application/json', 'X-Vokora-API':'1', ...options.headers },
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
     });
-  } catch { throw new Error('Der Server ist gerade nicht erreichbar. Deine Eingaben bleiben auf diesem Gerät erhalten.'); }
+  } catch { throw Object.assign(new Error('Der Server ist gerade nicht erreichbar. Deine Eingaben bleiben auf diesem Gerät erhalten.'), {network:true}); }
   const value = await response.json();
   if (!response.ok) throw Object.assign(new Error(value.error || 'Die Anfrage ist fehlgeschlagen.'), { status: response.status, current: value.current });
   return value;
 }
 
-export const uid = () => crypto.randomUUID();
+const clearDrafts = owner => { for(const key of Object.keys(localStorage)) if(key.startsWith('vokora-session:'+owner+':')||key.startsWith('vokora-editor:'+owner+':'))localStorage.removeItem(key); };
+const client = createOfflineClient({network,store:offlineStore,clearDrafts,announce:value=>{syncStatus={...value,supported:offlineSupported};window.dispatchEvent(new Event('vokora-sync'));}});
+let queue = Promise.resolve();
+const serial = fn => {const work=()=>navigator.locks?navigator.locks.request('vokora-offline-sync',fn):fn();const result=queue.then(work,work);queue=result.catch(()=>{});return result;};
+export const api = (path,options) => offlineSupported ? serial(()=>client.call(path,options)) : network(path,options);
+export const synchronize = () => offlineSupported ? serial(()=>client.synchronize()) : Promise.resolve();
+export const resolveSync = choice => serial(()=>client.resolve(choice));
+
+export const uid = () => crypto.randomUUID?.() || ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(Number(c)^crypto.getRandomValues(new Uint8Array(1))[0]&15>>Number(c)/4).toString(16));
 export const go = path => { window.location.hash = path; };
 export function download(name, value) {
   const blob = new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' });

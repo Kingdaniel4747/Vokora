@@ -1,4 +1,3 @@
-# Planned deployment contract; requires an implemented app and published image.
 name: vokora
 services:
   vokora:
@@ -11,3 +10,4 @@ services:
     volumes:
       - ${VOKORA_DATA_DIR:-./data}:/data
       - ${VOKORA_BACKUP_DIR:-./backups}:/backups
+    stop_grace_period: 30s

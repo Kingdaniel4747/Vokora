@@ -10,41 +10,73 @@ permissions:
   contents: read
 
 jobs:
-  readiness:
+  verify:
     runs-on: ubuntu-latest
-    outputs:
-      ready: ${{ steps.check.outputs.ready }}
     steps:
       - uses: actions/checkout@v4
-      - id: check
-        name: Publish only once the app has a Dockerfile
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-fund --no-audit
+      - run: npm test
+      - run: npm run build
+      - run: npm run check
+
+  container:
+    needs: verify
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        arch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: Build and load the target architecture
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/${{ matrix.arch }}
+          load: true
+          tags: vokora:smoke
+          cache-from: type=gha,scope=${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.arch }}
+      - name: Verify installation, restart and replacement with existing data
         shell: bash
         run: |
-          if [ -f Dockerfile ]; then
-            echo 'ready=true' >> "$GITHUB_OUTPUT"
-          else
-            echo 'ready=false' >> "$GITHUB_OUTPUT"
-            echo 'Planning scaffold: no application image to build yet.' >> "$GITHUB_STEP_SUMMARY"
-          fi
+          mkdir -p work
+          docker volume create vokora-smoke-data
+          docker volume create vokora-smoke-backups
+          start() {
+            docker run -d --name vokora-smoke --platform linux/${{ matrix.arch }} -p 127.0.0.1:18080:8080 -v vokora-smoke-data:/data -v vokora-smoke-backups:/backups vokora:smoke
+          }
+          start
+          node scripts/container-smoke.mjs seed
+          docker restart vokora-smoke
+          node scripts/container-smoke.mjs verify
+          docker rm -f vokora-smoke
+          start
+          node scripts/container-smoke.mjs verify
+          docker exec vokora-smoke sh -c 'test "$(id -u)" != 0 && test -n "$(find /backups -name "vokora-*.zip" -print -quit)"'
+      - name: Container diagnostics and cleanup
+        if: always()
+        run: |
+          docker logs vokora-smoke || true
+          docker rm -f vokora-smoke || true
+          docker volume rm vokora-smoke-data vokora-smoke-backups || true
 
   publish:
-    needs: readiness
-    if: needs.readiness.outputs.ready == 'true'
+    needs: container
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
     steps:
       - uses: actions/checkout@v4
-      - name: Check repository context
-        run: node scripts/check-context.mjs
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-          cache: npm
-      - run: npm ci --no-fund --no-audit
-      - name: Verify application before publishing
-        run: npm test
       - name: Image address
         id: image
         shell: bash

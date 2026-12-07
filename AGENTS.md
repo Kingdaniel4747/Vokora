@@ -8,7 +8,7 @@ Selbst gehosteter Vokabeltrainer. Deutsch mit dem Nutzer kommunizieren.
 2. Lade nur die zur Aufgabe verlinkten Themendateien. Sie sind die verbindliche Projektbeschreibung.
 3. Vergleiche bei Implementierungsaufgaben den dokumentierten Stand mit dem tatsächlichen Code.
 
-Aktuelle Freigabe: erste testbare Grundversion implementieren (Login, Sammlung/Import, drei Lernmodi, schriftlicher Test, fortsetzbare Sitzungen, Quenti-Stil und Docker). Flows, automatische Backups und vollständige Offline-Synchronisierung folgen nach dem Praxistest. Details und tatsächlichen Stand aus `references/status.md` lesen; für die Fertigstellung verweist dieser auf den priorisierten Bauplan `references/roadmap.md`. Keine neue Grundsatzbefragung zu bereits dokumentierten Entscheidungen.
+Aktuelle Freigabe: bestehende Implementierung vollständig nach dem priorisierten Bauplan fertigstellen, einschließlich Flows, automatischer Backups/Admin-Restore, vorbereitetem Offline-Lernen mit Synchronisierung und Docker-/GitHub-/Image-Veröffentlichung. Details und tatsächlichen Stand aus `references/status.md` lesen; für die Fertigstellung verweist dieser auf den priorisierten Bauplan `references/roadmap.md`. Keine neue Grundsatzbefragung zu bereits dokumentierten Entscheidungen.
 
 ## Kontext pflegen
 

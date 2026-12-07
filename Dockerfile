@@ -9,10 +9,10 @@ COPY public ./public
 RUN npm run build
 
 FROM node:24-alpine AS production
-ENV NODE_ENV=production PORT=8080 VOKORA_DATA_DIR=/data
+ENV NODE_ENV=production PORT=8080 VOKORA_DATA_DIR=/data VOKORA_BACKUP_DIR=/backups
 WORKDIR /app
-RUN apk add --no-cache su-exec && mkdir /data /backups && chown node:node /data /backups
-COPY package.json ./
+RUN apk add --no-cache su-exec tzdata && mkdir /data /backups && chown node:node /data /backups
+COPY package.json LICENSE ./
 COPY --from=build /app/node_modules/fflate ./node_modules/fflate
 COPY --from=build /app/dist ./dist
 COPY server ./server

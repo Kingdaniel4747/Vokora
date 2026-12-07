@@ -4,7 +4,7 @@
 
 Der Nutzer wünscht eine **enge visuelle Orientierung an Quenti**: Anordnung, Kacheln, Ansichten, Lernoberfläche und Icons. Unsere Produktlogik bleibt eigenständig. Kein freies Neudesign bei jedem Feature. App-Name Vokora; eigenes Logo noch offen. Quenti-Code wurde recherchiert, nicht importiert. Vor tatsächlicher Code-/Assetübernahme Herkunft und Lizenz dokumentieren; keine pauschale Übernahme sämtlicher Quenti-Funktionen.
 
-Bei jeder UI-Aufgabe diese Datei lesen. Bei Nutzerkorrekturen die betroffene Regel hier ersetzen, statt Varianten in einem Änderungsprotokoll zu stapeln. Vorhandene Komponenten erweitern. Ein neues wiederverwendbares Muster hier ergänzen, sobald es beschlossen wird. Grundansichten sind jetzt implementiert; Flows und Server-Backups noch nicht.
+Bei jeder UI-Aufgabe diese Datei lesen. Bei Nutzerkorrekturen die betroffene Regel hier ersetzen, statt Varianten in einem Änderungsprotokoll zu stapeln. Vorhandene Komponenten erweitern. Ein neues wiederverwendbares Muster hier ergänzen, sobald es beschlossen wird. Grundansichten, Flows und Server-Backups sind implementiert.
 
 ## Verifizierte Vorlage
 
@@ -35,7 +35,7 @@ Die Tabelle beschreibt die Herkunft aus Quenti. Verbindliche aktuelle Tokenwerte
 
 ## Ansichten
 
-- **Start:** Nur „Hallo Name“, „Weiter, wo du warst“ und „Deine Sammlung“. Keine Eyebrows wie „Dein Lernraum“, Motivationssätze oder Untertitel „Deine offenen Runden“. Angefangene Runden haben neben dem Fortsetzen-Zugang einen separaten X-Knopf „Lernrunde beenden“ mit kurzem Bestätigungsdialog; keine verschachtelten Buttons. Flows sind unterhalb der Sammlung vorgesehen, aber noch nicht implementiert.
+- **Start:** Nur „Hallo Name“, „Weiter, wo du warst“ und „Deine Sammlung“. Keine Eyebrows wie „Dein Lernraum“, Motivationssätze oder Untertitel „Deine offenen Runden“. Angefangene Runden haben neben dem Fortsetzen-Zugang einen separaten X-Knopf „Lernrunde beenden“ mit kurzem Bestätigungsdialog; keine verschachtelten Buttons. Flows stehen unterhalb der Sammlung als vorhandene Kacheln mit direkten drei Modusknöpfen. Einstellungen/Quellenwahl und Ersetzen-Bestätigung nutzen die vorhandenen Dialoge.
 - **Sammlung/Ordner:** Titel „Deine Sammlung“ bzw. Ordnername, darunter „In diesem Ordner“ mit Anzahl. Globale Kopfzeile mit Suche und „Erstellen“-Menü, keine zweite Werkzeugleiste am Seitentitel. Die Suche findet Ordner und Kartensätze kontoweit und führt zur Sammlung. Kacheln zeigen ein Drei-Punkte-Menü für Umbenennen, Verschieben und Löschen. Keine losgelösten Ordneraktionen am Seitenende. Verschieben erfolgt einzeln über das Kachelmenü mit einer Zielordnerauswahl.
 - **Kartensatz:** Pfad, Titel, Anzahl, oben ausschließlich Einstellungen; Exportieren innerhalb dieses Dialogs. Name und Zielordner bleiben dort bearbeitbar. Direktstart für Karteikarten/Schreiben/Multiple Choice/Test, darunter Kartenliste mit Importieren, Karte hinzufügen und Speichern.
 - **Lernen:** große zentrale Arbeitsfläche. Desktop Moduszugänge neben/über Karte im Stil der Vorlage; mobil platzsparend und ohne horizontales Scrollen. Genauen Aufbau noch mit Nutzer prüfen.

@@ -1,6 +1,6 @@
 # Betrieb, Updates und Sicherungen
 
-Zielbeschreibung. Der tatsächlich umgesetzte Teil und verbleibende Schritte stehen in `status.md`; automatische Backups und Admin-Wiederherstellung sind noch nicht implementiert.
+Backups und Admin-Wiederherstellung sind implementiert. Der tatsächlich geprüfte Stand und externe Veröffentlichungsvoraussetzungen stehen in [status.md](status.md).
 
 ## Installation
 
@@ -16,7 +16,7 @@ Installierte PWA bleibt bestehen. Neue Oberfläche zentral vom Server ausliefern
 
 ## Vokabel-Backup
 
-Admin verwaltet automatische Sicherungen und manuelle Sicherung. Täglich, wöchentlich oder monatlich, mit frei gewähltem Zeitpunkt/Uhrzeit und Anzahl aufzubewahrender Sicherungen. Keine fest vorgeschriebene Uhrzeit; Nutzer muss Überschneidungen mit anderen Backups/Shutdowns/Updates vermeiden können. Neuester Erfolg und Fehler sichtbar. Älteste Sicherung erst entfernen, nachdem eine neue erfolgreich erstellt wurde. Zeitplan-Randfälle und Standardanzahl noch offen.
+Admin verwaltet automatische Sicherungen und manuelle Sicherung. Täglich, wöchentlich oder monatlich, mit frei gewähltem Zeitpunkt/Uhrzeit und Anzahl aufzubewahrender Sicherungen. Keine fest vorgeschriebene Uhrzeit; Nutzer muss Überschneidungen mit anderen Backups/Shutdowns/Updates vermeiden können. Neuester Erfolg und Fehler sichtbar. Älteste Sicherung erst entfernen, nachdem eine neue erfolgreich erstellt wurde. Standardaufbewahrung: sieben Sicherungen; Zeitplan ist zunächst ausgeschaltet und hat keine voreingestellte Uhrzeit. Es gelten dieselben Kalenderregeln wie bei [Flows](flows.md). Ein fehlgeschlagener Termin wird als Fehler sichtbar und erst zum nächsten Termin oder manuell erneut ausgeführt.
 
 Eine ZIP für die Instanz, darin getrennte Sammlungen je Benutzername. **Nur** Ordnerhierarchie, Kartensatznamen, Karteninhalt und Kartenreihenfolge. Keine Kontodaten/Passwörter, Einstellungen, Flows, Auswahlgedächtnisse, Sitzungen oder Lernhistorie. Dieses Backup ist bewusst keine vollständige Instanzsicherung. Normale Container-Updates erhalten diese zusätzlichen Daten dennoch über `/data`.
 
@@ -28,4 +28,8 @@ Admin erstellt auf neuer Instanz Konten erneut. ZIP-Sammlungen automatisch anhan
 
 Ordnerpfad + Kartensatzname identifizieren den zu ersetzenden Kartensatz. Enthaltene Kartensätze vollständig auf Backup-Stand setzen, fehlende anlegen. Zusätzliche vorhandene Kartensätze unangetastet lassen. Später ergänzte Karten innerhalb eines ersetzten Kartensatzes gehen verloren. Beispiel: Backup enthält Französisch/7a und 7b; vorhandenes 8a bleibt bestehen, 7a und 7b werden ersetzt. Vor Anwendung Übersicht der Ersetzungen zeigen; keine ungefragte komplette Kontolöschung oder zusätzlicher Wiederherstellungsordner.
 
-Identität für Umbenennungen, doppelte Namen in demselben Ordner sowie Import-Sicherheit sind vor Implementierung zu konkretisieren. Backup-Schema versionieren, ZIP-Pfade prüfen, erst nach gültiger Prüfung atomar anwenden und Fehler verständlich melden.
+Zuordnung verwendet die bestehenden normalisierten Benutzernamen (Kleinbuchstaben). Ordner- und Kartensatznamen werden wie in der Sammlung getrimmt, danach exakt und unter Beachtung der Großschreibung verglichen; keine zusätzliche Unicode-Normalisierung. Umbenannte Pfade/Kartensätze gelten als andere Ziele und bleiben zusätzlich bestehen. Ein Ordner/Kartensatz-Namenskonflikt blockiert die gesamte Wiederherstellung. Bestehende Ziel-IDs und Lerneinstellungen bleiben erhalten; ersetzte Karten erhalten neue IDs. Direkte Sitzungen dieser Ziele werden entfernt, unabhängige Flow-Kopien bleiben.
+
+Format 1: manifest.json mit Format, Version, Erstellzeit und Benutzernamen; collections/<benutzername>.json enthält ausschließlich Ordner und Kartensätze mit Karten. Höchstens 2.001 ZIP-Einträge, 5 MB ZIP und 64 MB entpackter Inhalt. Keine beliebigen Pfade oder zusätzlichen Felder. Vollständige Prüfung aller Konten vor Anwendung, auch bei fehlenden Konten. Die Vorschau bindet sich an Archivinhalt, Konto-IDs und Sammlungsrevisionen; Änderungen verlangen eine neue Vorschau. Anwendung über alle betroffenen Konten in einer SQLite-Transaktion. Sicherung schreibt zunächst eine exklusive temporäre Datei mit fsync und benennt sie erst danach um; Rotation betrifft ausschließlich erfolgreich benannte Vokora-Sicherungen. Fehler werden ohne vertrauliche Dateiinhalte angezeigt.
+
+Lokal: VOKORA_BACKUP_DIR bestimmt das Ziel, Standard ./backups. Container: /backups. Keine automatische Einrichtung von Datenträgern. Jeder Betreiber verwendet seine eigene URL; eine feste Projektdomain ist weder erforderlich noch Teil der Installation. Lizenzentscheidung: MIT.

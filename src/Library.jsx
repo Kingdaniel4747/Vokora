@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Flows } from './Flows';
 import { api, uid, go } from './api';
 import { descendantFolders } from '../shared/collection';
 import { TileMenu, MoveDialog } from './CollectionActions';
@@ -21,7 +22,7 @@ const SAMPLE = [
   ['la ville', 'die Stadt'], ['la musique', 'die Musik'], ['la porte', 'die Tür'], ['écrire', 'schreiben'],
 ];
 
-export function Library({ user, collection, saveCollection, sessions, refresh, notify, start, folderId, home, query, onCreate }) {
+export function Library({ user, flows, collection, saveCollection, sessions, refresh, notify, start, folderId, home, query, onCreate }) {
   const [name, setName] = useState(''), [busy, setBusy] = useState(false);
   const [selected, setSelected] = useState([]);
   const [action, setAction] = useState(null);
@@ -94,6 +95,7 @@ export function Library({ user, collection, saveCollection, sessions, refresh, n
       {folders.length + decks.length === 0 ? <div className="empty-panel"><span className="empty-illustration"><Icon name={query ? 'search' : 'cards'} size={38} /></span><h2>{query ? 'Keine Treffer' : 'Noch keine Kartensätze'}</h2>{!query && <><div className="empty-actions"><Button icon="plus" variant="primary" onClick={() => onCreate('deck')}>Kartensatz erstellen</Button><Button icon="import" onClick={() => onCreate('import')}>Importieren</Button></div><button className="text-button" disabled={busy} onClick={sample}>20 Beispielkarten laden</button></>}</div>
       : <div className="collection-grid">{folders.map(item => tile(item, 'folder'))}{decks.map(item => tile(item, 'deck'))}</div>}
     </section>
+    {home && <Flows {...{flows, collection, user, refresh, notify}} />}
     {activeSelection.length > 0 && <div className="selection-bar"><span><strong>{activeSelection.length}</strong> Kartensätze ausgewählt</span><div>{modes.map(mode => <Button key={mode.id} icon={mode.icon} onClick={() => start(activeSelection, mode.id)}>{mode.label}</Button>)}<button className="text-button" onClick={() => setSelected([])}>Aufheben</button></div></div>}
     {ending && <Modal title="Lernrunde beenden?" onClose={() => { if (!busy) setEnding(null); }}><p>Der Zwischenstand für „{ending.state.source.title}“ wird entfernt. Deine Karten bleiben erhalten.</p><div className="dialog-actions"><Button disabled={busy} onClick={() => setEnding(null)}>Abbrechen</Button><Button variant="danger" loading={busy} onClick={endSession}>Beenden</Button></div></Modal>}
     {action?.type === 'rename' && <Modal title="Umbenennen" onClose={() => setAction(null)}><form className="form-stack" onSubmit={rename}><label>Name<input autoFocus required maxLength="120" value={name} onChange={event => setName(event.target.value)} /></label><div className="dialog-actions"><Button type="button" onClick={() => setAction(null)}>Abbrechen</Button><Button variant="primary" loading={busy} type="submit">Speichern</Button></div></form></Modal>}

@@ -1,10 +1,10 @@
 # Bauplan für die Fertigstellung
 
-Stand: 2026-12-07. Reihenfolge für die verbleibende Arbeit; Produktregeln stehen ausschließlich in den verlinkten Themen. Nutzerfeedback zur laufenden Testversion hat Vorrang. Dieser Übergabeauftrag ändert nur Dokumentation, keine Features oder Veröffentlichung.
+Stand: 2026-12-07. Reihenfolge für die verbleibende Arbeit; Produktregeln stehen ausschließlich in den verlinkten Themen. Nutzerfeedback zur laufenden Testversion hat Vorrang. Die Fertigstellung einschließlich Veröffentlichung ist ausdrücklich beauftragt.
 
 ## 1. Flows
 
-Vertrag: [flows.md](flows.md). Noch vollständig zu implementieren.
+Vertrag: [flows.md](flows.md). Implementiert; Verhaltenstests und isolierte Browserprüfung erfolgreich.
 
 - Persistente, kontoprivate Flow-Konfiguration und getrennte, versionierte Kartenkopie; Quellenpicker für Ordner samt Nachkommen, Kartensätze und Einzelkarten.
 - Manuelles Erstellen/Neu-Mischen, Anzahlprüfung, Deduplizierung nach Quellkarten-ID und kleines temporäres Auswahlgedächtnis ohne Lernstatistik.
@@ -15,7 +15,7 @@ Vertrag: [flows.md](flows.md). Noch vollständig zu implementieren.
 
 ## 2. Automatische Backups und Admin-Restore
 
-Vertrag: [operations.md](operations.md). Persönlicher ZIP-Austausch existiert bereits und bleibt ein eigener Ablauf.
+Vertrag: [operations.md](operations.md). Backups/Restore implementiert und über isolierte Verhaltenstests sowie Browser-Vorschau/Anwendung geprüft. Persönlicher ZIP-Austausch bleibt ein eigener Ablauf.
 
 - Admin-Einstellungen für Zeitplan, Uhrzeit, Aufbewahrung, manuelle Sicherung und Status. Sicherer Schreibvorgang in den eingebundenen Backup-Ordner, Rotation erst nach Erfolg.
 - Versioniertes Instanz-ZIP mit getrennten Vokabelsammlungen je Benutzername; keine Zugangsdaten, Einstellungen, Flows oder Sitzungen.
@@ -25,7 +25,7 @@ Vertrag: [operations.md](operations.md). Persönlicher ZIP-Austausch existiert b
 
 ## 3. PWA, Updates und vorbereitetes Offline-Lernen
 
-Verträge: [sync.md](sync.md), [operations.md](operations.md). Aktuell nur Manifest und lokale Entwürfe; kein Service Worker.
+Verträge: [sync.md](sync.md), [operations.md](operations.md). Implementiert und über HTTP-/Client-/Worker-Verhaltenstests geprüft. Im Browser: Offline-Bearbeitung, Wiederverbindung, Konflikt bei Flow-Erneuerung und Update mit erhaltener Eingabe. Offline-Neuladen im eingebauten Browser durch dessen URL-Prüfung blockiert; reale Android-/iPhone-Abnahme bleibt offen.
 
 - App-Shell und vorbereitete eigene Textinhalte lokal vorhalten. Offline-Zustände verständlich anzeigen, nach erster Übertragung möglichst nur Änderungen synchronisieren.
 - Offline-Runden lokal speichern und bei Rückkehr zum Server synchronisieren; Konfliktstände erhalten. Keine fremden Daten bei Konto-/Serverwechsel oder Logout anzeigen.
@@ -35,7 +35,7 @@ Verträge: [sync.md](sync.md), [operations.md](operations.md). Aktuell nur Manif
 
 ## 4. Docker und öffentliche Veröffentlichung fertigstellen
 
-Vertrag: [operations.md](operations.md). Dateien/Workflows existieren, Image ist noch nicht veröffentlicht.
+Vertrag: [operations.md](operations.md). MIT, Compose und vollständiger Workflow mit amd64-/arm64-Containerprüfungen vorhanden. Veröffentlichung und Ergebnis stehen im aktuellen Arbeitsstand.
 
 - Ein Container mit persistentem Datenordner und Backup-Mount. Bestehende Daten migrationsfähig halten; keine neue Datenbank als Standard einführen.
 - Containerbuild, Erstinstallation, Neustart, Update mit vorhandenen Konten/Karten/Sitzungen und Betrieb hinter HTTPS-Proxy tatsächlich prüfen; amd64/arm64-Images prüfen.
@@ -50,7 +50,7 @@ Bereits beantwortete Grundlagen nicht erneut abfragen. Vor dem betroffenen Schri
 - Restore: umbenannte Konten/Kartensätze und Namensnormalisierung; aktuelle Version verbietet doppelte Geschwisternamen. Sitzungen mit ersetzten Quellen nicht still auf falsche Karten beziehen.
 - Mehrere unabhängige Sitzungen desselben Modus für dieselbe Quelle: aktuell eine; verschiedene Modi/Quellen funktionieren parallel.
 - Offlinesynchronisierung: bisherige Revisionskonflikte um Zusammenführung unabhängiger Änderungen erweitern.
-- Lizenz/Remote/Image/Domain sind noch keine feststehenden Werte.
+- Lizenz: MIT. GitHub-Konto: Kingdaniel4747, Repository: Vokora. Image-Adresse: ghcr.io/kingdaniel4747/vokora. Jeder Betreiber wählt seine eigene URL; keine feste Projektdomain erforderlich. Veröffentlichungsstatus steht in status.md.
 
 ## Arbeitsweise bis zur Abnahme
 

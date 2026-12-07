@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { DEFAULT_SETTINGS, parseImport } from '../shared/learning';
+import { mergeCollections } from '../shared/merge';
 import { api, uid, go, download, IMPORT_PROMPT } from './api';
 import { Breadcrumbs } from './Library';
 import { Button, Icon, IconButton, Modal, ModeButtons, SettingsFields } from './ui';
@@ -22,7 +23,7 @@ export function Editor({ deck, user, collection, saveCollection, sessions, refre
   const dirty = JSON.stringify({ ...original.current, settings: original.current.settings || DEFAULT_SETTINGS }) !== JSON.stringify(currentDeck);
   function persistDraft(value, baseline) {
     try { localStorage.setItem(draftKey, JSON.stringify({ ...value, original: baseline })); }
-    catch { notify('Der lokale Speicher ist voll. Bitte speichere deine Änderungen auf dem Server, bevor du diese Seite verlässt.', true); }
+    catch { notify('Der lokale Speicher ist voll. Bitte speichere deine Änderungen auf dem Server, bevor du diese Seite verlässt.', true); return false; } return true;
   }
   useEffect(() => {
     if (dirty) persistDraft(currentDeck, original.current);
@@ -34,6 +35,10 @@ export function Editor({ deck, user, collection, saveCollection, sessions, refre
   function applyRemote(remote) {
     original.current = remote; setCards(remote.cards); setName(remote.name); setParent(remote.parent); setPreferences(remote.settings); localStorage.removeItem(draftKey); setConflict(null);
   }
+  useEffect(() => {
+    const save = event => { event.detail.waits.push(Promise.resolve(!dirty || persistDraft(latestDeck.current,original.current))); };
+    window.addEventListener('vokora-before-update',save);return()=>window.removeEventListener('vokora-before-update',save);
+  }, [dirty]);
   async function save(nextDeck = currentDeck, remoteCollection = null, force = false) {
     const sentFrom = JSON.stringify(currentDeck);
     setBusy(true);
@@ -41,7 +46,11 @@ export function Editor({ deck, user, collection, saveCollection, sessions, refre
       const base = remoteCollection || collection;
       const serverDeck = base.decks.find(item => item.id === deck.id);
       if (!serverDeck) throw new Error('Der Kartensatz wurde inzwischen gelöscht. Exportiere deine lokalen Karten, bevor du den Serverstand lädst.');
-      if (!force && JSON.stringify(serverDeck) !== JSON.stringify(original.current)) { setConflict({ remote: base, local: nextDeck }); return false; }
+      if (!force && JSON.stringify(serverDeck) !== JSON.stringify(original.current)) {
+        const merged=mergeCollections({folders:[],decks:[original.current]},{folders:[],decks:[nextDeck]},{folders:[],decks:[serverDeck],revision:base.revision});
+        if(merged.conflicts.length){setConflict({remote:base,local:nextDeck});return false;}
+        nextDeck=merged.value.decks[0];
+      }
       const result = await saveCollection({ ...base, decks: base.decks.map(item => item.id === deck.id ? nextDeck : item) });
       const saved = result.decks.find(item => item.id === deck.id);
       if (JSON.stringify(latestDeck.current) === sentFrom) applyRemote(saved);
