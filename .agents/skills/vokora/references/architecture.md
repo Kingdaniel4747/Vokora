@@ -1,6 +1,6 @@
 # Technischer Aufbau
 
-## Erste Testversion
+## Implementierter Aufbau
 
 React mit Vite, normales CSS und Tabler Icons. Schriften lokal über Fontsource. Backend: Node.js ab 24, eingebauter HTTP-Server und `node:sqlite`; SQLite mit WAL im Datenordner. Kein separater Datenbank-Container, kein Cloudkonto, keine Modell-API. Einzige zusätzliche Serverbibliothek: fflate für den Sammlungs-ZIP-Export.
 
@@ -29,13 +29,15 @@ Offline-Speicherung und Synchronisierung: [src/offline-client.js](../../../../sr
 
 Flows: [server/flows.mjs](../../../../server/flows.mjs), [shared/flow-selection.js](../../../../shared/flow-selection.js), [src/Flows.jsx](../../../../src/Flows.jsx). Gemeinsame Kalenderberechnung in [server/schedule.mjs](../../../../server/schedule.mjs). Backups/Restore in [server/backups.mjs](../../../../server/backups.mjs) und [src/Backups.jsx](../../../../src/Backups.jsx). Migration 2 ergänzt ausschließlich Tabellen; bestehende Tabellen und Nutzerdaten werden nicht zurückgesetzt.
 
-## Lokale Übergabe
+## Lokale Umgebung und echte Daten
 
-Hauptprojekt: C:/Users/Daniel/Documents/GitHub/Vokora. Der Chat-Arbeitsordner und work/vokora sind temporäre Arbeitskopien. Vor Änderungen Git-Stand prüfen und fremde Änderungen erhalten; bei abweichenden Schreibrechten gezielt autorisierten Zugriff nutzen, nicht still in einer Kopie fertigmelden.
+Hauptprojekt: C:/Users/Daniel/Documents/GitHub/Vokora. Der Chat-Arbeitsordner enthält temporäre Hilfsskripte und private Importdateien; er ist kein zweites Produktrepository. Änderungen im Hauptprojekt vornehmen und fremde Git-Änderungen erhalten.
 
-Die eingerichtete Testversion wurde zuletzt unter http://localhost:4178/ betrieben (PORT=4178); der Standard im Code bleibt 8080. Beim nächsten Chat Erreichbarkeit/Prozess prüfen, keine zweite Instanz auf demselben Port starten. Start im Hauptprojekt nach Build mit PORT=4178 und npm start, bei Windows optional gebündelte Node-24-Laufzeit verwenden. Kein Browser-Reload bei ungesicherten Nutzereingaben erzwingen.
+Der Nutzer lernt inzwischen auf seinem eigenen Server. Die frühere lokale Adresse http://localhost:4178/ enthält ebenfalls echte Nutzerdaten. Vor Eingriffen tatsächlichen Prozess-/Versionsstand prüfen; weder einen Neustart noch eine zweite Instanz auf diesem Port ungefragt als Test einplanen. Frühere isolierte Testserver sind beendet. Der App-Standard bleibt Port 8080.
 
-Lokale data/vokora.sqlite samt WAL und Browser-Entwürfe sind echte Nutzerdaten. Nicht löschen, überschreiben, einchecken oder mit Testfixtures vermischen. Statische Frontendänderungen erfordern einen neuen dist-Build und Browser-Reload; der Server muss dafür normalerweise nicht neu starten. Backendänderungen brauchen einen kontrollierten Serverneustart. Tests nutzen eigene temporäre SQLite-Verzeichnisse. Keine Zugangsdaten in Dokumentation speichern.
+Lokale data/vokora.sqlite samt WAL und Browser-Entwürfe erhalten. Vor der Migration auf 0.2 wurde eine konsistente Sicherheitskopie data/before-0.2-*.sqlite angelegt und Konten, Karten sowie Sitzungen unverändert bestätigt. Diese Dateien sind privat und ignoriert. Keine Datenbank zurücksetzen, Importdateien automatisch anwenden oder echte Inhalte als Testfixture verwenden.
+
+Statische Frontendänderungen brauchen einen neuen dist-Build und einen vom Nutzer gewählten sicheren Browserwechsel; normalerweise keinen Serverneustart. Backendänderungen brauchen einen kontrollierten Neustart. Tests verwenden eigene temporäre SQLite-Verzeichnisse. Auf diesem PC ist kein Docker installiert; echte Containerprüfungen laufen in GitHub Actions.
 
 ## Öffentliche Projektseite
 

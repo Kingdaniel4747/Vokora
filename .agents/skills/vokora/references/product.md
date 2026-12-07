@@ -2,7 +2,7 @@
 
 ## Ziel und Grenzen
 
-Langfristig gepflegte, öffentlich nutzbare Open-Source-Alternative für selbstbestimmtes Vokabellernen. Zuerst für den Nutzer praktisch funktionieren, anschließend Familie/Freunde erproben; keine anfängliche Werbekampagne. Serverbetrieb mit Docker und eigener Domain. Windows 11, Android und iPhone über eine PWA. Native/Standalone-App ohne Server sowie OpenNote-Integration sind spätere Möglichkeiten, keine Erstversionsanforderungen.
+Langfristig gepflegte, öffentlich nutzbare Open-Source-Alternative für selbstbestimmtes Vokabellernen. Die selbst gehostete Web-App und die öffentliche Projektpräsentation sind verfügbar; Feedback und Beiträge sind willkommen. Serverbetrieb mit Docker und eigener HTTPS-Adresse; jeder Betreiber wählt seine URL. Windows-Browser, Android und iPhone sind Zielgeräte der PWA. Native Apps und weitere Integrationen sind Zukunftsideen; siehe roadmap.md. Ein späterer Community-/Reddit-Start ist noch kein Auftrag, dort Beiträge zu veröffentlichen.
 
 Die App stellt Lernstoff bereit und lässt frei lernen. Keine Streaks, Tageslimits, Datums-Lernziele, langfristige Beherrschungswerte oder dauerhafte Lern-/Testhistorie. Wiederholen ist beliebig oft möglich. Fortschritt existiert ausschließlich innerhalb einer angefangenen Sitzung; siehe `sync.md`.
 

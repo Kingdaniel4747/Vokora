@@ -1,19 +1,23 @@
 # Vokora
 
-Selbst gehosteter Vokabeltrainer. Deutsch mit dem Nutzer kommunizieren.
+Selbst gehosteter Vokabeltrainer. Mit dem Nutzer Deutsch sprechen.
 
-## Einstieg pro Aufgabe
+## Einstieg
 
-1. Lies [.agents/skills/vokora/SKILL.md](.agents/skills/vokora/SKILL.md) und dort `references/status.md`.
-2. Lade nur die zur Aufgabe verlinkten Themendateien. Sie sind die verbindliche Projektbeschreibung.
-3. Vergleiche bei Implementierungsaufgaben den dokumentierten Stand mit dem tatsächlichen Code.
+1. Lies [.agents/skills/vokora/SKILL.md](.agents/skills/vokora/SKILL.md).
+2. Lies den dort verlinkten aktuellen Arbeitsstand.
+3. Lade nur die zur neuen Aufgabe benötigten Themenreferenzen und vergleiche sie mit Code und Git-Stand.
 
-Aktuelle Freigabe: bestehende Implementierung vollständig nach dem priorisierten Bauplan fertigstellen, einschließlich Flows, automatischer Backups/Admin-Restore, vorbereitetem Offline-Lernen mit Synchronisierung und Docker-/GitHub-/Image-Veröffentlichung. Details und tatsächlichen Stand aus `references/status.md` lesen; für die Fertigstellung verweist dieser auf den priorisierten Bauplan `references/roadmap.md`. Keine neue Grundsatzbefragung zu bereits dokumentierten Entscheidungen.
+Die bisher beauftragte Fertigstellung und öffentliche Projektpräsentation sind abgeschlossen. Den alten Bauplan nicht als offenen Implementierungsauftrag behandeln. Neue Arbeit richtet sich nach dem aktuellen Nutzerauftrag; bereits geklärte Grundlagen nicht erneut abfragen.
 
-## Kontext pflegen
+## Dokumentation pflegen
 
-Bei neuen Produktentscheidungen und Designkorrekturen die zuständige Referenz im selben Arbeitsschritt aktualisieren. Ersetze überholte Regeln; halte jede Regel an genau einer Stelle. Keine fortlaufenden Chatabschriften oder mehrfachen Zusammenfassungen. Erhalte ungeklärte Fragen ausdrücklich als offen. Pflege in `status.md` nur den aktuellen Arbeitsstand, offene Entscheidungen und nächsten Schritt.
+Entscheidungen und Regeln gehören jeweils in eine zuständige Themenreferenz. Bei Änderungen überholte Aussagen ersetzen. status.md bleibt eine kurze Übergabe mit aktuellem Stand, Prüfbelegen und offenen Punkten; roadmap.md beschreibt nur Etappen und Ausblick. Keine Chatabschriften oder wiederholten Versionsberichte anhängen.
 
-Bei UI-Arbeit zuerst `references/design.md` lesen; neue Ansichten führen die vorhandenen Komponenten und Gestaltungsregeln fort. Relevante installierte Skills gemäß Projekt-Skill nutzen, ohne globale Skills zu verändern.
+Bei UI-Arbeit zuerst references/design.md lesen. Für öffentliche README-/Website-Texte references/website.md verwenden: Diese Dateien werden aus einer gemeinsamen Quelle erzeugt.
 
-Vor Abschluss: `node scripts/check-context.mjs` ausführen; bei Codeänderungen zusätzlich die tatsächlich vorhandenen, passenden Projektprüfungen. Berichtige den Implementierungsstand. Keine Zugangsdaten, Nutzerkarten oder Backups einchecken.
+## Bestand erhalten und prüfen
+
+Der Nutzer lernt auf seinem eigenen Server. Die frühere lokale Instanz und deren Daten sind kein Testbestand. Konten, Karten, Sitzungen und Entwürfe erhalten; Tests ausschließlich isolieren. Keine echten Lerninhalte, Passwörter oder Backups in Git oder Images übernehmen. Details zur lokalen Umgebung stehen in references/architecture.md.
+
+Vor Abschluss npm run check ausführen. Für Codeänderungen passende Verhaltenstests und Produktionsbuild; für Website-Änderungen zusätzlich build:site/check:site gemäß package.json. Reine Dokumentationsbereinigung benötigt keinen neuen App-Release.

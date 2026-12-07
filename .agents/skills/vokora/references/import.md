@@ -12,7 +12,7 @@ Prompt soll nur ein kopierbares JSON-Codefeld liefern, Buchtexte sorgfältig üb
 
 Text einfügen oder Datei hochladen -> Struktur prüfen -> bearbeitbare Vorschau mit Vorderseite, Rückseite und Anzahl -> Nutzer bestätigt Speichern. Markdown-Codeumhüllung darf erkannt werden; Inhalt nicht anhand beliebiger Textstellen erraten. Kaputtes JSON/fehlende Felder/ungültige Kartentexte melden; nichts teilweise oder still verwerfen. Einfügen/Fehler darf Nutzereingabe nicht verlieren.
 
-Standard: neuer Kartensatz. Optional Karten an vorhandenen Kartensatz anhängen. Exakt gleiche Vorder-/Rückseiten-Paare als mögliche Duplikate zeigen und überspringbar machen; keine automatische semantische Zusammenlegung oder Überschreibung beim Anhängen. Bei neuem Kartensatz Zielordner und Name festlegen.
+Über „Erstellen → Importieren“ entsteht ein neuer Kartensatz; der Import im geöffneten Kartensatz hängt Karten an diesen an. Exakt gleiche Vorder-/Rückseiten-Paare als mögliche Duplikate zeigen und überspringbar machen; keine automatische semantische Zusammenlegung oder Überschreibung beim Anhängen. Bei neuem Kartensatz Zielordner und Name festlegen.
 
 ## Dateiaustausch
 
