@@ -5,18 +5,21 @@ import { Library } from './Library';
 import { Editor } from './Editor';
 import { Study } from './Study';
 import { Settings } from './Settings';
-import { Brand, Button, Icon, IconButton, modes } from './ui';
+import { Brand, Button, Icon, IconButton } from './ui';
+import { Header, CreateDialog } from './Header';
 
 export function App() {
   const [boot, setBoot] = useState(null), [fatal, setFatal] = useState('');
   const [route, setRoute] = useState(location.hash.slice(1) || '/');
   const [collection, setCollection] = useState(null), [sessions, setSessions] = useState([]);
   const [toast, setToast] = useState(null), [theme, setTheme] = useState(localStorage.getItem('vokora-theme') || 'light');
+  const [query, setQuery] = useState(''), [creation, setCreation] = useState(null);
   const activeUser = useRef(null), refreshVersion = useRef(0);
   activeUser.current = boot?.user?.id || null;
   useEffect(() => { document.documentElement.dataset.theme = theme; localStorage.setItem('vokora-theme', theme); }, [theme]);
   useEffect(() => { const changed = () => setRoute(location.hash.slice(1) || '/'); window.addEventListener('hashchange', changed); return () => window.removeEventListener('hashchange', changed); }, []);
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [route]);
+  useEffect(() => { if (route !== '/library') setQuery(''); }, [route]);
   useEffect(() => { api('/bootstrap').then(setBoot).catch(error => setFatal(error.message)); }, []);
   const notify = useCallback((message, error = false) => setToast({ message, error, id: Date.now() }), []);
   useEffect(() => { if (!toast) return; const timer = setTimeout(() => setToast(null), 6500); return () => clearTimeout(timer); }, [toast]);
@@ -62,7 +65,7 @@ export function App() {
     try {
       await api('/logout', { method: 'POST' });
       activeUser.current = null; refreshVersion.current++;
-      setBoot(current => ({ ...current, user: null })); setCollection(null); setSessions([]); go('/');
+      setBoot(current => ({ ...current, user: null })); setCollection(null); setSessions([]); setQuery(''); setCreation(null); go('/');
     } catch (error) { notify(error.message, true); }
   }
   if (fatal) return <div className="page-loading"><Brand /><p role="alert">{fatal}</p><Button onClick={() => location.reload()}>Erneut versuchen</Button></div>;
@@ -72,14 +75,17 @@ export function App() {
   const segments = route.split('/').filter(Boolean), section = segments[0];
   const deck = section === 'deck' ? collection.decks.find(item => item.id === segments[1]) : null;
   const common = { user: boot.user, collection, saveCollection, sessions, refresh, notify, start };
-  return <><header className="topbar"><div className="topbar-inner"><a href="#/" className="brand-link" aria-label="Vokora Startseite"><Brand /></a><nav aria-label="Hauptnavigation"><a href="#/" className={!section ? 'active' : ''}><Icon name="home" size={19} /><span>Start</span></a><a href="#/library" className={['library', 'folder', 'deck'].includes(section) ? 'active' : ''}><Icon name="book" size={19} /><span>Sammlung</span></a></nav><div className="topbar-actions"><IconButton icon={theme === 'light' ? 'moon' : 'sun'} label={theme === 'light' ? 'Dunkler Modus' : 'Heller Modus'} onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} /><a href="#/settings" className={`account-button ${section === 'settings' ? 'active' : ''}`} aria-label="Einstellungen"><span className="avatar">{boot.user.username.slice(0, 1).toUpperCase()}</span><span>{boot.user.username}</span><Icon name="settings" size={17} /></a></div></div></header>
+  const onCreate = kind => setCreation({ kind, parent: section === 'folder' ? segments[1] : deck?.parent || null });
+  const onSearch = value => { setQuery(value); if (value) go('/library'); };
+  return <><Header user={boot.user} section={section} theme={theme} setTheme={setTheme} query={query} onSearch={onSearch} onCreate={onCreate} />
     <main className={`main ${section === 'study' ? 'study-main' : ''}`}>
       {section === 'study' ? <Study key={segments[1]} id={segments[1]} {...common} />
         : section === 'settings' ? <Settings {...common} onUserChange={user => { if (activeUser.current === user.id) setBoot(current => ({ ...current, user })); }} logout={logout} />
         : section === 'deck' && deck ? <Editor key={deck.id} deck={deck} importOpen={segments[2] === 'import'} {...common} />
         : section === 'deck' ? <div className="empty-panel"><h1>Kartensatz nicht gefunden</h1><a href="#/library">Zur Sammlung</a></div>
-        : <Library {...common} folderId={section === 'folder' ? segments[1] : null} home={!section} />}
+        : <Library {...common} folderId={section === 'folder' ? segments[1] : null} home={!section} query={query} onCreate={onCreate} />}
     </main>
+    {creation && <CreateDialog key={`${creation.kind}:${creation.parent}`} {...creation} {...common} onClose={() => setCreation(null)} />}
     <footer className="site-footer"><span>Vokora <span className="muted">· Deine Wörter. Dein Tempo.</span></span><span className="version">Testversion 0.1</span></footer>
     {toast && <div className={`toast ${toast.error ? 'error' : ''}`} role={toast.error ? 'alert' : 'status'}><Icon name={toast.error ? 'offline' : 'check'} size={20} /><span>{toast.message}</span><IconButton icon="x" label="Hinweis schließen" onClick={() => setToast(null)} /></div>}
   </>;
