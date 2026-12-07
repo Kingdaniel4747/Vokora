@@ -6,7 +6,7 @@ Stand: 2026-12-07. Vokora 0.2.2; beauftragte Fertigstellung und anschließende U
 
 Bestehende Konten-, Sammlungs- und Lernfunktionen erhalten. Flows mit Quellenwahl (Ordner/Nachkommen, Kartensätze, Einzelkarten), unabhängigen versionierten Kopien, drei Lernmodi, Auswahlgedächtnis und manueller/zeitgesteuerter Erneuerung. Automatische/manuelle Vokabelbackups mit Rotation, Status und atomarem Admin-Restore nach Vorschau. PWA-App-Shell, kontogebundener Offline-Speicher, lokale Runden, Wiederverbindung, inkrementeller Dokumentabgleich und Dreiwege-Zusammenführung. Konkurrenz- und Strukturkonflikte bleiben wählbar/exportierbar. Sichere Updates erhalten Eingaben. Details ausschließlich in den Themenreferenzen.
 
-MIT-Lizenz, Drittanbietertexte, iOS-/PWA-Symbole, Compose/Env/README und CI mit verpflichtenden amd64-/arm64-Installations-, Neustart-, Containerersatz- und HTTPS-Proxy-Prüfungen vorhanden. Öffentlicher Quellcode: [Kingdaniel4747/Vokora](https://github.com/Kingdaniel4747/Vokora). Remote origin eingerichtet; main veröffentlicht. Letzter Funktionsstand ddb6c56 (0.2.1).
+MIT-Lizenz, Drittanbietertexte, iOS-/PWA-Symbole, Compose/Env/README und CI mit verpflichtenden amd64-/arm64-Installations-, Neustart-, Containerersatz- und HTTPS-Proxy-Prüfungen vorhanden. Öffentlicher Quellcode: [Kingdaniel4747/Vokora](https://github.com/Kingdaniel4747/Vokora). Remote origin eingerichtet; main veröffentlicht. Letzter Funktionsstand 34c3baf (0.2.2).
 
 ## Geprüft
 
@@ -18,7 +18,7 @@ Isolierter Browser: Flow mit überlappender Quelle und wöchentlichem Zeitplan, 
 
 Hauptrepository C:/Users/Daniel/Documents/GitHub/Vokora. Die echte Instanz unter http://localhost:4178 läuft auf 0.2.0. Vor kontrolliertem Neustart konsistente SQLite-Sicherheitskopie unter data/before-0.2-*.sqlite erstellt (ignoriert, nicht veröffentlicht). Nach Migration wurden Konten, Anmeldungen, Sammlungen und Sitzungen per Fingerabdruck unverändert bestätigt. Kein Datenbank-Reset und kein erzwungener Browser-Reload. Lokale Daten, Sicherheitskopien und Testdaten bleiben außerhalb von Git/Image.
 
-Docker ist auf diesem PC nicht installiert. Tatsächlicher [Publish-Lauf für 0.2.1](https://github.com/Kingdaniel4747/Vokora/actions/runs/47825688475) erfolgreich: amd64 und arm64 gebaut und gestartet, Daten nach Neustart/Containerersatz erhalten, echte HTTPS-Proxy-Prüfung mit isoliertem Zertifikat erfolgreich. Image öffentlich unter ghcr.io/kingdaniel4747/vokora:latest. Anonymer Manifest- und Layerabruf für beide Architekturen bestätigt; beide tragen Funktionscommit ddb6c56. Digest: sha256:8edb39669d6b21749b350d0d813b2cdaf61c5104cde96e6f0c340a6eb4b6c55e.
+Docker ist auf diesem PC nicht installiert. Tatsächlicher [Publish-Lauf für 0.2.2](https://github.com/Kingdaniel4747/Vokora/actions/runs/47827701429) erfolgreich: amd64 und arm64 gebaut und gestartet, Daten nach Neustart/Containerersatz erhalten, echte HTTPS-Proxy-Prüfung mit isoliertem Zertifikat erfolgreich. Image öffentlich unter ghcr.io/kingdaniel4747/vokora:latest. Anonymer Manifest- und Layerabruf für beide Architekturen bestätigt; beide tragen Funktionscommit 34c3baf. Digest: sha256:d2bc056709e47858b72c1ee9d4f1fe27810769d6cedd2558b3a8acfb801d30dc.
 
 Zusätzliche [Compose-Abnahme](https://github.com/Kingdaniel4747/Vokora/actions/runs/47795752985) auf frischem Runner erfolgreich: nur compose.yaml und .env für die Installation, kein Quellcode-Klon oder Build, anonymer Image-Pull, Erstinstallation, Neustart und Containerersatz mit erhaltenen Konten/Karten/Sitzungen. Der separat geladene Testclient dient nur den HTTP-Assertions. Jeder Betreiber wählt seine eigene URL; keine feste Projektdomain erforderlich. Isolierte lokale Testserver 4180/4181 beendet.
 
@@ -28,7 +28,7 @@ UI-Korrektur nach den Handyfotos umgesetzt: leicht gedämpfter heller Modus, mob
 
 ## Tipp-Korrektur 0.2.2
 
-Lernkarte unterdrückt jetzt den nativen mobilen Tipp-Highlight und versehentliche Textauswahl direkt am anklickbaren Container. Umdrehen per Klick/Enter und sichtbarer Tastaturfokus im isolierten Browser geprüft; 23 Tests, Build und Kontextprüfung erfolgreich. Kein echter Smartphone-Touchtest verfügbar. Image-Veröffentlichung läuft.
+Lernkarte unterdrückt jetzt den nativen mobilen Tipp-Highlight und versehentliche Textauswahl direkt am anklickbaren Container. Umdrehen per Klick/Enter und sichtbarer Tastaturfokus im isolierten Browser geprüft; 23 Tests, Build und Kontextprüfung erfolgreich. Kein echter Smartphone-Touchtest verfügbar. Image-Veröffentlichung einschließlich amd64-/arm64-Prüfungen erfolgreich; anonymen Manifest- und Layerabruf bestätigt. Isolierter Testserver beendet.
 
 ## Nächster Schritt / Grenzen
 
