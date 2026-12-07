@@ -6,7 +6,7 @@ Speichern ist ausschließlich Fortsetzungshilfe, keine langfristige Lernhistorie
 
 Sitzung hält Karten-Snapshot, Richtung, Zufallsreihenfolge, aktuelle Karte, Eingabe/Antwortzustand, abgeschlossene Karten und Wiederholungswarteschlange. Test zusätzlich alle bisherigen Eingaben. Fortschritt zeitnah lokal und bei Verbindung auf dem Server persistieren, nicht nur beim Schließen des Fensters. Gerä­tewechsel setzt nach Synchronisierung exakt dort fort.
 
-„Fortsetzen“ öffnet den Zwischenstand. „Neu starten“ ersetzt ausdrücklich nur die entsprechende Sitzung. Abschluss entfernt den fortsetzbaren Zustand; keine Test-/Lernhistorie anhängen. Ein laufender Karten-Snapshot bleibt bei Änderungen seiner Originalkarten stabil; neue Runden nutzen den aktuellen Bestand.
+„Fortsetzen“ öffnet den Zwischenstand. „Neu starten“ ersetzt ausdrücklich nur die entsprechende Sitzung. „Beenden“ an einer angefangenen Runde auf der Startseite entfernt nach kurzer Bestätigung ausschließlich deren Zwischenstand, einschließlich lokalem Entwurf. Kartensatz und andere Sitzungen bleiben erhalten. Bei zwischenzeitlichen Änderungen auf einem anderen Gerät zuerst Konflikt melden. Abschluss entfernt den fortsetzbaren Zustand; keine Test-/Lernhistorie anhängen. Ein laufender Karten-Snapshot bleibt bei Änderungen seiner Originalkarten stabil; neue Runden nutzen den aktuellen Bestand.
 
 Kartensatz löschen löscht direkte zugehörige Sitzungen. Bestehende Flow-Kopien sind unabhängig; deren Lebenszyklus steht in `flows.md`. Flow-Erneuerung löscht ausdrücklich auch dessen Sitzungen.
 

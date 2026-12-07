@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { uid, go } from './api';
+import { api, uid, go } from './api';
 import { descendantFolders } from '../shared/collection';
 import { TileMenu, MoveDialog } from './CollectionActions';
-import { Button, Icon, Modal, modes } from './ui';
+import { Button, Icon, IconButton, Modal, modes } from './ui';
 
 export function folderDecks(collection, id) {
   const folders = descendantFolders(collection, id);
@@ -25,6 +25,7 @@ export function Library({ user, collection, saveCollection, sessions, refresh, n
   const [name, setName] = useState(''), [busy, setBusy] = useState(false);
   const [selected, setSelected] = useState([]);
   const [action, setAction] = useState(null);
+  const [ending, setEnding] = useState(null);
   const folder = folderId ? collection.folders.find(item => item.id === folderId) : null;
   if (folderId && !folder) return <div className="empty-panel"><h1>Ordner nicht gefunden</h1><a href="#/library">Zur Sammlung</a></div>;
   const find = value => value.name.toLocaleLowerCase().includes(query.toLocaleLowerCase());
@@ -61,6 +62,17 @@ export function Library({ user, collection, saveCollection, sessions, refresh, n
     } catch (error) { notify(error.message, true); }
     finally { setBusy(false); }
   }
+  async function endSession() {
+    setBusy(true);
+    try {
+      await api(`/sessions/${ending.id}`, { method: 'DELETE', body: { revision: ending.revision } });
+      localStorage.removeItem(`vokora-session:${user.id}:${ending.id}`);
+      setEnding(null); await refresh(); notify('Lernrunde beendet.');
+    } catch (error) {
+      if (error.status === 404) { setEnding(null); await refresh(); }
+      else { if (error.status === 409) setEnding(error.current); notify(error.message, true); }
+    } finally { setBusy(false); }
+  }
   function tile(item, kind) {
     const ids = kind === 'folder' ? folderDecks(collection, item.id).map(deck => deck.id) : [item.id];
     const checked = ids.length > 0 && ids.every(id => activeSelection.includes(id));
@@ -76,13 +88,14 @@ export function Library({ user, collection, saveCollection, sessions, refresh, n
     {home && sessions.length > 0 && <section className="resume-section"><div className="section-title"><h2>Weiter, wo du warst</h2></div><div className="resume-grid">{sessions.map(session => {
       const state = session.state, mode = modes.find(item => item.id === state.mode);
       const count = state.mode === 'test' ? Object.values(state.answers).filter(value => value.trim()).length : state.done.length;
-      return <button className="resume-card" key={session.id} onClick={() => go(`/study/${session.id}`)}><span className="square-icon"><Icon name={mode.icon} /></span><span className="resume-info"><strong>{state.source.title}</strong><small>{mode.label} · {count} von {state.cards.length}</small><span className="mini-track"><span style={{ width: `${count / state.cards.length * 100}%` }} /></span></span><Icon name="play" size={19} /></button>;
+      return <article className="resume-card" key={session.id}><button className="resume-open" onClick={() => go(`/study/${session.id}`)}><span className="square-icon"><Icon name={mode.icon} /></span><span className="resume-info"><strong>{state.source.title}</strong><small>{mode.label} · {count} von {state.cards.length}</small><span className="mini-track"><span style={{ width: `${count / state.cards.length * 100}%` }} /></span></span><Icon name="play" size={19} /></button><IconButton icon="x" label={`${state.source.title} – ${mode.label}: Lernrunde beenden`} onClick={() => setEnding(session)} /></article>;
     })}</div></section>}
     <section><div className="section-title library-title"><div><h2>{home ? 'Deine Sammlung' : 'In diesem Ordner'}</h2>{!home && <span className="muted small">{folders.length} Ordner · {decks.length} {decks.length === 1 ? 'Kartensatz' : 'Kartensätze'}</span>}</div></div>
       {folders.length + decks.length === 0 ? <div className="empty-panel"><span className="empty-illustration"><Icon name={query ? 'search' : 'cards'} size={38} /></span><h2>{query ? 'Keine Treffer' : 'Noch keine Kartensätze'}</h2>{!query && <><div className="empty-actions"><Button icon="plus" variant="primary" onClick={() => onCreate('deck')}>Kartensatz erstellen</Button><Button icon="import" onClick={() => onCreate('import')}>Importieren</Button></div><button className="text-button" disabled={busy} onClick={sample}>20 Beispielkarten laden</button></>}</div>
       : <div className="collection-grid">{folders.map(item => tile(item, 'folder'))}{decks.map(item => tile(item, 'deck'))}</div>}
     </section>
     {activeSelection.length > 0 && <div className="selection-bar"><span><strong>{activeSelection.length}</strong> Kartensätze ausgewählt</span><div>{modes.map(mode => <Button key={mode.id} icon={mode.icon} onClick={() => start(activeSelection, mode.id)}>{mode.label}</Button>)}<button className="text-button" onClick={() => setSelected([])}>Aufheben</button></div></div>}
+    {ending && <Modal title="Lernrunde beenden?" onClose={() => { if (!busy) setEnding(null); }}><p>Der Zwischenstand für „{ending.state.source.title}“ wird entfernt. Deine Karten bleiben erhalten.</p><div className="dialog-actions"><Button disabled={busy} onClick={() => setEnding(null)}>Abbrechen</Button><Button variant="danger" loading={busy} onClick={endSession}>Beenden</Button></div></Modal>}
     {action?.type === 'rename' && <Modal title="Umbenennen" onClose={() => setAction(null)}><form className="form-stack" onSubmit={rename}><label>Name<input autoFocus required maxLength="120" value={name} onChange={event => setName(event.target.value)} /></label><div className="dialog-actions"><Button type="button" onClick={() => setAction(null)}>Abbrechen</Button><Button variant="primary" loading={busy} type="submit">Speichern</Button></div></form></Modal>}
     {action?.type === 'move' && <MoveDialog collection={collection} itemId={action.item.id} saveCollection={saveCollection} notify={notify} onClose={() => setAction(null)} />}
     {action?.type === 'delete' && <Modal title={action.kind === 'folder' ? 'Ordner löschen?' : 'Kartensatz löschen?'} onClose={() => setAction(null)}><p>„{action.item.name}“{action.kind === 'folder' ? `, alle Unterordner und ${folderDecks(collection, action.item.id).length} enthaltene Kartensätze` : ` und ${action.item.cards.length} Karten`} sowie die zugehörigen Sitzungen werden gelöscht.</p><div className="dialog-actions"><Button onClick={() => setAction(null)}>Abbrechen</Button><Button variant="danger" loading={busy} onClick={remove}>Löschen</Button></div></Modal>}

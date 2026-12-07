@@ -99,7 +99,8 @@ strong { font-weight: 600; }
 .section-title > div:first-child > .small { display: inline-block; margin-top: 6px; }
 .resume-section { margin: 0 0 44px; }
 .resume-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.resume-card { background: var(--surface); color: var(--text); padding: 19px; display: flex; gap: 15px; align-items: center; text-align: left; border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); transition: border-color .15s, transform .15s; }
+.resume-card { background: var(--surface); color: var(--text); padding: 12px; display: flex; gap: 4px; align-items: center; text-align: left; border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); transition: border-color .15s, transform .15s; }
+.resume-open { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; padding: 7px; color: inherit; background: transparent; border: 0; text-align: left; border-radius: 6px; }
 .resume-card:hover { border-color: var(--primary); transform: translateY(-2px); }
 .resume-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
 .resume-info strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; }

@@ -68,6 +68,11 @@ test('accounts, resumable sessions, conflict protection and restart persistence 
     assert.equal((await request('/api/collection', 'GET', undefined, learner.cookie)).value.decks.length, 0);
     assert.equal((await request(`/api/sessions/${cards.value.id}`, 'GET', undefined, learner.cookie)).status, 404);
     assert.equal((await request('/api/users', 'GET', undefined, learner.cookie)).status, 403);
+    assert.equal((await request(`/api/sessions/${writing.value.id}`, 'DELETE', { revision: 0 }, learner.cookie)).status, 404);
+    assert.equal((await request(`/api/sessions/${writing.value.id}`, 'DELETE', { revision: 0 }, cookie)).status, 200);
+    assert.equal((await request(`/api/sessions/${writing.value.id}`, 'GET', undefined, cookie)).status, 404);
+    assert.equal((await request('/api/sessions', 'GET', undefined, cookie)).value.length, 1);
+    assert.equal((await request('/api/collection', 'GET', undefined, cookie)).value.decks[0].cards.length, 4);
     for (let attempt = 0; attempt < 12; attempt++) await request('/api/login', 'POST', { username: 'admin', password: 'a-wrong-fixture-password' });
     assert.equal((await request('/api/login', 'POST', { username: 'admin', password: 'a-strong-fixture-password' })).status, 429);
     assert.equal((await request('/api/login', 'POST', { username: 'learner', password: 'a-second-fixture-password' })).status, 200);

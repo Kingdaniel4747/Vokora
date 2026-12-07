@@ -35,7 +35,7 @@ Die Tabelle beschreibt die Herkunft aus Quenti. Verbindliche aktuelle Tokenwerte
 
 ## Ansichten
 
-- **Start:** Nur „Hallo Name“, „Weiter, wo du warst“ und „Deine Sammlung“. Keine Eyebrows wie „Dein Lernraum“, Motivationssätze oder Untertitel „Deine offenen Runden“. Flows sind unterhalb der Sammlung vorgesehen, aber noch nicht implementiert.
+- **Start:** Nur „Hallo Name“, „Weiter, wo du warst“ und „Deine Sammlung“. Keine Eyebrows wie „Dein Lernraum“, Motivationssätze oder Untertitel „Deine offenen Runden“. Angefangene Runden haben neben dem Fortsetzen-Zugang einen separaten X-Knopf „Lernrunde beenden“ mit kurzem Bestätigungsdialog; keine verschachtelten Buttons. Flows sind unterhalb der Sammlung vorgesehen, aber noch nicht implementiert.
 - **Sammlung/Ordner:** Titel „Deine Sammlung“ bzw. Ordnername, darunter „In diesem Ordner“ mit Anzahl. Globale Kopfzeile mit Suche und „Erstellen“-Menü, keine zweite Werkzeugleiste am Seitentitel. Die Suche findet Ordner und Kartensätze kontoweit und führt zur Sammlung. Kacheln zeigen ein Drei-Punkte-Menü für Umbenennen, Verschieben und Löschen. Keine losgelösten Ordneraktionen am Seitenende. Verschieben erfolgt einzeln über das Kachelmenü mit einer Zielordnerauswahl.
 - **Kartensatz:** Pfad, Titel, Anzahl, oben ausschließlich Einstellungen; Exportieren innerhalb dieses Dialogs. Name und Zielordner bleiben dort bearbeitbar. Direktstart für Karteikarten/Schreiben/Multiple Choice/Test, darunter Kartenliste mit Importieren, Karte hinzufügen und Speichern.
 - **Lernen:** große zentrale Arbeitsfläche. Desktop Moduszugänge neben/über Karte im Stil der Vorlage; mobil platzsparend und ohne horizontales Scrollen. Genauen Aufbau noch mit Nutzer prüfen.
