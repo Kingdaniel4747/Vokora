@@ -56,6 +56,8 @@ jobs:
           }
           start
           node scripts/container-smoke.mjs seed
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout work/proxy-key.pem -out work/proxy-cert.pem -subj /CN=localhost -days 1 2>/dev/null
+          node scripts/proxy-smoke.mjs
           docker restart vokora-smoke
           node scripts/container-smoke.mjs verify
           docker rm -f vokora-smoke
