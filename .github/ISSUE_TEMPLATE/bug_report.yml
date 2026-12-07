@@ -1,0 +1,27 @@
+name: Bug report / Fehler melden
+description: Report a reproducible problem with Vokora.
+body:
+  - type: markdown
+    attributes:
+      value: "Use sample cards. Do not share passwords, private vocabulary, databases or backups. Deutsch und Englisch sind willkommen."
+  - type: input
+    id: version
+    attributes:
+      label: Vokora version
+      description: Shown in Settings / Einstellungen.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device and deployment
+      placeholder: "Chrome on Android; Docker arm64"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include expected and actual behaviour.
+    validations:
+      required: true

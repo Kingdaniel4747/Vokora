@@ -1,11 +1,43 @@
-# An Vokora arbeiten
+# Contributing to Vokora
 
-Beginne mit [AGENTS.md](AGENTS.md) und dem verlinkten Projekt-Skill. Der aktuelle Umfang steht in dessen Arbeitsstand; eine Planungsaufgabe erteilt keine pauschale Implementierungsfreigabe.
+Vokora is a small self-hosted vocabulary app in active development. Bug reports, documentation fixes, real-device tests and focused code contributions are welcome. German and English are both fine.
 
-- Kleine, vollständige Änderungen; vorhandene Komponenten erweitern.
-- Verhalten und Designentscheidungen im jeweiligen Referenzdokument aktualisieren, überholte Abschnitte ersetzen.
-- Den aktuellen Code anhand seiner Konfiguration prüfen; keine veralteten Befehlslisten duplizieren.
-- Sinnvolle Verhaltensprüfungen passend zur Änderung ausführen. Verbindliche Befehle in package.json: npm test, npm run build und npm run check. Für reine Dokumentationsänderungen genügt npm run check; Codeverhalten mit passenden Tests prüfen.
-- Datenschutz: echte Lerninhalte, Passwörter, lokale Daten und Sicherungen bleiben außerhalb von Git.
+## Report a problem
 
-Vor dem öffentlichen Release müssen Lizenz, Image-Adresse und eine tatsächlich geprüfte Installation feststehen.
+Search existing [issues](https://github.com/Kingdaniel4747/Vokora/issues), then include the app version (Settings), browser/device, expected result and the exact steps to reproduce it. Use invented cards. Do not upload passwords, private learning content, database files or backups.
+
+## Suggest a feature
+
+Describe the learning problem and an example before proposing a solution. Discuss substantial changes before writing a large pull request. The [public roadmap](https://kingdaniel4747.github.io/Vokora/guide/roadmap/) separates shipped features, validation gaps and future ideas. Native apps have no committed date.
+
+## Work on the app
+
+Read [AGENTS.md](AGENTS.md) and its project references first. Use Node.js 24+ and npm. Keep changes small, extend existing components and preserve the documented learning rules and design. Tests must use an isolated temporary database. Never reset a real data directory.
+
+~~~sh
+npm ci
+npm run dev
+npm test
+npm run build
+npm run check
+~~~
+
+Test the affected behaviour, including mobile keyboard/focus when changing the interface. New product decisions belong in the responsible reference, with outdated wording replaced. No private cards, credentials or backups belong in Git or Docker images.
+
+## Work on the public website and guides
+
+The public content source is [website/content.mjs](website/content.mjs). Both language versions, HTML, Markdown guides and READMEs are generated from it by [website/build-site.mjs](website/build-site.mjs). Edit the source and build again; do not edit generated guides independently. Keep features factual and distinguish plans from available software.
+
+~~~sh
+npm run build:site
+npm run check:site
+npm run check
+~~~
+
+Commit the generated README files, docs and version badges alongside source edits. Check desktop and small-phone layouts. Screenshots must use an isolated demo account and invented content. The existing V logo and locally bundled fonts are reused.
+
+GitHub Pages publishes only site-dist. It never contains private application data. See [website operations](.agents/skills/vokora/references/website.md).
+
+## Pull requests and license
+
+Explain the user-visible change, why it is needed and what you checked. Include relevant screenshots for interface changes. Contributions are distributed under the repository's [MIT license](LICENSE); preserve third-party notices.

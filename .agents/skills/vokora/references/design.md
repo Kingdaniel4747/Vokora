@@ -51,3 +51,7 @@ Texte kurz und einheitlich halten. Keine Werbesprüche oder zusätzlichen erklä
 Android und iPhone sind vollwertige Zielgeräte. Bedienelemente bei schmalen Ansichten sinnvoll stapeln, ausreichende Tippflächen, Bildschirmtastatur berücksichtigen und lange Wörter umbrechen. Primäre Aktionen erreichbar halten; nicht einfach Desktop verkleinern. Neue Mobile-Muster zuerst als Vorschlag kennzeichnen, dann verbindlich hier festhalten.
 
 Fehler knapp mit konkretem Grund nahe Aktion beziehungsweise als Hinweis unten zeigen; Eingaben und Auswahl erhalten. Keine ungefragten Pop-ups oder pro Start wiederholten Einstellungen. Offline-Vorbereitung läuft ohne dauerhaften Erfolgshinweis. Nur Offlinebetrieb, ausstehende Synchronisierung, Speicherprobleme, Konflikte und verfügbare Updates dezent anzeigen.
+
+## Öffentliche Projektpräsentation
+
+README und Projektwebseite verwenden das bestehende Vokora-SVG-Logo, Schriften und Farbwelt. ArtCraft-Launcher-Aufbau nur als Strukturvorlage: zentrierter Markenkopf, wahre Badges und echte App-Vorschauen mit Beispieldaten. Webseite mit ruhigen Abschnitten für Funktionen, Anleitung und Community; keine erfundenen Nutzerzahlen, Ratings oder fertigen nativen Apps. Details und Inhaltszuständigkeit in [website.md](website.md).

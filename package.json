@@ -11,7 +11,9 @@
     "build": "node scripts/build.mjs",
     "start": "node server/index.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check": "node scripts/check-context.mjs"
+    "check": "node scripts/check-context.mjs",
+    "build:site": "node website/build-site.mjs",
+    "check:site": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "@fontsource/open-sans": "^5.2.7",

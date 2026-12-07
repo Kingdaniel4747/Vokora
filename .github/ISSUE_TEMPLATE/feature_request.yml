@@ -1,0 +1,14 @@
+name: Idea / Verbesserungsidee
+description: Describe the learning problem you would like to solve.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem do you have?
+      description: A concrete example helps. Deutsch und Englisch sind willkommen.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Suggested solution and alternatives

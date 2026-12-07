@@ -13,3 +13,8 @@ work
 *.db
 *.sqlite*
 *.zip
+
+# Public project website is deployed separately
+website
+docs
+site-dist

@@ -36,3 +36,7 @@ Hauptprojekt: C:/Users/Daniel/Documents/GitHub/Vokora. Der Chat-Arbeitsordner un
 Die eingerichtete Testversion wurde zuletzt unter http://localhost:4178/ betrieben (PORT=4178); der Standard im Code bleibt 8080. Beim nächsten Chat Erreichbarkeit/Prozess prüfen, keine zweite Instanz auf demselben Port starten. Start im Hauptprojekt nach Build mit PORT=4178 und npm start, bei Windows optional gebündelte Node-24-Laufzeit verwenden. Kein Browser-Reload bei ungesicherten Nutzereingaben erzwingen.
 
 Lokale data/vokora.sqlite samt WAL und Browser-Entwürfe sind echte Nutzerdaten. Nicht löschen, überschreiben, einchecken oder mit Testfixtures vermischen. Statische Frontendänderungen erfordern einen neuen dist-Build und Browser-Reload; der Server muss dafür normalerweise nicht neu starten. Backendänderungen brauchen einen kontrollierten Serverneustart. Tests nutzen eigene temporäre SQLite-Verzeichnisse. Keine Zugangsdaten in Dokumentation speichern.
+
+## Öffentliche Projektseite
+
+Die von der Lern-App getrennte statische GitHub-Pages-Webseite und die generierten öffentlichen Anleitungen stehen in [website.md](website.md). Inhaltsquelle website/content.mjs; Build und Prüfung über npm run build:site und npm run check:site.

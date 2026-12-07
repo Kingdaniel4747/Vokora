@@ -1,75 +1,107 @@
-# Vokora
+<p align="center"><a href="https://kingdaniel4747.github.io/Vokora/"><img src="website/assets/icon.svg" width="112" height="112" alt="Vokora logo"></a></p>
 
-**Deine Wörter. Dein Tempo.** Ein selbst gehosteter Vokabeltrainer mit privaten Konten, Ordnern und Kartensätzen.
+<h1 align="center">Vokora</h1>
 
-- Karteikarten, Schreiben, Multiple Choice und schriftlicher Test mit fortsetzbaren Runden.
-- JSON-Import mit Vorschau, Kartensatz-Export und persönlicher ZIP-Austausch.
-- Flows aus Ordnern, Kartensätzen und Einzelkarten; unabhängige Kartenkopien und optionale automatische Erneuerung.
-- Automatische Vokabelsicherungen mit Aufbewahrung und Admin-Wiederherstellung nach Vorschau.
-- Installierbare PWA mit vorbereiteter Textsammlung, Offline-Lernen und Konfliktauswahl beim Synchronisieren.
-- Helle/dunkle Darstellung, lokale Schriften, keine Streaks und keine integrierte KI.
+<p align="center"><b>Deine Wörter. Dein Tempo.</b><br>Eine freie Alternative zu Quizlet und Anki für alle, die Vokabeln üben und ihre Sammlung selbst verwalten möchten. Ohne Abo, Streaks oder Lernpflichten.</p>
+
+<p align="center"><img src="website/assets/version-de.svg" alt="v0.2.2"> <img src="website/assets/license-de.svg" alt="MIT"> <img src="website/assets/status-de.svg" alt="Work in progress"> <img src="website/assets/language-de.svg" alt="App: Deutsch"> <img src="website/assets/stack-de.svg" alt="JavaScript · React"> <img src="website/assets/hosting-de.svg" alt="Docker · amd64 / arm64"><br><a href="https://github.com/Kingdaniel4747/Vokora/actions/workflows/docker-image.yml"><img src="https://github.com/Kingdaniel4747/Vokora/actions/workflows/docker-image.yml/badge.svg" alt="Docker checks and publication"></a></p>
+
+<p align="center"><a href="https://kingdaniel4747.github.io/Vokora/"><b>Webseite</b></a> · <a href="https://kingdaniel4747.github.io/Vokora/guide/install/">Selbst hosten</a> · <a href="https://kingdaniel4747.github.io/Vokora/guide/learn/">Anleitung</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="README.en.md">English</a></p>
+
+<p align="center"><img src="website/assets/study-desktop.jpg" width="900" alt="Vokora: real flashcard study view with sample data"></p>
+
+> Vokora ist eine junge, selbst gehostete Web-App. Native Apps für Handy und Desktop sind eine Zukunftsidee, noch kein verfügbarer Download. Feedback und Beiträge helfen bei den nächsten Schritten.
+
+## Funktionen
+
+- **Vier Lernmodi.** Karteikarten, Schreiben, Multiple Choice und schriftliche Tests. Falsche Karten kommen in Lernrunden wieder.
+- **Deine Ordnung.** Verschachtelte Ordner, Kartensätze und private Konten. Import und Export halten deine Texte beweglich.
+- **Flexible Flows.** Stelle Lernrunden aus mehreren Quellen zusammen. Mit unabhängigen Kartenkopien und optionaler Erneuerung.
+- **Vorbereitet offline.** Lerne unterwegs mit zuvor geladenen Inhalten und synchronisiere später mit deinem Server.
+- **Sicherungen.** Automatische Vokabelbackups und Admin-Wiederherstellung mit Vorschau.
+- **Einfach selbst hosten.** Ein Docker-Container, SQLite und zwei dauerhafte Ordner. Kein externer Dienst nötig.
+
+## Design und Sprache
+
+Outfit und Open Sans, blau getönte helle und dunkle Flächen, eine reduzierte mobile Lernansicht. Die App-Oberfläche ist derzeit Deutsch; Kartentexte unterstützen andere Sprachen. Webseite und Anleitung gibt es auf Deutsch und Englisch.
+
+| Sammlung und Editor | Mobiles Lernen |
+| --- | --- |
+| <img src="website/assets/deck-desktop.jpg" width="620" alt="Vokora deck with sample cards"> | <img src="website/assets/study-mobile.jpg" width="220" alt="Vokora mobile flashcard"> |
+
+Die echte Lernansicht mit Beispieldaten. Desktop und Handy, hell und dunkel.
 
 ## Installation mit Docker
 
-Auf dem eigenen Server nur [compose.yaml](compose.yaml) und [.env.example](.env.example) als .env speichern. Daten- und Backup-Pfade, Port und Zeitzone in .env wählen. Dann:
+Docker und Docker Compose vorausgesetzt. Zwei Dateien genügen:
 
 ```sh
+mkdir vokora
+cd vokora
+curl -fsSLo compose.yaml https://raw.githubusercontent.com/Kingdaniel4747/Vokora/main/compose.yaml
+curl -fsSLo .env https://raw.githubusercontent.com/Kingdaniel4747/Vokora/main/.env.example
+# Jetzt .env bearbeiten: Port, Daten-/Backup-Pfade und Zeitzone wählen.
 docker compose up -d
 ```
 
-Das Image ist ghcr.io/kingdaniel4747/vokora:latest; Veröffentlichung und tatsächlich geprüfter Stand stehen im [Arbeitsstand](.agents/skills/vokora/references/status.md). Ein Quellcode-Klon oder eigener Build ist bei veröffentlichtem Image nicht erforderlich. Das erste Admin-Konto wird beim ersten Aufruf selbst angelegt, weitere Konten in den Einstellungen. Es gibt keine voreingestellten Zugangsdaten.
+Lokal unter http://localhost:8080 öffnen und das erste Admin-Konto erstellen. Für produktive Nutzung und PWA HTTPS am eigenen Reverse Proxy einrichten. Vokora benötigt den URL-Stamm; kein Unterpfadbetrieb. /data und /backups dauerhaft einbinden. Kein Quellcode-Klon oder eigener Build nötig.
 
-Vokora hört im Container auf Port 8080. /data enthält die dauerhafte SQLite-Datenbank einschließlich Konten, Karten, Flows und Sitzungen; /backups enthält Vokabelsicherungen. Beide Mounts bei Updates beibehalten. Nicht mehrere Vokora-Prozesse auf demselben Datenordner betreiben.
-
-Jeder Betreiber verwendet seine eigene URL oder Domain. Für produktive PWA-Nutzung HTTPS am eigenen Reverse Proxy einrichten; dieser leitet Host und X-Forwarded-Proto korrekt weiter. Vokora muss dabei am URL-Stamm erreichbar sein, Unterpfadbetrieb wird nicht unterstützt. Für einen rein lokalen Test genügt localhost. HTTP über eine LAN-IP bietet nur Online-Betrieb. Die Dateien in der App werden ohne externe Schriften oder Medien geladen.
+[Anleitung](https://kingdaniel4747.github.io/Vokora/guide/install/) · [Compose](compose.yaml) · [.env](.env.example) · [Container image](https://github.com/Kingdaniel4747/Vokora/pkgs/container/vokora)
 
 ## Updates
+
+Vorher bei gestopptem Container den vollständigen Datenordner extern sichern. Bestehende Mounts beibehalten:
 
 ```sh
 docker compose pull
 docker compose up -d
 ```
 
-Konten, Karten und Sitzungen bleiben in /data erhalten; Migrationen erweitern die bestehende Datenbank. Vor einem Update den Datenordner bei gestopptem Container extern sichern. Ein älteres Image verweigert das Öffnen eines neueren, unbekannten Schemas. Rückkehr zu einer älteren Version benötigt daher ein passendes Datenordner-Backup.
+Konten, Karten und Sitzungen bleiben im Datenordner erhalten. Offene App-Fenster bieten „Update verfügbar“ an. Vokabel-ZIPs sind keine vollständigen Instanzbackups.
 
-Offene PWA-Fenster bieten „Update verfügbar“ an. Der Wechsel sichert aktuelle Eingaben; offene Dialoge zuerst schließen. Andere Tabs werden nicht ungefragt neu geladen.
+## Anleitung
 
-## Offline lernen
+- [Vokora mit Docker installieren und aktualisieren](docs/de/install.md)
+- [Sammlung anlegen und Vokabeln lernen](docs/de/learn.md)
+- [Vokabeln importieren, exportieren und teilen](docs/de/import.md)
+- [Flows aus Ordnern, Kartensätzen und Einzelkarten](docs/de/flows.md)
+- [Offline lernen, synchronisieren und die PWA installieren](docs/de/offline.md)
+- [Vokabelbackups und Admin-Wiederherstellung](docs/de/backups.md)
+- [Fragen zu Vokora, Quizlet, Anki und Self-Hosting](docs/de/faq.md)
+- [Entwicklungsstand und Ausblick](docs/de/roadmap.md)
 
-Die App einmal angemeldet online öffnen und auf „Offline vorbereitet“ warten. Eigene Textsammlung, Flows und offene Runden stehen dann lokal bereit. Lernen und neue Runden sind offline möglich; Kontenverwaltung, Flow-Einstellungen, Neu-Mischen und Sicherungen benötigen Verbindung. Ein Neustart einer bereits vorbereiteten Runde benötigt Verbindung; Fortsetzen geht offline.
+Für KI-Assistenten und Textwerkzeuge: [llms.txt](https://kingdaniel4747.github.io/Vokora/llms.txt) · [Vollständige Textfassung](https://kingdaniel4747.github.io/Vokora/llms-full.txt). Dies ist eine zusätzliche Lesefassung, keine Garantie für Aufnahme in KI-Antworten.
 
-Lokale Änderungen werden beim nächsten Serverkontakt synchronisiert. Unabhängige Kartenänderungen werden zusammengeführt. Bei gegensätzlichen Änderungen stehen beide Fassungen zur Auswahl; lokale Inhalte können vorher exportiert werden. Erneuerte Flow-Kopien werden nicht als alte Auswahl wiederhergestellt. Abmelden entfernt private Offline-Inhalte dieses Geräts. Speicher kann vom Browser oder Betriebssystem entfernt werden; der Server bleibt die dauerhafte Ablage. Reale Android-/iPhone-Abnahme ist noch offen.
+## Aktueller Stand und Grenzen
 
-## Sicherungen und Wiederherstellung
+Version **0.2.2** · MIT · Work in progress.
 
-Admin-Einstellungen bieten einen frei wählbaren täglichen, wöchentlichen oder monatlichen Zeitplan, Aufbewahrung (anfangs sieben) und „Jetzt sichern“. Kein Zeitplan ist vorgegeben. Zeitpläne haben eine explizite Zeitzone. Monatsende wird auf den letzten Tag gekürzt; fehlende Sommerzeit-Uhrzeiten werden übersprungen und doppelte Uhrzeiten einmal ausgeführt. Verpasste Termine werden beim Neustart einmal nachgeholt.
+Vokora ist eine unabhängige Quizlet-/Anki-Alternative für einfaches Self-Hosting. Kein langfristiger SRS-Algorithmus, keine integrierte KI, keine Medienkarten, kein direkter .apkg-/Quizlet-/CSV-Import und keine native App. Vorbereitetes Offline-Lernen ist implementiert; vollständige reale Android-/iPhone-Abnahme steht noch aus. Native Apps sind eine Zukunftsidee ohne Termin.
 
-Eine Instanz-ZIP enthält ausschließlich Ordner und Karten je Benutzername. Sie enthält keine Passwörter, Kontoeinstellungen, Flows oder Sitzungen und ersetzt keine vollständige Sicherung von /data. Der Sicherungsordner lässt sich per Mount auf den gewünschten Datenträger legen. Rotation erfolgt erst nach einer erfolgreichen neuen Sicherung.
+## Mitmachen
 
-Zur Wiederherstellung auf einer neuen Instanz zuerst die Konten unter denselben Benutzernamen erstellen, dann die ZIP als Admin öffnen. Die Vorschau nennt Ersetzungen und fehlende Konten. Kartensätze werden nach exaktem Ordnerpfad und Name ersetzt; zusätzliche Kartensätze bleiben erhalten. Direkte Runden ersetzter Kartensätze enden. Umbenannte Pfade zählen als andere Ziele. Grenzen: 5 MB ZIP, 64 MB entpackter Inhalt. Der persönliche ZIP-Import bleibt ein eigener Ablauf mit zusätzlichem Importordner.
+Fehler, Geräteerfahrungen und konkrete Ideen sind in GitHub Issues willkommen. Größere Änderungen bitte vorher besprechen. Keine privaten Karten oder Zugangsdaten veröffentlichen.
+
+[Issues](https://github.com/Kingdaniel4747/Vokora/issues) · [CONTRIBUTING](CONTRIBUTING.md) · [Ausblick](https://kingdaniel4747.github.io/Vokora/guide/roadmap/)
 
 ## Entwicklung
 
-Node.js 24 oder neuer und npm:
+Node.js 24+ / npm:
 
 ```sh
 npm ci
-npm run build
-npm start
-```
-
-Standard: http://localhost:8080. PORT, HOST, VOKORA_DATA_DIR (./data) und VOKORA_BACKUP_DIR (./backups) sind konfigurierbar. npm run dev startet Backend und Vite gemeinsam. Einen eigenen lokalen Container baut docker compose -f compose.local.yaml up -d --build.
-
-```sh
+npm run dev
+# Prüfungen
 npm test
 npm run build
 npm run check
+# Öffentliche Webseite bauen und prüfen
+npm run build:site
+npm run check:site
 ```
 
-Der [Image-Workflow](.github/workflows/docker-image.yml) veröffentlicht erst nach Verhaltensprüfungen, Build und tatsächlichen Installations-/Neustart-/Containerersatztests für amd64 und arm64. Für anonymes Pull muss das GHCR-Paket öffentlich sein. Der Container-Smoke-Test ist ausschließlich für eine leere isolierte Testinstanz bestimmt.
+Produktionsstart: npm run build und npm start, standardmäßig http://localhost:8080. Konfiguration: PORT, HOST, VOKORA_DATA_DIR und VOKORA_BACKUP_DIR. Die Projektregeln beginnen in [AGENTS.md](AGENTS.md).
 
-[AGENTS.md](AGENTS.md), [Projekt-Skill](.agents/skills/vokora/SKILL.md), [Arbeitsstand](.agents/skills/vokora/references/status.md) und [Bauplan](.agents/skills/vokora/references/roadmap.md) beschreiben Produkt und Abnahme. Siehe [CONTRIBUTING.md](CONTRIBUTING.md).
+## Lizenz und Herkunft
 
-## Lizenz
-
-[MIT](LICENSE). Quenti ist Designreferenz; dessen Code wurde nicht übernommen. Die eingebundenen Bibliotheken und Schriften behalten ihre eigenen Lizenzen; siehe [Drittanbieterhinweise](THIRD_PARTY_NOTICES.md).
+[MIT](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md). Quenti dient als Designreferenz; dessen Code wurde nicht übernommen. Die README-Anordnung orientiert sich am ArtCraft Launcher; Texte, Marke und App-Abbildungen stammen aus Vokora. Keine Verbindung zu Quizlet, Anki oder ArtCraft.

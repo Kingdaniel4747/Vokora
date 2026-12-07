@@ -30,6 +30,10 @@ UI-Korrektur nach den Handyfotos umgesetzt: leicht gedämpfter heller Modus, mob
 
 Lernkarte unterdrückt jetzt den nativen mobilen Tipp-Highlight und versehentliche Textauswahl direkt am anklickbaren Container. Umdrehen per Klick/Enter und sichtbarer Tastaturfokus im isolierten Browser geprüft; 23 Tests, Build und Kontextprüfung erfolgreich. Kein echter Smartphone-Touchtest verfügbar. Image-Veröffentlichung einschließlich amd64-/arm64-Prüfungen erfolgreich; anonymen Manifest- und Layerabruf bestätigt. Isolierter Testserver beendet.
 
+## Öffentliche Projektseite und Anleitung
+
+README mit Logo, Tatsachen-Badges und echten Beispiel-Abbildungen nach ArtCraft-Launcher-Aufbau erneuert. Vollständige deutsche/englische Anleitungen für Installation/Updates, Lernen, Import, Flows, Offline/PWA, Backups, FAQ und Ausblick. Statische Pages-Seite, Sitemap, strukturierte Daten und Textfassungen aus gemeinsamer Quelle. Pflege und SEO-Grenzen ausschließlich in [website.md](website.md). Lokal 18 Seiten und 406 Links/Assets geprüft, Browser Desktop sowie 320/390px ohne Überlauf, Sprachwechsel/Installation/Bilder erfolgreich, keine Konsolenfehler. Veröffentlichung und Live-Abnahme stehen noch aus.
+
 ## Nächster Schritt / Grenzen
 
 Der Nutzer betreibt Vokora inzwischen auf seinem eigenen Server. Diesen Server nicht mit der lokalen Testinstanz verwechseln; kein Zugriff darauf und kein Fernupdate ausgeführt. Betreiber aktualisiert sein bestehendes Compose-Deployment mit dem neuen Image.
