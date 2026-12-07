@@ -4,7 +4,7 @@
 
 Karteikarten, Schreiben und Multiple Choice verwenden dieselbe Sitzungslogik. Gesamte gewählte Sammlung lernen, immer gemischt; keine Teilmengen im normalen Kartensatzstart. Teilmengen sind über Flow oder Test möglich. Lernrichtung einstellbar: Vorderseite zu Rückseite, umgekehrt oder zufällig je Karte; persönliche Standards und Kartensatz-Abweichungen. Nutzerbeispiel: deutsches Wort zeigen, Französisch antworten.
 
-„Richtig“ schließt die Karte für diese Runde ab. „Falsch“ reiht nur diese abgefragte Karte nach einigen anderen wieder ein. Wiederholtes Falsch wiederholt diesen Vorgang. Abstand variabel; drei bis sieben andere Karten ist eine vorläufige Implementierungsidee, kein fest bestätigter Parameter. Bei wenigen verbleibenden Karten muss der Abstand kürzer werden. Jede Karte bleibt bis zu einer richtigen Bewertung offen.
+„Richtig“ schließt die Karte für diese Runde ab. „Falsch“ reiht nur diese abgefragte Karte nach einigen anderen wieder ein. Wiederholtes Falsch wiederholt diesen Vorgang. Abstand variabel; aktuell drei bis sieben andere Karten, als technische Umsetzung des gewünschten variablen Abstands. Bei wenigen verbleibenden Karten muss der Abstand kürzer werden. Jede Karte bleibt bis zu einer richtigen Bewertung offen.
 
 Fortschritt = Anzahl abgeschlossener unterschiedlicher Karten / Anzahl Karten der Runde. Beispiel: 15 Antwortversuche, aber nur fünf von 30 Karten abgeschlossen -> 5/30. Wiederholungen erhöhen den Zähler nicht. Nach Abschluss ist derselbe Stoff sofort erneut lernbar, ohne Tagesstatus oder langfristige Speicherung.
 

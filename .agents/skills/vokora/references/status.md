@@ -12,13 +12,15 @@ Dockerfile, lokales Build-Compose, späteres Image-Compose und GitHub-CI/Publish
 
 ## Geprüft / Grenzen
 
-Elf Verhaltenstests: Antwortregeln, Wiederholungen, Zeichenabgleich, Import, Kontotrennung, parallele Sitzungen, Revisionskonflikte, Export, Testabgabe und Daten nach Serverneustart. Produktionsbuild und Kontextverweise geprüft. Im Browser: Import, Karteikartenrunde bis Abschluss, Schreiben mit Tippfehler, Multiple Choice, Pause/Fortsetzen und Vokabeltest-Auswertung; Desktop und 390px-Breite. Keine Browser-Konsolenfehler beobachtet.
+Elf Verhaltenstests: Antwortregeln, Wiederholungen, Zeichenabgleich, Import, Kontotrennung, parallele Sitzungen, Revisionskonflikte, Export, Testabgabe und Daten nach Serverneustart. Produktionsbuild und Kontextverweise geprüft. Im Browser: Import, Karteikartenrunde bis Abschluss, Schreiben mit Tippfehler, Multiple Choice, Pause/Fortsetzen und Vokabeltest-Auswertung; Desktop und 390px-Breite. Kopfzeile/Erstellen-Menü und mobile Suche geprüft. Beenden-Dialog auf Startseite geöffnet/abgebrochen; erfolgreicher Sitzungs-DELETE, Kontotrennung und Erhalt anderer Runden/Karten über HTTP-Test geprüft. Keine echten Nutzerrunden für Tests gelöscht. Keine Browser-Konsolenfehler beobachtet.
 
 Docker fehlt auf diesem Windows-PC: Containerbuild und echtes Android/iPhone noch nicht geprüft. Keine Zusage zu vollständigem Offline-Betrieb. Server nötig; lokale Entwürfe helfen bei Unterbrechung. Ergebnisübersicht lebt nur bis Verlassen/Neuladen der abgeschlossenen Sitzung. Sammlungskonflikte betreffen derzeit das gesamte Dokument, noch keine automatische Zusammenführung unabhängiger Offline-Kartenänderungen.
 
-## Nächste Schritte
+## Übergabe und nächste Schritte
 
 
-Nutzer probiert mit eigenen Vokabeln und gibt Bedienungs-/Designfeedback. Änderungen direkt in den betroffenen Referenzen konsolidieren. Anschließend Flows, automatische Backups/Restore und vollständigen PWA-Offline-/Updateablauf ausbauen; die Zielregeln stehen bereits in den Themenreferenzen.
+Nächster Chat beginnt im tatsächlichen Repository C:/Users/Daniel/Documents/GitHub/Vokora mit AGENTS.md und diesem Stand. Geordneter Restumfang und Abnahmekriterien: [roadmap.md](roadmap.md). Zuerst aktuelles Nutzerfeedback berücksichtigen, anschließend Flows, Backups/Restore, PWA/Offline und Veröffentlichung in getrennten vollständigen Etappen. Noch keine davon als vorhanden darstellen.
 
-Offen: konkrete Open-Source-Lizenz, GitHub-Owner/Remote, Image-Adresse, Domain/Proxy; Zeitplan-Randfälle; mehrere Instanzen desselben Modus für dieselbe Quelle. Erste Version hält eine Sitzung pro Quellenauswahl und Modus. ZIP-Austauschimport ergänzt einen neuen Ordner, überschreibt keine bestehende Sammlung; Admin-Backup-Restore ist noch nicht implementiert.
+Aktueller Quellstand vor dieser Dokumentationsübergabe: Commit 072a3c1. Laufende lokale Testversion unter http://localhost:4178/; Nutzer arbeitet darin mit echten Daten. Nicht zum Testen zurücksetzen. Technische Orientierung und Startbefehle: [architecture.md](architecture.md). Der Chat-Arbeitsordner unter Documents/Codex und dessen work/vokora sind nur Arbeitskopien, nicht das Hauptprojekt.
+
+Offen: Lizenz, GitHub-Owner/Remote, Image-Adresse, Domain/Proxy; Zeitplan-Randfälle; mehrere Instanzen desselben Modus für dieselbe Quelle. Keine offenen Grundlagen aus dem Chat erneut abfragen. ZIP-Austauschimport ergänzt einen neuen Ordner und ist kein Admin-Restore.

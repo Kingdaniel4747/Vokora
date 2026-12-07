@@ -43,7 +43,7 @@ Updates: `docker compose pull` und `docker compose up -d`. Den dauerhaften Daten
 
 ## Projektwissen und Entwicklung
 
-[AGENTS.md](AGENTS.md) ist der Einstieg für neue Chats im Repository. Der [Projekt-Skill](.agents/skills/vokora/SKILL.md) lädt gezielt kurze Referenzen für Funktionen, Design und Betrieb. Der [Arbeitsstand](.agents/skills/vokora/references/status.md) trennt umgesetzt und geplant. Claude Code erreicht denselben Einstieg über `CLAUDE.md`.
+[AGENTS.md](AGENTS.md) ist der Einstieg für neue Chats im Repository. Der [Projekt-Skill](.agents/skills/vokora/SKILL.md) lädt gezielt kurze Referenzen für Funktionen, Design und Betrieb. Der [Arbeitsstand](.agents/skills/vokora/references/status.md) trennt umgesetzt und geplant; der [Bauplan](.agents/skills/vokora/references/roadmap.md) führt die verbleibenden Etappen mit Abnahmekriterien auf. Claude Code erreicht denselben Einstieg über `CLAUDE.md`.
 
 ```sh
 npm test

@@ -1,5 +1,7 @@
 # Flows
 
+Zielvertrag; bisher keine Flow-Oberfläche, Persistenz oder Erneuerung implementiert. Umsetzungsschritte: [roadmap.md](roadmap.md).
+
 ## Definition und Auswahl
 
 Ein benannter Flow speichert Quellen, gewünschte Kartenanzahl und optional einen Erneuerungszeitplan. Quellen frei kombinieren: ganze Ordner inklusive Unterordner, Kartensätze und ausgewählte einzelne Karten. Quellenüberlappung darf dieselbe Quellkarte nicht doppelt auswählen.
