@@ -2,7 +2,7 @@
 
 ## Richtung und Verbindlichkeit
 
-Der Nutzer wünscht eine **enge visuelle Orientierung an Quenti**: Anordnung, Kacheln, Ansichten, Lernoberfläche und Icons. Unsere Produktlogik bleibt eigenständig. Kein freies Neudesign bei jedem Feature. App-Name Vokora; eigenes Logo noch offen. Quenti-Code wurde recherchiert, nicht importiert. Vor tatsächlicher Code-/Assetübernahme Herkunft und Lizenz dokumentieren; keine pauschale Übernahme sämtlicher Quenti-Funktionen.
+Der Nutzer wünscht eine **enge visuelle Orientierung an Quenti**: Anordnung, Kacheln, Ansichten, Lernoberfläche und Icons. Unsere Produktlogik bleibt eigenständig. Kein freies Neudesign bei jedem Feature. App-Name Vokora; vorhandenes V-SVG als gemeinsame App- und Projektmarke verwenden. Quenti-Code wurde recherchiert, nicht importiert. Vor tatsächlicher Code-/Assetübernahme Herkunft und Lizenz dokumentieren; keine pauschale Übernahme sämtlicher Quenti-Funktionen.
 
 Bei jeder UI-Aufgabe diese Datei lesen. Bei Nutzerkorrekturen die betroffene Regel hier ersetzen, statt Varianten in einem Änderungsprotokoll zu stapeln. Vorhandene Komponenten erweitern. Ein neues wiederverwendbares Muster hier ergänzen, sobald es beschlossen wird. Grundansichten, Flows und Server-Backups sind implementiert.
 
