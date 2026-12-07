@@ -63,7 +63,7 @@ jobs:
           docker rm -f vokora-smoke
           start
           node scripts/container-smoke.mjs verify
-          docker exec vokora-smoke sh -c 'test "$(id -u)" != 0 && test -n "$(find /backups -name "vokora-*.zip" -print -quit)"'
+          docker exec vokora-smoke node -e "const fs=require('node:fs'); const uid=/^Uid:\s+(\d+)/m.exec(fs.readFileSync('/proc/1/status','utf8')); if(!uid || Number(uid[1])===0 || !fs.readdirSync('/backups').some(n=>n.startsWith('vokora-')&&n.endsWith('.zip'))) process.exit(1)"
       - name: Container diagnostics and cleanup
         if: always()
         run: |
