@@ -52,7 +52,7 @@ export function createOfflineClient({ network, store, announce = () => {}, clear
       } catch (error) {
         if (error.status === 409) { lastSync = 0; return; }
         // A structural collision (e.g. two equal names) is also a reviewable conflict.
-        if (error.status === 400) { conflict = { kind: 'collection', paths: [error.message], base: state.collectionBase, local: state.collection, remote: delta.collection || state.collectionBase }; status(); return; }
+        if (error.status === 400) { conflict = { kind: 'collection', structural:true, paths: [error.message], base: state.collectionBase, local: state.collection, remote: delta.collection || state.collectionBase }; status(); return; }
         throw error;
       }
     }
@@ -183,10 +183,11 @@ export function createOfflineClient({ network, store, announce = () => {}, clear
   async function resolve(choice) {
     await load(); assertOwner(); if (!conflict) return;
     if (conflict.kind === 'collection') {
-      const merged = mergeCollections(conflict.base, conflict.local, conflict.remote, choice);
+      const merged = conflict.structural ? {value:{...(choice==='remote'?conflict.remote:conflict.local),revision:conflict.remote.revision}} : mergeCollections(conflict.base, conflict.local, conflict.remote, choice);
       try { state.collection = await remote('/collection', { method: 'PUT', body: merged.value }); delete state.collectionBase; }
       catch(error){
         if(error.status===409){conflict.remote=await remote('/collection');conflict.paths=mergeCollections(conflict.base,conflict.local,conflict.remote).conflicts;status();throw changed('Der Serverstand wurde erneut geändert. Bitte vergleiche die Stände nochmal.');}
+        if(error.status===400){conflict.structural=true;conflict.paths=[error.message];status();throw changed('Die gemeinsame Ordnerstruktur ist ungültig. Bitte wähle eine vollständige Fassung.');}
         throw error;
       }
     } else {

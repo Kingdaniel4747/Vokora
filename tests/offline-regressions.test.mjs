@@ -51,6 +51,13 @@ test('lost online start replies, in-flight collection saves and renewed conflict
     await assert.rejects(() => client.resolve('local'), error => error.status === 409);
     await client.resolve('local');
     assert.equal((await network('/collection')).decks[0].cards[0].front, 'local'); assert.equal((await network('/collection')).decks[0].cards[0].back, 'newer remote');
+    // Concurrent equal folder names require an explicit full-collection choice.
+    disconnected=true;
+    local=await client.call('/collection');local.folders.push({id:'local-folder',name:'Gleich',parent:null});await client.call('/collection',{method:'PUT',body:local});
+    disconnected=false;
+    remote=await network('/collection');remote.folders.push({id:'remote-folder',name:'Gleich',parent:null});await network('/collection',{method:'PUT',body:remote});
+    await client.synchronize();assert.equal(status.conflict.structural,true);
+    await client.resolve('remote');assert.equal((await network('/collection')).folders.length,1);
     // Keep an A conflict in memory, then switch the origin to B in another tab.
     disconnected = true;
     local = await client.call('/collection'); local.decks[0].cards[0].front = 'private-A'; await client.call('/collection', { method: 'PUT', body: local });
