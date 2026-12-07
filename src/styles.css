@@ -1,16 +1,16 @@
 :root {
   font-family: 'Open Sans', sans-serif;
   color: #202636;
-  background: #f7f8fb;
+  background: var(--page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --page: #f7f8fb;
-  --surface: #fff;
-  --soft: #f3f5f9;
+  --page: #e9edf4;
+  --surface: #f5f7fb;
+  --soft: #e1e7f0;
   --text: #202636;
-  --muted: #6b7486;
-  --border: #e2e6ee;
+  --muted: #59667b;
+  --border: #c8d1df;
   --primary: #1a5fff;
   --primary-hover: #114fdc;
   --tint: #edf2ff;
@@ -31,7 +31,7 @@
   --red: #ff9aab; --red-bg: #422a36; --shadow: 0 8px 20px -10px #0005;
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; background: var(--page); color: var(--text); }
+body { margin: 0; min-width: 0; min-height: 100dvh; background: var(--page); color: var(--text); }
 button, input, textarea, select { font: inherit; }
 button, a, input[type='checkbox'], select { -webkit-tap-highlight-color: transparent; }
 button, a { touch-action: manipulation; }
@@ -154,8 +154,6 @@ strong { font-weight: 600; }
 .selection-bar > span { font-size: 13px; }
 .selection-bar > div { display: flex; gap: 6px; flex-wrap: wrap; }
 .selection-bar .button { font-size: 12px; padding: 8px 11px; }
-.site-footer { max-width: 1232px; margin: 0 auto; padding: 22px 40px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
-.site-footer > span:first-child { color: var(--text); }
 .version { font-size: 10px; letter-spacing: .3px; }
 .page-loading { min-height: 75dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 30px; text-align: center; }
 .spin { animation: spin 1s linear infinite; }
@@ -207,8 +205,6 @@ input[type='checkbox'] { accent-color: var(--primary); width: 18px; height: 18px
 .mode-button small { display: block; font-size: 10px; margin-top: 4px; color: var(--muted); }
 .mode-button > svg { color: var(--muted); }
 .count-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 25px; padding: 0 8px; border-radius: 6px; margin-left: 6px; color: var(--muted); background: var(--soft); vertical-align: middle; font: 12px 'Open Sans', sans-serif; }
-.save-indicator { display: flex; gap: 5px; align-items: center; font-size: 11px; color: var(--muted); margin-top: 7px; }
-.save-indicator.unsaved { color: #a36b1c; }
 .card-list-search { width: 100%; margin-bottom: 18px; background: transparent; border: none; border-bottom: 1px solid var(--border); border-radius: 0; padding: 0; }
 .card-list-search input { width: 100%; }
 .card-list { display: flex; flex-direction: column; gap: 10px; }
@@ -397,8 +393,6 @@ input[type='checkbox'] { accent-color: var(--primary); width: 18px; height: 18px
   .flip-container { min-height: 340px; }
   .learning-word { font-size: 33px; }
   .choice-answer { padding: 13px; }
-  .site-footer { padding: 20px; }
-  .site-footer .muted { display: none; }
 }
 @media (max-width: 460px) {
   .collection-heading h1 { font-size: clamp(23px, 6.8vw, 32px); }
@@ -513,3 +507,50 @@ input[type='checkbox'] { accent-color: var(--primary); width: 18px; height: 18px
 
 .offline-status { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px; padding:16px 24px; color:var(--muted); font-size:12px; }
 .offline-status .button { font-size:12px; }
+
+/* Compact editor and profile controls. */
+.page-heading.deck-heading { flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px; margin-bottom: 24px; }
+.deck-heading h1 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.cards-section .section-title.cards-toolbar { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.cards-toolbar h2 { font-size: 22px; }
+.card-tools { display: flex; gap: 4px; }
+.card-tools .icon-button { min-width: 44px; min-height: 44px; }
+.editor-save-bar { height: 0; }
+.editor-save-bar .button { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); box-shadow: var(--shadow); z-index: 15; }
+.cards-section:has(.editor-save-bar) { padding-bottom: 72px; }
+.appearance-settings { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.appearance-settings label { width: min(240px, 55%); }
+.profile-footer { display: grid; justify-items: center; gap: 16px; }
+.profile-footer .button { width: min(100%, 400px); min-height: 52px; }
+.profile-footer p { margin: 0; }
+.study-mobile-restart { display: none; }
+.study-heading { margin-bottom: 24px; }
+.study-heading > div:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+.study-save { grid-column: 3; }
+@media (max-width: 760px) {
+  .study-topbar { display: none; }
+  .main.study-main { padding: 12px 16px max(24px, env(safe-area-inset-bottom)); }
+  .study-heading { grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; margin-bottom: 16px; }
+  .study-heading > .button { min-width: 44px; min-height: 44px; padding: 0; }
+  .study-exit-label { display: none; }
+  .study-heading > div:nth-child(2) { align-items: center; text-align: center; }
+  .study-heading strong { font-size: 17px; }
+  .study-heading .study-mobile-restart { display: inline-flex; min-width: 44px; min-height: 44px; }
+  .study-save { grid-column: 1 / -1; justify-content: center; }
+  .study-layout { gap: 0; }
+  .study-sidebar { display: none; }
+  .progress-caption { justify-content: flex-end; margin-bottom: 8px; font-size: 12px; }
+  .progress-caption > span { display: none; }
+  .progress-track { margin-bottom: 16px; }
+  .learning-surface, .flip-container { min-height: clamp(240px, 48svh, 440px); }
+  .learning-surface { padding: 20px; }
+  .card-side-label, .flip-hint, .keyboard-hint, .answer-comparison small { display: none; }
+  .rating-buttons { margin-top: 12px; gap: 12px; }
+  .rating-buttons .button { min-height: 52px; }
+  .breadcrumbs { gap: 6px; font-size: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .mode-grid { margin-bottom: 24px; }
+  .mode-button { min-height: 60px; padding: 12px; }
+  .cards-toolbar h2 { font-size: 20px; }
+  .card-list-search { margin-bottom: 16px; }
+  .appearance-settings { gap: 16px; }
+}

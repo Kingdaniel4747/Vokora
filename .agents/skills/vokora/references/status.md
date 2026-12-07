@@ -1,6 +1,6 @@
 # Arbeitsstand
 
-Stand: 2026-12-07. Vokora 0.2.0; beauftragte Fertigstellung implementiert.
+Stand: 2026-12-07. Vokora 0.2.1; beauftragte Fertigstellung und anschließende UI-Vereinfachung implementiert.
 
 ## Umgesetzt
 
@@ -23,5 +23,7 @@ Docker ist auf diesem PC nicht installiert. Tatsächlicher [Publish-Lauf](https:
 Zusätzliche [Compose-Abnahme](https://github.com/Kingdaniel4747/Vokora/actions/runs/47795752985) auf frischem Runner erfolgreich: nur compose.yaml und .env für die Installation, kein Quellcode-Klon oder Build, anonymer Image-Pull, Erstinstallation, Neustart und Containerersatz mit erhaltenen Konten/Karten/Sitzungen. Der separat geladene Testclient dient nur den HTTP-Assertions. Jeder Betreiber wählt seine eigene URL; keine feste Projektdomain erforderlich. Isolierte lokale Testserver 4180/4181 beendet.
 
 ## Nächster Schritt / Grenzen
+
+UI-Korrektur nach den Handyfotos umgesetzt: leicht gedämpfter heller Modus, mobil fokussierte Lernfläche, kompakte Kartensatzwerkzeuge, Darstellung/Version in Einstellungen, einzelner Abmelden-Knopf, keine globale Fußleiste oder dauerhafte Offline-Erfolgsmeldung. Verbindliche Regeln ausschließlich in [design.md](design.md). Browserprüfung mit isolierter SQLite und erfundenen Testkarten: vier Lernmodi, Bewertung/Fortschritt, Neustart-Abbruch, Pause, Editoränderung/Hinzufügen/Speichern/Suche und Importdialog. Hell mobil und Dunkel auf Desktop geprüft; keine echte Sammlung importiert oder geändert. 23 Verhaltenstests, Produktionsbuild, Kontext- und Diffprüfung erfolgreich. Testeingabe und Fortschritt über Pause/Update erhalten; keine Browser-Konsolenfehler. Veröffentlichung von 0.2.1 steht noch aus.
 
 Keine Veröffentlichungszugänge oder Lizenzentscheidungen mehr offen. Verbleibende externe Abnahme: vorbereitetes Offline-Neuladen und PWA-Installation auf echten Android-/iPhone-Geräten prüfen; das eingebettete Browserwerkzeug kann den Offline-Navigationsfall nicht ausführen. Mehrere unabhängige Runden desselben Modus für dieselbe Quelle bleiben außerhalb des vereinbarten aktuellen Modells; verschiedene Quellen/Modi funktionieren parallel. Vorbereitung/Browser-Speicher ist keine 100-prozentige Datengarantie. Bauplan: [roadmap.md](roadmap.md).

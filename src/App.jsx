@@ -79,17 +79,16 @@ export function App() {
   const common = { user: boot.user, flows, collection, saveCollection, sessions, refresh, notify, start };
   const onCreate = kind => setCreation({ kind, parent: section === 'folder' ? segments[1] : deck?.parent || null });
   const onSearch = value => { setQuery(value); if (value) go('/library'); };
-  return <><Header user={boot.user} section={section} theme={theme} setTheme={setTheme} query={query} onSearch={onSearch} onCreate={onCreate} />
+  return <><Header user={boot.user} section={section} query={query} onSearch={onSearch} onCreate={onCreate} />
     <main className={`main ${section === 'study' ? 'study-main' : ''}`}>
       {section === 'study' ? <Study key={segments[1]} id={segments[1]} {...common} />
-        : section === 'settings' ? <Settings {...common} onUserChange={user => { if (activeUser.current === user.id) setBoot(current => ({ ...current, user })); }} logout={logout} />
+        : section === 'settings' ? <Settings {...common} theme={theme} setTheme={setTheme} onUserChange={user => { if (activeUser.current === user.id) setBoot(current => ({ ...current, user })); }} logout={logout} />
         : section === 'deck' && deck ? <Editor key={deck.id} deck={deck} importOpen={segments[2] === 'import'} {...common} />
         : section === 'deck' ? <div className="empty-panel"><h1>Kartensatz nicht gefunden</h1><a href="#/library">Zur Sammlung</a></div>
         : <Library {...common} folderId={section === 'folder' ? segments[1] : null} home={!section} query={query} onCreate={onCreate} />}
     </main>
     {creation && <CreateDialog key={`${creation.kind}:${creation.parent}`} {...creation} {...common} onClose={() => setCreation(null)} />}
     <OfflineStatus key={boot.user.id} refresh={refresh} notify={notify} />
-    <footer className="site-footer"><span>Vokora <span className="muted">· Deine Wörter. Dein Tempo.</span></span><span className="version">Testversion 0.2</span></footer>
     {toast && <div className={`toast ${toast.error ? 'error' : ''}`} role={toast.error ? 'alert' : 'status'}><Icon name={toast.error ? 'offline' : 'check'} size={20} /><span>{toast.message}</span><IconButton icon="x" label="Hinweis schließen" onClick={() => setToast(null)} /></div>}
   </>;
 }

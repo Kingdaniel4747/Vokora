@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { go, uid } from './api';
 import { Brand, Button, Icon, IconButton, Modal } from './ui';
 
-export function Header({ user, section, theme, setTheme, query, onSearch, onCreate }) {
+export function Header({ user, section, query, onSearch, onCreate }) {
   const menu = useRef(null), search = useRef(null);
   const [searchOpen, setSearchOpen] = useState(false);
   useEffect(() => {
@@ -13,13 +13,13 @@ export function Header({ user, section, theme, setTheme, query, onSearch, onCrea
   }, []);
   useEffect(() => { if (searchOpen) search.current?.focus(); }, [searchOpen]);
   const create = kind => { menu.current.open = false; onCreate(kind); };
-  return <header className="topbar"><div className={`topbar-inner ${searchOpen ? 'search-expanded' : ''}`}>
+  return <header className={`topbar ${section === 'study' ? 'study-topbar' : ''}`}><div className={`topbar-inner ${searchOpen ? 'search-expanded' : ''}`}>
     <a href="#/" className="brand-link" aria-label="Vokora Startseite"><Brand /></a>
     <nav aria-label="Hauptnavigation"><a href="#/" className={!section ? 'active' : ''}><Icon name="home" size={19} /><span>Start</span></a><a href="#/library" className={['library', 'folder', 'deck'].includes(section) ? 'active' : ''}><Icon name="book" size={19} /><span>Sammlung</span></a></nav>
     <div className="header-search"><Icon name="search" size={22} /><input ref={search} type="search" aria-label="Sammlung durchsuchen" placeholder="Sammlung durchsuchen" value={query} onChange={event => onSearch(event.target.value)} onKeyDown={event => { if (event.key === 'Escape') { onSearch(''); setSearchOpen(false); } }} />{(query || searchOpen) && <IconButton icon="x" label="Suche schließen" onClick={() => { onSearch(''); setSearchOpen(false); }} />}</div>
     <div className="topbar-actions"><IconButton className="mobile-search-toggle" icon="search" label="Suche" aria-expanded={searchOpen} onClick={() => setSearchOpen(!searchOpen)} />
       <details ref={menu} className="create-menu"><summary aria-label="Erstellen"><Icon name="plus" size={21} /><span>Erstellen</span></summary><div className="create-menu-items"><button onClick={() => create('deck')}><Icon name="cards" size={25} />Kartensatz</button><button onClick={() => create('folder')}><Icon name="folder" size={25} />Ordner</button><button onClick={() => create('import')}><Icon name="import" size={25} />Importieren</button></div></details>
-      <IconButton icon={theme === 'light' ? 'moon' : 'sun'} label={theme === 'light' ? 'Dunkler Modus' : 'Heller Modus'} onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} /><a href="#/settings" className={`account-button ${section === 'settings' ? 'active' : ''}`} aria-label="Einstellungen"><span className="avatar">{user.username.slice(0, 1).toUpperCase()}</span><span>{user.username}</span><Icon name="settings" size={17} /></a>
+      <a href="#/settings" className={`account-button ${section === 'settings' ? 'active' : ''}`} aria-label="Einstellungen"><span className="avatar">{user.username.slice(0, 1).toUpperCase()}</span><span>{user.username}</span><Icon name="settings" size={17} /></a>
     </div>
   </div></header>;
 }

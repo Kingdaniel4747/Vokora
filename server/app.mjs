@@ -76,7 +76,7 @@ export function createApp({ dataDir, publicDir = resolve('dist'), backupDir = re
       const path = url.pathname;
       const method = req.method;
       if(path.startsWith('/api/') && req.headers['x-vokora-api'] && req.headers['x-vokora-api']!=='1') fail('Bitte aktualisiere die App vor der Synchronisierung.',426);
-      if (path === '/api/health') return json(res, 200, { ok: true, version: '0.2.0' });
+      if (path === '/api/health') return json(res, 200, { ok: true, version: '0.2.1' });
       if (!path.startsWith('/api/')) {
         if (method !== 'GET' && method !== 'HEAD') fail('Nicht gefunden.', 404);
         const relative = decodeURIComponent(path).replace(/^\/+/, '');
