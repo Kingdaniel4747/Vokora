@@ -35,21 +35,21 @@ Verträge: [sync.md](sync.md), [operations.md](operations.md). Implementiert und
 
 ## 4. Docker und öffentliche Veröffentlichung fertigstellen
 
-Vertrag: [operations.md](operations.md). MIT, Compose und vollständiger Workflow mit amd64-/arm64-Containerprüfungen vorhanden. Veröffentlichung und Ergebnis stehen im aktuellen Arbeitsstand.
+Vertrag: [operations.md](operations.md). Abgeschlossen: öffentliches MIT-Repository und GHCR-Image; amd64/arm64, Erstinstallation, Neustart/Containerersatz, Datenerhalt und HTTPS-Proxy in GitHub Actions geprüft. Zusätzliche Compose-Installation ohne Quellcode-Klon sowie anonymer Manifest-/Layerabruf bestätigt. Nachweise im aktuellen Arbeitsstand.
 
 - Ein Container mit persistentem Datenordner und Backup-Mount. Bestehende Daten migrationsfähig halten; keine neue Datenbank als Standard einführen.
 - Containerbuild, Erstinstallation, Neustart, Update mit vorhandenen Konten/Karten/Sitzungen und Betrieb hinter HTTPS-Proxy tatsächlich prüfen; amd64/arm64-Images prüfen.
-- GitHub-Owner/Remote, Open-Source-Lizenz, echte GHCR-Adresse und gewünschte Domain mit Nutzer festlegen. Danach Beispiel-Compose/Env/README mit realen Werten vervollständigen und Veröffentlichung wie beauftragt durchführen.
+- Verwendete Freigaben: MIT, Kingdaniel4747/Vokora und ghcr.io/kingdaniel4747/vokora. Compose/Env/README mit realen Werten vervollständigt. Jeder Betreiber bestimmt seine eigene URL.
 - Abnahme: Nutzer benötigt nur Compose und .env; docker compose up -d zieht das Image ohne Quellcode-Klon. Private Daten bleiben außerhalb von Git/Image.
 
-## Offene Entscheidungen gezielt behandeln
+## Festlegungen und verbleibende Grenzen
 
-Bereits beantwortete Grundlagen nicht erneut abfragen. Vor dem betroffenen Schritt nur verbleibende Randfälle klären oder eine begründete technische Festlegung dokumentieren:
+Bereits beantwortete Grundlagen nicht erneut abfragen. Die getroffenen Festlegungen stehen in den zuständigen Themen:
 
-- Zeitpläne: Instanz-/Nutzerzeitzone, Sommerzeit, Monatsende, versäumte Termine, Parallelität und Standard-Aufbewahrungszahl. Keine feste Backup-Uhrzeit vorgeben.
-- Restore: umbenannte Konten/Kartensätze und Namensnormalisierung; aktuelle Version verbietet doppelte Geschwisternamen. Sitzungen mit ersetzten Quellen nicht still auf falsche Karten beziehen.
+- Zeitplan-/Kalenderregeln sind in flows.md, Aufbewahrung und Fehlerverhalten in operations.md festgelegt; keine feste Backup-Uhrzeit.
+- Restore-Zuordnung, Namensvergleich und ersetzte Sitzungen sind in operations.md festgelegt.
 - Mehrere unabhängige Sitzungen desselben Modus für dieselbe Quelle: aktuell eine; verschiedene Modi/Quellen funktionieren parallel.
-- Offlinesynchronisierung: bisherige Revisionskonflikte um Zusammenführung unabhängiger Änderungen erweitern.
+- Offline-Zusammenführung und bewusste Konfliktauswahl implementiert; reale mobile Offline-Abnahme bleibt extern offen (sync.md).
 - Lizenz: MIT. GitHub-Konto: Kingdaniel4747, Repository: Vokora. Image-Adresse: ghcr.io/kingdaniel4747/vokora. Jeder Betreiber wählt seine eigene URL; keine feste Projektdomain erforderlich. Veröffentlichungsstatus steht in status.md.
 
 ## Arbeitsweise bis zur Abnahme

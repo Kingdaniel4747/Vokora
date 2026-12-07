@@ -1,19 +1,27 @@
 # Arbeitsstand
 
-Stand: 2026-12-07. Fertigstellung beauftragt; lokale Implementierung in Prüfung.
+Stand: 2026-12-07. Vokora 0.2.0; beauftragte Fertigstellung implementiert.
 
 ## Umgesetzt
 
-Bestehende Grundversion erhalten. Ergänzt: persistente kontoprivate Flows mit Quellenpicker, unabhängiger versionierter Kartenkopie, drei Lernmodi, Auswahlgedächtnis und manueller/zeitgesteuerter Erneuerung. Automatische/manuelle Vokabelbackups mit Aufbewahrung, Status und atomarem Admin-Restore nach Vorschau. PWA-App-Shell, kontogebundener Offline-Speicher, lokale Runden, Wiederverbindung, inkrementeller Dokumentabgleich und Dreiwege-Zusammenführung unabhängiger Kartenänderungen. Updatewechsel sichert Eingaben. Details stehen in den Themenreferenzen.
+Bestehende Konten-, Sammlungs- und Lernfunktionen erhalten. Flows mit Quellenwahl (Ordner/Nachkommen, Kartensätze, Einzelkarten), unabhängigen versionierten Kopien, drei Lernmodi, Auswahlgedächtnis und manueller/zeitgesteuerter Erneuerung. Automatische/manuelle Vokabelbackups mit Rotation, Status und atomarem Admin-Restore nach Vorschau. PWA-App-Shell, kontogebundener Offline-Speicher, lokale Runden, Wiederverbindung, inkrementeller Dokumentabgleich und Dreiwege-Zusammenführung. Konkurrenz- und Strukturkonflikte bleiben wählbar/exportierbar. Sichere Updates erhalten Eingaben. Details ausschließlich in den Themenreferenzen.
 
-## Geprüft / Grenzen
+MIT-Lizenz, Drittanbietertexte, iOS-/PWA-Symbole, Compose/Env/README und CI mit verpflichtenden amd64-/arm64-Installations-, Neustart-, Containerersatz- und HTTPS-Proxy-Prüfungen vorhanden. Öffentlicher Quellcode: [Kingdaniel4747/Vokora](https://github.com/Kingdaniel4747/Vokora). Remote origin eingerichtet; main veröffentlicht. Letzter Funktionsstand ffa3f3b.
 
-22 Verhaltenstests erfolgreich, Produktionsbuild und Kontextprüfung erfolgreich. Browser auf isolierter Instanz: Beispielkarten, Flow mit überlappender Quelle und wöchentlichem Zeitplan, Karteikarten mit Fortschritt/Pause, manuelle Admin-Sicherung. Browser zusätzlich: Offline-Bewertung ohne Server, Wiederverbindung mit explizitem Konflikt nach Flow-Erneuerung, Admin-ZIP-Vorschau und erfolgreiche Wiederherstellung, Update während einer Schreibrunde mit unmittelbar davor geänderter Eingabe. Keine Browser-Konsolenfehler beobachtet. Offline-Neuladen blockiert der eingebaute Browser durch seine URL-Prüfung; Worker- und Speicherverhalten sind separat getestet. Reale Android-/iPhone-Geräte sowie Containerlauf auf amd64/arm64 noch nicht geprüft.
+## Geprüft
 
-Hauptrepository C:/Users/Daniel/Documents/GitHub/Vokora; Ausgangscommit 5835569. Änderungen noch nicht committed. Echte laufende Instanz auf http://localhost:4178 weder neu gestartet noch Daten verändert. Isolierte Browserinstanz auf Port 4181 verwendet ausschließlich Daten im Chat-Arbeitsordner work/browser-v2-data.
+23 Verhaltenstests erfolgreich; auch mit Node 24 geprüft. Produktionsbuild, Kontextprüfung und Diffprüfung erfolgreich. Unabhängige Reviews mit reproduzierenden Regressionstests abgearbeitet: Kontowechsel zwischen Tabs, verlorene Start-/Uploadantworten, fortsetzbare Konfliktauflösung und Abmeldung bei Speicherausfällen. Schema-1-Migration und Schutz vor unbekannten neueren Schemata getestet. ZIP-Pfade, Größen, Schema, lokale Header und CRC-Prüfsummen werden geprüft.
 
-## Offen / nächster Schritt
+Isolierter Browser: Flow mit überlappender Quelle und wöchentlichem Zeitplan, Lernen/Pause, manuelle Sicherung, ZIP-Vorschau und erfolgreiche Wiederherstellung, Offline-Bewertung ohne Server, Wiederverbindung mit explizitem Konflikt nach Flow-Erneuerung und Update während einer Schreibrunde mit unmittelbar davor geänderter Eingabe. Schmale Flow-Ansicht und Desktop betrachtet; keine Browser-Konsolenfehler beobachtet. Offline-Neuladen blockiert der eingebaute Browser durch seine URL-Prüfung; Worker-/Speicherverhalten separat getestet. Reale Android-/iPhone-Abnahme bleibt offen.
 
-Unabhängiges Review durchgeführt; konkrete Befunde mit Regressionstests behoben. Docker-/Veröffentlichungsdateien vervollständigt. Veröffentlichung und Architekturprüfungen jetzt ausführen. MIT als Standardlizenz vom Nutzer bestätigt; Repository-Name Vokora. Jeder Betreiber verwendet seine eigene Domain/URL, keine feste Projektdomain nötig. Verbundenes GitHub-Konto Kingdaniel4747 erkannt; Kingdaniel4747/Vokora ist über den Connector noch nicht erreichbar (404), kein Remote eingerichtet. Docker lokal nicht vorhanden; der Publish-Workflow prüft beide Architekturen vor Freigabe des Images. Git-Push-Zugang für das erkannte Konto geprüft. Veröffentlichung und reale Containerprüfung noch offen.
+## Laufender Bestand und Veröffentlichung
 
-Bauplan und Abnahmekriterien: [roadmap.md](roadmap.md). Mehrere unabhängige Runden desselben Modus für dieselbe Quelle bleiben außerhalb der aktuellen Umsetzung; verschiedene Quellen/Modi funktionieren parallel.
+Hauptrepository C:/Users/Daniel/Documents/GitHub/Vokora. Die echte Instanz unter http://localhost:4178 läuft auf 0.2.0. Vor kontrolliertem Neustart konsistente SQLite-Sicherheitskopie unter data/before-0.2-*.sqlite erstellt (ignoriert, nicht veröffentlicht). Nach Migration wurden Konten, Anmeldungen, Sammlungen und Sitzungen per Fingerabdruck unverändert bestätigt. Kein Datenbank-Reset und kein erzwungener Browser-Reload. Lokale Daten, Sicherheitskopien und Testdaten bleiben außerhalb von Git/Image.
+
+Docker ist auf diesem PC nicht installiert. Tatsächlicher [Publish-Lauf](https://github.com/Kingdaniel4747/Vokora/actions/runs/47795019802) erfolgreich: amd64 und arm64 gebaut und gestartet, Daten nach Neustart/Containerersatz erhalten, echte HTTPS-Proxy-Prüfung mit isoliertem Zertifikat erfolgreich. Image öffentlich unter ghcr.io/kingdaniel4747/vokora:latest. Anonymer Manifest- und Layerabruf für beide Architekturen bestätigt; beide tragen Funktionscommit ffa3f3b. Digest: sha256:635e0befeede91eabf1cb8318d645fd8c42ad7a4f59327e00c9e905ce35fcf8a.
+
+Zusätzliche [Compose-Abnahme](https://github.com/Kingdaniel4747/Vokora/actions/runs/47795752985) auf frischem Runner erfolgreich: nur compose.yaml und .env für die Installation, kein Quellcode-Klon oder Build, anonymer Image-Pull, Erstinstallation, Neustart und Containerersatz mit erhaltenen Konten/Karten/Sitzungen. Der separat geladene Testclient dient nur den HTTP-Assertions. Jeder Betreiber wählt seine eigene URL; keine feste Projektdomain erforderlich. Isolierte lokale Testserver 4180/4181 beendet.
+
+## Nächster Schritt / Grenzen
+
+Keine Veröffentlichungszugänge oder Lizenzentscheidungen mehr offen. Verbleibende externe Abnahme: vorbereitetes Offline-Neuladen und PWA-Installation auf echten Android-/iPhone-Geräten prüfen; das eingebettete Browserwerkzeug kann den Offline-Navigationsfall nicht ausführen. Mehrere unabhängige Runden desselben Modus für dieselbe Quelle bleiben außerhalb des vereinbarten aktuellen Modells; verschiedene Quellen/Modi funktionieren parallel. Vorbereitung/Browser-Speicher ist keine 100-prozentige Datengarantie. Bauplan: [roadmap.md](roadmap.md).

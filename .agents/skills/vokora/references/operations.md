@@ -4,7 +4,7 @@ Backups und Admin-Wiederherstellung sind implementiert. Der tatsächlich geprüf
 
 ## Installation
 
-Ein selbst gehosteter Docker-Container und ein dauerhafter Datenordner. Eigene Domain via HTTPS. Nutzer sollen nur Compose und `.env` benötigen, keinen Quellcode-Klon und keinen lokalen Build. Veröffentlichtes Image per GitHub Actions/GHCR beziehen. Der vorbereitete Compose-Vertrag nutzt Port 8080 im Container, `/data` für dauerhafte Daten und `/backups` für den Sicherungsordner; Implementierung muss diesen Vertrag erfüllen oder dokumentiert anpassen.
+Ein selbst gehosteter Docker-Container und ein dauerhafter Datenordner. Eigene Domain via HTTPS. Nutzer sollen nur Compose und `.env` benötigen, keinen Quellcode-Klon und keinen lokalen Build. Veröffentlichtes Image per GitHub Actions/GHCR beziehen. Der geprüfte Compose-Vertrag nutzt Port 8080 im Container, `/data` für dauerhafte Daten und `/backups` für den Sicherungsordner. Öffentliches Image: ghcr.io/kingdaniel4747/vokora:latest. Installation aus Compose/.env ohne Quellcode-Klon ist tatsächlich geprüft; Nachweise und Digest stehen in status.md.
 
 Compose/Env möglichst klein: Image, Port, Daten-/Backup-Pfade und Zeitzone. Netzwerk über normales Compose konfigurierbar. Falls der gewählte Stack weitere Secrets erfordert, minimal und nachvollziehbar ergänzen. Konten, Backups und sonstige Anwendungseinstellungen über Weboberfläche. Keine unnötigen zusätzlichen Datenbank-/Cache-Container. Gewählter Stack und aktuelle Dateipfade stehen in `architecture.md`.
 
