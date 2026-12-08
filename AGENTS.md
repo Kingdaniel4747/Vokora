@@ -1,23 +1,25 @@
 # Vokora
 
-Selbst gehosteter Vokabeltrainer. Mit dem Nutzer Deutsch sprechen.
+## Brain
+Globale Regeln & Skill-Kompass: Dokumente\brain\AGENTS.md (zuerst lesen)
+Projektkarte: Dokumente\brain\projects\Vokora.md
 
-## Einstieg
+## Dieses Projekt
+Selbst gehosteter Vokabeltrainer. Nur laden, was die Aufgabe braucht, und mit Code und Git-Stand vergleichen.
+- Stand & nächste Schritte: STATUS.md
+- Features: docs/features.md · Entscheidungen: docs/entscheidungen.md
+- Design (nur bei UI): DESIGN.md
+- Architektur und Detailregeln je Thema: [.agents/skills/vokora/SKILL.md](.agents/skills/vokora/SKILL.md)
+- Öffentliche README- und Website-Texte werden erzeugt: zuerst [website.md](.agents/skills/vokora/references/website.md) lesen
 
-1. Lies [.agents/skills/vokora/SKILL.md](.agents/skills/vokora/SKILL.md).
-2. Lies den dort verlinkten aktuellen Arbeitsstand.
-3. Lade nur die zur neuen Aufgabe benötigten Themenreferenzen und vergleiche sie mit Code und Git-Stand.
+## Befehle
+- Starten: npm run dev · Tests: npm test · Build: npm run build
+- Vor Abschluss immer: npm run check
+- Website geändert: npm run build:site und npm run check:site
 
-Die bisher beauftragte Fertigstellung und öffentliche Projektpräsentation sind abgeschlossen. Den alten Bauplan nicht als offenen Implementierungsauftrag behandeln. Neue Arbeit richtet sich nach dem aktuellen Nutzerauftrag; bereits geklärte Grundlagen nicht erneut abfragen.
-
-## Dokumentation pflegen
-
-Entscheidungen und Regeln gehören jeweils in eine zuständige Themenreferenz. Bei Änderungen überholte Aussagen ersetzen. status.md bleibt eine kurze Übergabe mit aktuellem Stand, Prüfbelegen und offenen Punkten; roadmap.md beschreibt nur Etappen und Ausblick. Keine Chatabschriften oder wiederholten Versionsberichte anhängen.
-
-Bei UI-Arbeit zuerst references/design.md lesen. Für öffentliche README-/Website-Texte references/website.md verwenden: Diese Dateien werden aus einer gemeinsamen Quelle erzeugt.
-
-## Bestand erhalten und prüfen
-
-Der Nutzer lernt auf seinem eigenen Server. Die frühere lokale Instanz und deren Daten sind kein Testbestand. Konten, Karten, Sitzungen und Entwürfe erhalten; Tests ausschließlich isolieren. Keine echten Lerninhalte, Passwörter oder Backups in Git oder Images übernehmen. Details zur lokalen Umgebung stehen in references/architecture.md.
-
-Vor Abschluss npm run check ausführen. Für Codeänderungen passende Verhaltenstests und Produktionsbuild; für Website-Änderungen zusätzlich build:site/check:site gemäß package.json. Reine Dokumentationsbereinigung benötigt keinen neuen App-Release.
+## Bestand erhalten
+- Daniel lernt auf dem eigenen Server. Lokale Daten (`data/`, localhost:4178) sind echte Daten, kein Testbestand.
+- Konten, Karten, Sitzungen und Entwürfe erhalten; Tests ausschließlich isoliert.
+- Keine echten Lerninhalte, Passwörter oder Backups in Git oder Images.
+- Keine neuen Funktionen oder Veröffentlichungen ohne Auftrag.
+- Ein Push auf `main` kann Image (`docker-image.yml`) und Website (`pages.yml`) veröffentlichen.

@@ -28,6 +28,6 @@ Lies zuerst [status.md](references/status.md). Danach nur die zur Aufgabe passen
 - Öffentliche Texte und interne Projektregeln haben unterschiedliche Leser. Generierte README-/Anleitungsdateien nur über ihre Quelle ändern; Anleitung in website.md.
 - Vor Fertigmeldung Code/Git und passende Prüfungen abgleichen. AGENTS.md nennt die Abschlussregeln.
 
-## Installierte Skills
+## Skills
 
-Den kleinsten passenden Satz aus den tatsächlich verfügbaren Skills verwenden: matt-pocock oder ponytail für Engineering, ui-ux-pro-max/unslop für Oberflächen, emil-design für Bewegung, seo für Auffindbarkeit und skill-creator für Änderungen dieses Projekt-Skills. Erst deren jeweilige Anleitung lesen; globale Skills unverändert lassen. Die Vokora-Referenzen bestimmen Produkt und Stil. Dieser Skill erteilt keine zusätzlichen Implementierungs- oder Veröffentlichungsrechte.
+Auswahl über den Skill-Kompass im Brain (Brain: AGENTS.md im Ordner Dokumente/brain). Die Vokora-Referenzen bestimmen das Produkt. Dieser Skill erteilt keine Implementierungs- oder Veröffentlichungsrechte.
