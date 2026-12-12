@@ -1,12 +1,19 @@
 # Vokabeln importieren, exportieren und teilen
 
-Vokora 0.2.2 · Deutsch
+Vokora 0.3.0 · Deutsch
 
-JSON-Textimport, Vorschau, Duplikate und ZIP-Sammlungen verständlich erklärt.
+Import aus Quizlet, Anki (.apkg) und Tabellen, JSON, Vorschau, Duplikate und ZIP-Sammlungen verständlich erklärt.
 
 ## Einzelnen Kartensatz importieren
 
-Öffne einen Kartensatz und tippe auf das Import-Symbol. Füge JSON ein oder öffne eine .json- oder .txt-Datei. Der unterstützte Text sieht so aus:
+Öffne einen Kartensatz und tippe auf das Import-Symbol. Füge Text ein oder öffne eine Datei (.txt, .csv, .tsv, .json oder .apkg). Am einfachsten ist eine Karte pro Zeile, Vorder- und Rückseite durch Tabulator, Semikolon oder Komma getrennt:
+
+```text
+la maison	das Haus
+le livre	das Buch
+```
+
+So exportieren Quizlet (Exportieren, Tabulator zwischen Begriff und Definition) und Anki (Notizen als Klartext). Anführungszeichen schützen Kommas innerhalb einer Seite; eine Kopfzeile wie „Term,Definition“ wird übersprungen. Anki-Pakete (.apkg) werden auf deinem Server gelesen: Die ersten beiden Textfelder jeder Notiz werden zur Karte, Bilder, Audio und Lückentexte bleiben außen vor und werden in der Vorschau gezählt. JSON bleibt ebenfalls möglich:
 
 ```json
 {"cards":[{"front":"la maison","back":"das Haus"},{"front":"le livre","back":"das Buch"}]}
@@ -28,11 +35,11 @@ Unter Einstellungen → Sammlung kannst du alle Ordner und Kartensätze exportie
 
 ## Dateiformate und Grenzen
 
-- Kartenimport: JSON mit cards sowie front/back als Text. Ein exportierter Vokora-Kartensatz ist ebenfalls unterstützt.
+- Kartenimport: Text mit Tabulator, Semikolon oder Komma (Quizlet, Anki-Klartext, CSV/TSV), Anki-Pakete (.apkg, nur Text) und JSON mit cards sowie front/back. Ein exportierter Vokora-Kartensatz ist ebenfalls unterstützt.
 - Sammlungs-ZIP: collection.json mit format="vokora", version=1, folders und decks. Das Format ist im Repository dokumentiert.
 - Persönlicher ZIP-Import: bis 8 MB Archiv und 8 MB collection.json.
 - Maximal 5.000 Karten pro Kartensatz, 50.000 Karten pro Konto und 2.000 Zeichen pro Kartenseite.
-- Kein direkter Anki-.apkg-, Quizlet- oder CSV-Import. Konvertiere deine eigenen, rechtmäßig nutzbaren Inhalte in das dokumentierte JSON-Format.
+- Aus Anki-Paketen werden nur Texte übernommen, keine Bilder, Audios, Lückentexte oder Lernstände.
 - Admin-Sicherungen haben einen eigenen Wiederherstellungsablauf und sind kein persönlicher ZIP-Austausch.
 
 ## Anleitung

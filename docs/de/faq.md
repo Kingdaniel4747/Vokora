@@ -1,6 +1,6 @@
 # Fragen zu Vokora, Quizlet, Anki und Self-Hosting
 
-Vokora 0.2.2 · Deutsch
+Vokora 0.3.0 · Deutsch
 
 Kosten, Lizenz, Sprache, Plattformen, Datenschutz und aktuelle Grenzen.
 
@@ -18,7 +18,7 @@ Nein. Vokora wiederholt falsch beantwortete Karten innerhalb einer laufenden Run
 
 ## Welche Sprache unterstützt die App?
 
-Die Oberfläche ist derzeit Deutsch. Kartentexte können andere Sprachen und Unicode enthalten. Diese Projektseite und die Anleitungen gibt es auf Deutsch und Englisch; das bedeutet noch keine englische App-Oberfläche.
+Die App gibt es auf Deutsch und Englisch; die Sprache stellst du in den Einstellungen unter Darstellung um. Ohne Auswahl folgt sie der Browsersprache. Kartentexte können jede Sprache und Unicode enthalten. Projektseite und Anleitungen gibt es ebenfalls auf Deutsch und Englisch.
 
 ## Gibt es eine öffentliche Demo oder Registrierung?
 
@@ -34,7 +34,7 @@ Dauerhaft auf deinem Server in SQLite und nach Vorbereitung zusätzlich im Brows
 
 ## Kann ich Bilder, Audio oder Anki-Dateien importieren?
 
-Die aktuelle Version verwendet Textkarten und JSON-/ZIP-Austausch. Medienkarten, direkter .apkg-Import, Quizlet-Synchronisierung und CSV-Import sind nicht implementiert.
+Ja, als Text: Quizlet-Exporte, Anki-Klartext, CSV/TSV und Anki-Pakete (.apkg). Aus .apkg-Dateien übernimmt Vokora die ersten beiden Textfelder jeder Notiz. Bilder, Audio, Lückentexte und Anki-Lernstände werden nicht übernommen; Medienkarten und eine Quizlet-Synchronisierung gibt es nicht.
 
 ## Wie kann ich helfen?
 

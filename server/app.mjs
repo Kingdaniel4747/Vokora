@@ -8,6 +8,7 @@ import { openStore } from './store.mjs';
 import { createFlows, flowConfig } from './flows.mjs';
 import { createBackups } from './backups.mjs';
 import { synchronizeSession } from './offline.mjs';
+import { readAnkiPackage } from './anki.mjs';
 import { fail, credentials, collection, sessionProgress, settings } from './validation.mjs';
 import { DEFAULT_SETTINGS, createSession, isCorrect } from '../shared/learning.js';
 
@@ -39,6 +40,17 @@ async function readJson(req) {
     if (!value || Array.isArray(value) || typeof value !== 'object') fail('Die übertragenen Daten müssen ein JSON-Objekt sein.');
     return value;
   } catch (error) { if (error.status) throw error; fail('Die übertragenen Daten sind kein gültiges JSON.'); }
+}
+
+async function readBytes(req, limit) {
+  if (req.headers['content-type'] !== 'application/octet-stream') fail('Datei als Inhaltstyp erforderlich.', 415);
+  let size = 0; const chunks = [];
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > limit) fail('Die Datei ist zu groß.', 413);
+    chunks.push(chunk);
+  }
+  return new Uint8Array(Buffer.concat(chunks));
 }
 
 export function createApp({ dataDir, publicDir = resolve('dist'), backupDir = resolve(dataDir, '../backups'), clock = Date.now }) {
@@ -177,6 +189,7 @@ export function createApp({ dataDir, publicDir = resolve('dist'), backupDir = re
           return json(res,200,{ok:true});
         }
       }
+      if (method === 'POST' && path === '/api/import/anki') return json(res, 200, readAnkiPackage(await readBytes(req, 200 * 1024 * 1024)));
       if (method === 'GET' && path === '/api/collection') return json(res, 200, readCollection(user));
       if (method === 'PUT' && path === '/api/collection') {
         const body = await readJson(req), value = collection(body);

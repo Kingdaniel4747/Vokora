@@ -8,6 +8,12 @@ Vom Nutzer zur Entscheidung delegiertes Format: **JSON mit `cards`, je Eintrag `
 
 Prompt soll nur ein kopierbares JSON-Codefeld liefern, Buchtexte sorgfältig übernehmen, keine Bedeutungen erfinden, mehrere Bedeutungen vollständig erhalten und Unsicherheiten vor der Übernahme erkennbar machen. Promptkopie und manuell kopierbarer Fallback sind implementiert; verbindlicher Text steht in src/api.js (IMPORT_PROMPT). Unleserliche Einträge werden im Prompt mit [UNLESERLICH] im jeweiligen Textfeld markiert und müssen in der Vorschau geprüft werden. Keine Zusatzfelder oder Begleittexte im JSON.
 
+## Text- und Anki-Import
+
+Neben JSON liest der Kartenimport Text mit einer Karte pro Zeile (Quizlet-Export, Anki „Notizen als Klartext“, CSV/TSV). Trennzeichen: Anki-Kopfzeile `#separator:` gewinnt, sonst Tabulator, sonst Semikolon oder Komma, wenn jede Zeile es enthält. Anführungszeichen nach CSV-Regeln; Anki-Kopfzeilen (`#html:`, `#… column:`) werden beachtet, HTML wird zu Text. Zusätzliche Spalten hängen an die Rückseite an statt verworfen zu werden; eine Kopfzeile wie „Term,Definition“ wird übersprungen. Zeilen ohne Rückseite brechen mit Zeilennummer ab. Quelle: shared/import-text.js.
+
+Anki-Pakete (.apkg) liest der Server (server/anki.mjs, POST /api/import/anki, roh bis 200 MB): bevorzugt collection.anki21b (zstd), sonst anki21/anki2. Erste zwei nicht leere Textfelder je Notiz werden zur Karte; Lückentexte, reine Bild-/Audio-Notizen und überlange Felder werden gezählt und in der Vorschau gemeldet. Mehr als 5.000 Karten werden abgelehnt. Braucht eine Serververbindung.
+
 ## Importablauf
 
 Text einfügen oder Datei hochladen -> Struktur prüfen -> bearbeitbare Vorschau mit Vorderseite, Rückseite und Anzahl -> Nutzer bestätigt Speichern. Markdown-Codeumhüllung darf erkannt werden; Inhalt nicht anhand beliebiger Textstellen erraten. Kaputtes JSON/fehlende Felder/ungültige Kartentexte melden; nichts teilweise oder still verwerfen. Einfügen/Fehler darf Nutzereingabe nicht verlieren.

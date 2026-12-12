@@ -1,6 +1,6 @@
 # Vocabulary backups and admin restore
 
-Vokora 0.2.2 · English
+Vokora 0.3.0 · English
 
 Schedules, retention, full server backups and precise restore behaviour.
 

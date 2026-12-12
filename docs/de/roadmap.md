@@ -1,17 +1,17 @@
 # Entwicklungsstand und Ausblick
 
-Vokora 0.2.2 · Deutsch
+Vokora 0.3.0 · Deutsch
 
 Was heute verfügbar ist, was noch geprüft wird und welche Ideen später folgen könnten.
 
 ## Heute verfügbar
 
-Version 0.2.2 ist eine junge, selbst gehostete Web-App mit Docker-Images für amd64/arm64, privaten Konten, verschachtelten Ordnern, vier Lernmodi, JSON-/ZIP-Austausch, Flows, Vokabelbackups und vorbereitetem Offline-Lernen. Das Projekt ist in aktiver Entwicklung.
+Version 0.3.0 ist eine junge, selbst gehostete Web-App mit Docker-Images für amd64/arm64, deutscher und englischer Oberfläche, privaten Konten, verschachtelten Ordnern, vier Lernmodi, Import aus Quizlet, Anki und Tabellen, JSON-/ZIP-Austausch, Flows, Vokabelbackups und vorbereitetem Offline-Lernen. Das Projekt ist in aktiver Entwicklung.
 
 ## Aktuelle Grenzen
 
 - Echte Android-/iPhone-Abnahme für Offline-Neuladen und PWA-Installation steht noch aus.
-- Keine Medienkarten, kein langfristiges SRS und keine direkte Anki-/Quizlet-Dateikompatibilität.
+- Keine Medienkarten und kein langfristiges SRS. Anki-Import übernimmt nur Texte, keine Lernstände.
 - Mehrere unabhängige Runden desselben Modus für exakt dieselbe Quelle sind im aktuellen Sitzungsmodell nicht vorgesehen.
 
 ## Als Nächstes
@@ -24,6 +24,7 @@ Native Handy- und Desktop-Apps sind eine vom Projektgründer gewünschte Richtun
 
 ## Änderungen
 
+- 0.3.0: englische App-Oberfläche mit Sprachwahl; Import aus Quizlet, Anki (Klartext und .apkg) und CSV/TSV.
 - 0.2.2: mobiles Tipp-Aufleuchten und versehentliche Textauswahl auf Lernkarten unterdrückt.
 - 0.2.1: vereinfachte mobile Lernansicht, kompakter Kartensatzeditor, gedämpfter heller Modus; Darstellung und Version in Einstellungen.
 - 0.2.0: Flows, automatische Vokabelbackups, Admin-Restore, vorbereitetes Offline-Lernen, Docker-Veröffentlichung und Datenmigration geprüft.

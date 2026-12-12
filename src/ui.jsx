@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { tr } from './i18n';
 import {
   IconArrowLeft, IconArrowRight, IconArrowUp, IconArrowDown, IconArrowsShuffle,
   IconBook2, IconCards, IconCheck, IconChevronRight, IconClipboard, IconCloudCheck,
@@ -21,13 +22,13 @@ export const I = {
 };
 export function Icon({ name, size = 20, ...props }) { const Component = I[name] || I.cards; return <Component size={size} stroke={1.7} aria-hidden="true" {...props} />; }
 export const modes = [
-  { id: 'cards', label: 'Karteikarten', icon: 'cards', description: 'Umdrehen & merken' },
-  { id: 'write', label: 'Schreiben', icon: 'write', description: 'Aus dem Kopf eingeben' },
-  { id: 'choice', label: 'Multiple Choice', icon: 'list', description: 'Die richtige Antwort finden' },
-  { id: 'test', label: 'Vokabeltest', icon: 'test', description: 'Dein Wissen ausprobieren' },
+  { id: 'cards', label: tr('Karteikarten'), icon: 'cards', description: tr('Umdrehen & merken') },
+  { id: 'write', label: tr('Schreiben'), icon: 'write', description: tr('Aus dem Kopf eingeben') },
+  { id: 'choice', label: tr('Multiple Choice'), icon: 'list', description: tr('Die richtige Antwort finden') },
+  { id: 'test', label: tr('Vokabeltest'), icon: 'test', description: tr('Dein Wissen ausprobieren') },
 ];
 I.list = IconListCheck;
-export function Brand() { return <span className="brand"><img src="/icon.svg" width="33" height="33" alt="" /><span>Vokora<span className="brand-dot">.</span></span></span>; }
+export function Brand() { return <span className="brand"><img src="/icon.svg" width="33" height="33" alt="" /><span>{tr('Vokora')}<span className="brand-dot">.</span></span></span>; }
 export function Button({ icon, children, variant = 'secondary', className = '', loading, ...props }) {
   return <button className={`button ${variant} ${className}`} {...props} disabled={props.disabled || loading}>{(icon || loading) && <Icon name={loading ? 'loader' : icon} className={loading ? 'spin' : ''} />}{children}</button>;
 }
@@ -41,17 +42,17 @@ export function Modal({ title, children, onClose, wide = false }) {
     dialog.addEventListener('cancel', cancel);
     return () => { dialog.removeEventListener('cancel', cancel); previousFocus.current?.focus(); };
   }, []);
-  return <dialog ref={ref} className={`dialog ${wide ? 'wide' : ''}`} onClick={event => { if (event.target === event.currentTarget) { const r = event.currentTarget.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) onClose(); } }}><header><h2>{title}</h2><IconButton icon="x" label="Schließen" onClick={onClose} /></header>{children}</dialog>;
+  return <dialog ref={ref} className={`dialog ${wide ? 'wide' : ''}`} onClick={event => { if (event.target === event.currentTarget) { const r = event.currentTarget.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) onClose(); } }}><header><h2>{title}</h2><IconButton icon="x" label={tr('Schließen')} onClick={onClose} /></header>{children}</dialog>;
 }
 export function SettingsFields({ value, onChange }) {
   return <div className="form-stack">
-    <label>Lernrichtung<select value={value.direction} onChange={event => onChange({ ...value, direction: event.target.value })}><option value="front">Vorderseite → Rückseite</option><option value="back">Rückseite → Vorderseite</option><option value="random">Beide Richtungen gemischt</option></select><small>Zum Beispiel: Französisch auf der Vorderseite, Deutsch auf der Rückseite.</small></label>
-    <label>Karten im Vokabeltest<input type="number" min="1" max="5000" value={value.testCount} onChange={event => onChange({ ...value, testCount: Number(event.target.value) })} /></label>
-    <label className="check-label"><input type="checkbox" checked={value.caseSensitive} onChange={event => onChange({ ...value, caseSensitive: event.target.checked })} /><span>Groß- und Kleinschreibung beachten</span></label>
-    <p className="form-note"><Icon name="shuffle" size={17} /> Karten werden immer gemischt. Kommas, Punkte, Semikolons und zusätzliche Leerzeichen beeinflussen die Bewertung nicht.</p>
+    <label>{tr('Lernrichtung')}<select value={value.direction} onChange={event => onChange({ ...value, direction: event.target.value })}><option value="front">{tr('Vorderseite → Rückseite')}</option><option value="back">{tr('Rückseite → Vorderseite')}</option><option value="random">{tr('Beide Richtungen gemischt')}</option></select><small>{tr('Zum Beispiel: Französisch auf der Vorderseite, Deutsch auf der Rückseite.')}</small></label>
+    <label>{tr('Karten im Vokabeltest')}<input type="number" min="1" max="5000" value={value.testCount} onChange={event => onChange({ ...value, testCount: Number(event.target.value) })} /></label>
+    <label className="check-label"><input type="checkbox" checked={value.caseSensitive} onChange={event => onChange({ ...value, caseSensitive: event.target.checked })} /><span>{tr('Groß- und Kleinschreibung beachten')}</span></label>
+    <p className="form-note"><Icon name="shuffle" size={17} /> {tr('Karten werden immer gemischt. Kommas, Punkte, Semikolons und zusätzliche Leerzeichen beeinflussen die Bewertung nicht.')}</p>
   </div>;
 }
 export function ModeButtons({ onStart, sessions = [], compact = false }) {
-  return <div className={`mode-grid ${compact ? 'compact' : ''}`}>{modes.map(mode => <button key={mode.id} className={`mode-button mode-${mode.id}`} onClick={() => onStart(mode.id)}><span className="mode-icon"><Icon name={mode.icon} size={23} /></span><span><strong>{mode.label}</strong>{sessions.some(session => session.state.mode === mode.id) && <small>Fortsetzen</small>}</span><Icon name="chevron" size={17} /></button>)}</div>;
+  return <div className={`mode-grid ${compact ? 'compact' : ''}`}>{modes.map(mode => <button key={mode.id} className={`mode-button mode-${mode.id}`} onClick={() => onStart(mode.id)}><span className="mode-icon"><Icon name={mode.icon} size={23} /></span><span><strong>{mode.label}</strong>{sessions.some(session => session.state.mode === mode.id) && <small>{tr('Fortsetzen')}</small>}</span><Icon name="chevron" size={17} /></button>)}</div>;
 }
 export function Notice({ children, error = false }) { return <div className={`notice ${error ? 'error' : ''}`} role={error ? 'alert' : 'status'}><Icon name={error ? 'offline' : 'saved'} size={18} /><span>{children}</span></div>; }

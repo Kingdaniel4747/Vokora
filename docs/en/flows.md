@@ -1,6 +1,6 @@
 # Build Flows from folders, decks and cards
 
-Vokora 0.2.2 · English
+Vokora 0.3.0 · English
 
 Mixed sources, independent copies and optional scheduled refresh.
 

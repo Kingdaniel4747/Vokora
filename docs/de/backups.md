@@ -1,6 +1,6 @@
 # Vokabelbackups und Admin-Wiederherstellung
 
-Vokora 0.2.2 · Deutsch
+Vokora 0.3.0 · Deutsch
 
 Zeitpläne, Aufbewahrung, vollständige Datenordner-Sicherung und gezielte Wiederherstellung.
 

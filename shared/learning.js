@@ -1,3 +1,4 @@
+import { parseDelimited } from './import-text.js';
 export const MODES = ['cards', 'write', 'choice', 'test'];
 export const DEFAULT_SETTINGS = { direction: 'front', caseSensitive: false, testCount: 20 };
 
@@ -21,18 +22,29 @@ export function shuffle(items, random = Math.random) {
 }
 
 export function parseImport(text) {
+  const source = text.trim();
+  if (!source) throw new Error('Es wird mindestens eine Karte benötigt.');
+  // JSON (Vokora export, chat prompt) starts with an object or a code fence; anything else is delimited text.
+  const cards = /^(```|\{|\[)/.test(source) ? parseJsonCards(source) : parseDelimited(source);
+  if (!cards.length) throw new Error('Es wird mindestens eine Karte benötigt.');
+  if (cards.length > 5000) throw new Error('Bitte höchstens 5.000 Karten auf einmal importieren.');
+  return cards.map((card, index) => {
+    const label = card.line ? `Zeile ${card.line}` : `Karte ${index + 1}`;
+    if (!card.front || !card.back) throw new Error(`${label}: Vorderseite und Rückseite müssen ausgefüllte Texte sein.`);
+    if (card.front.length > 2000 || card.back.length > 2000) throw new Error(`${label}: Eine Seite darf höchstens 2.000 Zeichen enthalten.`);
+    return { front: card.front, back: card.back };
+  });
+}
+
+function parseJsonCards(source) {
   let value;
-  try { value = JSON.parse(text.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')); }
+  try { value = JSON.parse(source.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')); }
   catch { throw new Error('Das Format ist kein gültiges JSON. Kopiere den vollständigen Codeblock aus dem Chat.'); }
   if (!value || !Array.isArray(value.cards) || !value.cards.length) throw new Error('Es wird eine Liste „cards“ mit mindestens einer Karte benötigt.');
-  if (value.cards.length > 5000) throw new Error('Bitte höchstens 5.000 Karten auf einmal importieren.');
-  return value.cards.map((card, index) => {
-    if (!card || typeof card.front !== 'string' || typeof card.back !== 'string' || !card.front.trim() || !card.back.trim()) {
-      throw new Error(`Karte ${index + 1}: Vorderseite und Rückseite müssen ausgefüllte Texte sein.`);
-    }
-    if (card.front.length > 2000 || card.back.length > 2000) throw new Error(`Karte ${index + 1}: Eine Seite darf höchstens 2.000 Zeichen enthalten.`);
-    return { front: card.front.trim(), back: card.back.trim() };
-  });
+  return value.cards.map(card => ({
+    front: typeof card?.front === 'string' ? card.front.trim() : '',
+    back: typeof card?.back === 'string' ? card.back.trim() : '',
+  }));
 }
 
 export function createSession(cards, mode, settings, source, random = Math.random) {

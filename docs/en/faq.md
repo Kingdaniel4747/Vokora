@@ -1,6 +1,6 @@
 # Vokora, Quizlet, Anki and self-hosting FAQ
 
-Vokora 0.2.2 · English
+Vokora 0.3.0 · English
 
 Cost, license, language, platforms, data ownership and current limits.
 
@@ -18,7 +18,7 @@ No long-term SRS algorithm. Missed cards repeat within the current session. Ther
 
 ## Which languages are supported?
 
-The app interface is currently German. Card text supports other languages and Unicode. This project website and documentation are in German and English; that does not mean the app interface is translated.
+The app is available in English and German; switch it under Settings → Appearance. Without a choice it follows the browser language. Card text supports any language and Unicode. The website and documentation are in English and German too.
 
 ## Is there a public demo or account service?
 
@@ -34,7 +34,7 @@ On your server in SQLite and, after preparation, in the account’s browser stor
 
 ## Can I import media or Anki files?
 
-Current cards are text-only, with JSON and ZIP exchange. Media cards, direct .apkg import, Quizlet sync and CSV import are not implemented.
+Yes, as text: Quizlet exports, Anki plain text, CSV/TSV and Anki packages (.apkg). From .apkg files Vokora takes the first two text fields of each note. Images, audio, cloze notes and Anki review history are not imported; there are no media cards and no Quizlet sync.
 
 ## How can I help?
 

@@ -1,6 +1,6 @@
 # Flows aus Ordnern, Kartensätzen und Einzelkarten
 
-Vokora 0.2.2 · Deutsch
+Vokora 0.3.0 · Deutsch
 
 Gemischte Lernquellen, unabhängige Kartenkopien und optionale automatische Erneuerung.
 

@@ -1,6 +1,6 @@
 # Sammlung anlegen und Vokabeln lernen
 
-Vokora 0.2.2 · Deutsch
+Vokora 0.3.0 · Deutsch
 
 Ordner, Kartensätze, vier Lernmodi, Bewertung und fortsetzbare Lernrunden.
 

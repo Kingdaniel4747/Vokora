@@ -1,6 +1,6 @@
 # Offline learning, synchronisation and PWA installation
 
-Vokora 0.2.2 · English
+Vokora 0.3.0 · English
 
 Preparation, supported offline actions, conflict handling and storage limits.
 
