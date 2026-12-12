@@ -27,6 +27,15 @@ export const api = (path,options) => offlineSupported ? serial(()=>client.call(p
 export const synchronize = () => offlineSupported ? serial(()=>client.synchronize()) : Promise.resolve();
 export const resolveSync = choice => serial(()=>client.resolve(choice));
 
+// Anki packages are read on the server (SQLite inside the ZIP); this needs a connection.
+export async function readAnkiFile(file) {
+  let response;
+  try { response = await fetch('/api/import/anki', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/octet-stream', 'X-Vokora-API': '1' }, body: file }); }
+  catch { throw new Error('Anki-Dateien werden auf dem Server gelesen. Bitte mit Verbindung erneut versuchen.'); }
+  const value = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(value.error || 'Die Anfrage ist fehlgeschlagen.');
+  return value;
+}
 export const uid = () => crypto.randomUUID?.() || ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(Number(c)^crypto.getRandomValues(new Uint8Array(1))[0]&15>>Number(c)/4).toString(16));
 export const go = path => { window.location.hash = path; };
 export function download(name, value) {
