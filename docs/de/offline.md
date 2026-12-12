@@ -1,6 +1,6 @@
 # Offline lernen, synchronisieren und die PWA installieren
 
-Vokora 0.2.2 · Deutsch
+Vokora 0.3.0 · Deutsch
 
 Was ohne Internet funktioniert, wie Vorbereitung läuft und wie Konflikte behandelt werden.
 

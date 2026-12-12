@@ -2,7 +2,7 @@
 
 ## Zweck und Sprache
 
-Projektseite auf GitHub Pages: https://kingdaniel4747.github.io/Vokora/. Deutsche Startseite, vollständige englische Fassung unter /en/. Keine gehostete Lerninstanz oder öffentliche Registrierung. App-Oberfläche bleibt Deutsch. Positionierung: kostenlose, MIT-lizenzierte, selbst gehostete Alternative für Quizlet-/Anki-Suchende; keine vollständige Funktionsgleichheit, direkte Dateikompatibilität oder Überlegenheitsbehauptung. Native Apps nur als Zukunftsidee ohne Termin darstellen.
+Projektseite auf GitHub Pages: https://kingdaniel4747.github.io/Vokora/. Deutsche Startseite, vollständige englische Fassung unter /en/. Keine gehostete Lerninstanz oder öffentliche Registrierung. App-Oberfläche gibt es auf Deutsch und Englisch. Positionierung: kostenlose, MIT-lizenzierte, selbst gehostete Alternative für Quizlet-/Anki-Suchende; keine vollständige Funktionsgleichheit, direkte Dateikompatibilität oder Überlegenheitsbehauptung. Native Apps nur als Zukunftsidee ohne Termin darstellen.
 
 ## Quellen und Darstellung
 

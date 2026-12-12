@@ -1,6 +1,6 @@
 # Create a collection and learn vocabulary
 
-Vokora 0.2.2 · English
+Vokora 0.3.0 · English
 
 Folders, decks, four study modes, progress and resumable rounds.
 

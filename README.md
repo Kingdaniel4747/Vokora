@@ -4,7 +4,7 @@
 
 <p align="center"><b>Deine Wörter. Dein Tempo.</b><br>Eine freie Alternative zu Quizlet und Anki für alle, die Vokabeln üben und ihre Sammlung selbst verwalten möchten. Ohne Abo, Streaks oder Lernpflichten.</p>
 
-<p align="center"><img src="website/assets/version-de.svg" alt="v0.2.2"> <img src="website/assets/license-de.svg" alt="MIT"> <img src="website/assets/status-de.svg" alt="Work in progress"> <img src="website/assets/language-de.svg" alt="App: Deutsch"> <img src="website/assets/stack-de.svg" alt="JavaScript · React"> <img src="website/assets/hosting-de.svg" alt="Docker · amd64 / arm64"><br><a href="https://github.com/Kingdaniel4747/Vokora/actions/workflows/docker-image.yml"><img src="https://github.com/Kingdaniel4747/Vokora/actions/workflows/docker-image.yml/badge.svg" alt="Docker checks and publication"></a></p>
+<p align="center"><img src="website/assets/version-de.svg" alt="v0.3.0"> <img src="website/assets/license-de.svg" alt="MIT"> <img src="website/assets/status-de.svg" alt="Work in progress"> <img src="website/assets/language-de.svg" alt="App: Deutsch · English"> <img src="website/assets/stack-de.svg" alt="JavaScript · React"> <img src="website/assets/hosting-de.svg" alt="Docker · amd64 / arm64"><br><a href="https://github.com/Kingdaniel4747/Vokora/actions/workflows/docker-image.yml"><img src="https://github.com/Kingdaniel4747/Vokora/actions/workflows/docker-image.yml/badge.svg" alt="Docker checks and publication"></a></p>
 
 <p align="center"><a href="https://kingdaniel4747.github.io/Vokora/"><b>Webseite</b></a> · <a href="https://kingdaniel4747.github.io/Vokora/guide/install/">Selbst hosten</a> · <a href="https://kingdaniel4747.github.io/Vokora/guide/learn/">Anleitung</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="README.en.md">English</a></p>
 
@@ -15,7 +15,7 @@
 ## Funktionen
 
 - **Vier Lernmodi.** Karteikarten, Schreiben, Multiple Choice und schriftliche Tests. Falsche Karten kommen in Lernrunden wieder.
-- **Deine Ordnung.** Verschachtelte Ordner, Kartensätze und private Konten. Import und Export halten deine Texte beweglich.
+- **Deine Ordnung.** Verschachtelte Ordner, Kartensätze und private Konten. Bring deine Vokabeln aus Quizlet, Anki (.apkg) oder einer Tabelle mit.
 - **Flexible Flows.** Stelle Lernrunden aus mehreren Quellen zusammen. Mit unabhängigen Kartenkopien und optionaler Erneuerung.
 - **Vorbereitet offline.** Lerne unterwegs mit zuvor geladenen Inhalten und synchronisiere später mit deinem Server.
 - **Sicherungen.** Automatische Vokabelbackups und Admin-Wiederherstellung mit Vorschau.
@@ -23,7 +23,7 @@
 
 ## Design und Sprache
 
-Outfit und Open Sans, blau getönte helle und dunkle Flächen, eine reduzierte mobile Lernansicht. Die App-Oberfläche ist derzeit Deutsch; Kartentexte unterstützen andere Sprachen. Webseite und Anleitung gibt es auf Deutsch und Englisch.
+Outfit und Open Sans, blau getönte helle und dunkle Flächen, eine reduzierte mobile Lernansicht. Die App gibt es auf Deutsch und Englisch, umschaltbar in den Einstellungen; Kartentexte unterstützen jede Sprache. Webseite und Anleitung gibt es ebenfalls auf Deutsch und Englisch.
 
 | Sammlung und Editor | Mobiles Lernen |
 | --- | --- |
@@ -74,9 +74,9 @@ Für KI-Assistenten und Textwerkzeuge: [llms.txt](https://kingdaniel4747.github.
 
 ## Aktueller Stand und Grenzen
 
-Version **0.2.2** · MIT · Work in progress.
+Version **0.3.0** · MIT · Work in progress.
 
-Vokora ist eine unabhängige Quizlet-/Anki-Alternative für einfaches Self-Hosting. Kein langfristiger SRS-Algorithmus, keine integrierte KI, keine Medienkarten, kein direkter .apkg-/Quizlet-/CSV-Import und keine native App. Vorbereitetes Offline-Lernen ist implementiert; vollständige reale Android-/iPhone-Abnahme steht noch aus. Native Apps sind eine Zukunftsidee ohne Termin.
+Vokora ist eine unabhängige Quizlet-/Anki-Alternative für einfaches Self-Hosting. Kein langfristiger SRS-Algorithmus, keine integrierte KI, keine Medienkarten und keine native App. Quizlet-, Anki- und CSV-Import übernehmen nur Texte. Vorbereitetes Offline-Lernen ist implementiert; vollständige reale Android-/iPhone-Abnahme steht noch aus. Native Apps sind eine Zukunftsidee ohne Termin.
 
 ## Mitmachen
 

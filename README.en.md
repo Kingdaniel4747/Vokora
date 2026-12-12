@@ -4,7 +4,7 @@
 
 <p align="center"><b>Your words. Your pace.</b><br>A free alternative to Quizlet and Anki for people who want to practise vocabulary and manage their own collection. No subscription, streaks or daily obligations.</p>
 
-<p align="center"><img src="website/assets/version-en.svg" alt="v0.2.2"> <img src="website/assets/license-en.svg" alt="MIT"> <img src="website/assets/status-en.svg" alt="Work in progress"> <img src="website/assets/language-en.svg" alt="App: German"> <img src="website/assets/stack-en.svg" alt="JavaScript · React"> <img src="website/assets/hosting-en.svg" alt="Docker · amd64 / arm64"><br><a href="https://github.com/Kingdaniel4747/Vokora/actions/workflows/docker-image.yml"><img src="https://github.com/Kingdaniel4747/Vokora/actions/workflows/docker-image.yml/badge.svg" alt="Docker checks and publication"></a></p>
+<p align="center"><img src="website/assets/version-en.svg" alt="v0.3.0"> <img src="website/assets/license-en.svg" alt="MIT"> <img src="website/assets/status-en.svg" alt="Work in progress"> <img src="website/assets/language-en.svg" alt="App: English · Deutsch"> <img src="website/assets/stack-en.svg" alt="JavaScript · React"> <img src="website/assets/hosting-en.svg" alt="Docker · amd64 / arm64"><br><a href="https://github.com/Kingdaniel4747/Vokora/actions/workflows/docker-image.yml"><img src="https://github.com/Kingdaniel4747/Vokora/actions/workflows/docker-image.yml/badge.svg" alt="Docker checks and publication"></a></p>
 
 <p align="center"><a href="https://kingdaniel4747.github.io/Vokora/en/"><b>Website</b></a> · <a href="https://kingdaniel4747.github.io/Vokora/en/guide/install/">Self-host Vokora</a> · <a href="https://kingdaniel4747.github.io/Vokora/en/guide/learn/">Documentation</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="README.md">Deutsch</a></p>
 
@@ -15,7 +15,7 @@
 ## Features
 
 - **Four study modes.** Flashcards, writing practice, multiple choice and written tests. Missed cards return during study rounds.
-- **Your own structure.** Nested folders, decks and private accounts. Import and export keep your text portable.
+- **Your own structure.** Nested folders, decks and private accounts. Bring your vocabulary from Quizlet, Anki (.apkg) or a spreadsheet.
 - **Flexible Flows.** Combine folders, decks and individual cards into independent study copies, optionally refreshed on a schedule.
 - **Prepared offline study.** Study previously loaded content away from your server and synchronise when you reconnect.
 - **Vocabulary backups.** Scheduled backups and an admin restore preview, separate from full server backups.
@@ -23,7 +23,7 @@
 
 ## Design and language
 
-Outfit and Open Sans, lightly tinted light and dark surfaces, and focused mobile study. The app interface is currently German; card text supports other languages. The website and guides are available in German and English.
+Outfit and Open Sans, lightly tinted light and dark surfaces, and focused mobile study. The app is available in English and German, switchable in Settings; card text supports any language. The website and guides are available in English and German too.
 
 | Collection and editor | Mobile study |
 | --- | --- |
@@ -74,9 +74,9 @@ For AI assistants and text tools: [llms.txt](https://kingdaniel4747.github.io/Vo
 
 ## Status and limits
 
-Version **0.2.2** · MIT · Work in progress.
+Version **0.3.0** · MIT · Work in progress.
 
-Vokora is an independent Quizlet/Anki alternative for simple self-hosting. It has no long-term SRS, integrated AI, media cards, direct .apkg/Quizlet/CSV import or native app. Prepared offline study is implemented; full physical Android/iPhone qualification is still pending. Native apps are a future direction without a release date.
+Vokora is an independent Quizlet/Anki alternative for simple self-hosting. It has no long-term SRS, integrated AI, media cards or native app. Quizlet, Anki and CSV imports bring text only. Prepared offline study is implemented; full physical Android/iPhone qualification is still pending. Native apps are a future direction without a release date.
 
 ## Contributing
 

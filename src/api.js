@@ -1,5 +1,6 @@
 import { createOfflineClient } from './offline-client';
 import { offlineStore } from './offline-store';
+import { getLanguage } from './i18n';
 const offlineSupported = window.isSecureContext && Boolean(navigator.locks) && Boolean(window.indexedDB);
 let syncStatus = {offline:!navigator.onLine,pending:0,prepared:false,conflict:null,supported:offlineSupported};
 export const getSyncStatus = () => syncStatus;
@@ -45,6 +46,10 @@ export function download(name, value) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export const IMPORT_PROMPT = `Lies die Vokabeln auf dem beigefügten Bild sorgfältig ab. Erstelle eine Karte je Eintrag. Übernimm alle Bedeutungen vollständig und erfinde keine Ergänzungen. Gib ausschließlich einen kopierbaren JSON-Codeblock in diesem Format aus:
+const IMPORT_PROMPT_DE = `Lies die Vokabeln auf dem beigefügten Bild sorgfältig ab. Erstelle eine Karte je Eintrag. Übernimm alle Bedeutungen vollständig und erfinde keine Ergänzungen. Gib ausschließlich einen kopierbaren JSON-Codeblock in diesem Format aus:
 {"cards":[{"front":"französischer Begriff","back":"vollständige deutsche Übersetzung"}]}
 Beide Seiten sind vollständige Texte. Kommas und mehrere Wörter gehören zum Text. Escape Anführungszeichen und Zeilenumbrüche nach JSON-Regeln. Wenn ein Eintrag unleserlich ist, verwende an dieser Stelle den sichtbaren Marker [UNLESERLICH], statt etwas zu erraten. Keine zusätzlichen Felder oder Erklärungen.`;
+const IMPORT_PROMPT_EN = `Carefully read the vocabulary in the attached image. Create one card per entry. Keep every meaning complete and do not invent additions. Output only a copyable JSON code block in this format:
+{"cards":[{"front":"term in the language you are learning","back":"complete translation"}]}
+Both sides are complete texts. Commas and multiple words belong to the text. Escape quotation marks and line breaks according to JSON rules. If an entry is illegible, use the visible marker [ILLEGIBLE] in that place instead of guessing. No additional fields or explanations.`;
+export const IMPORT_PROMPT = getLanguage() === 'de' ? IMPORT_PROMPT_DE : IMPORT_PROMPT_EN;

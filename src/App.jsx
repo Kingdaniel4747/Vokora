@@ -8,6 +8,7 @@ import { Settings } from './Settings';
 import { Brand, Button, Icon, IconButton } from './ui';
 import { Header, CreateDialog } from './Header';
 import { OfflineStatus } from './OfflineStatus';
+import { tr } from './i18n';
 
 export function App() {
   const [boot, setBoot] = useState(null), [fatal, setFatal] = useState('');
@@ -70,10 +71,10 @@ export function App() {
       setBoot(current => ({ ...current, user: null })); setCollection(null); setSessions([]); setFlows([]); setQuery(''); setCreation(null); go('/');
     } catch (error) { notify(error.message, true); }
   }
-  if (fatal) return <div className="page-loading"><Brand /><p role="alert">{fatal}</p><Button onClick={() => location.reload()}>Erneut versuchen</Button></div>;
+  if (fatal) return <div className="page-loading"><Brand /><p role="alert">{fatal}</p><Button onClick={() => location.reload()}>{tr('Erneut versuchen')}</Button></div>;
   if (!boot) return <div className="page-loading"><Brand /><Icon name="loader" className="spin" /></div>;
   if (!boot.user) return <Auth setup={boot.setupRequired} onLogin={user => { setBoot({ setupRequired: false, user }); go('/'); }} />;
-  if (!collection) return <div className="page-loading"><Brand /><p>Deine Sammlung wird geladen …</p><Button onClick={refresh}>Erneut laden</Button></div>;
+  if (!collection) return <div className="page-loading"><Brand /><p>{tr('Deine Sammlung wird geladen …')}</p><Button onClick={refresh}>{tr('Erneut laden')}</Button></div>;
   const segments = route.split('/').filter(Boolean), section = segments[0];
   const deck = section === 'deck' ? collection.decks.find(item => item.id === segments[1]) : null;
   const common = { user: boot.user, flows, collection, saveCollection, sessions, refresh, notify, start };
@@ -84,11 +85,11 @@ export function App() {
       {section === 'study' ? <Study key={segments[1]} id={segments[1]} {...common} />
         : section === 'settings' ? <Settings {...common} theme={theme} setTheme={setTheme} onUserChange={user => { if (activeUser.current === user.id) setBoot(current => ({ ...current, user })); }} logout={logout} />
         : section === 'deck' && deck ? <Editor key={deck.id} deck={deck} importOpen={segments[2] === 'import'} {...common} />
-        : section === 'deck' ? <div className="empty-panel"><h1>Kartensatz nicht gefunden</h1><a href="#/library">Zur Sammlung</a></div>
+        : section === 'deck' ? <div className="empty-panel"><h1>{tr('Kartensatz nicht gefunden')}</h1><a href="#/library">{tr('Zur Sammlung')}</a></div>
         : <Library {...common} folderId={section === 'folder' ? segments[1] : null} home={!section} query={query} onCreate={onCreate} />}
     </main>
     {creation && <CreateDialog key={`${creation.kind}:${creation.parent}`} {...creation} {...common} onClose={() => setCreation(null)} />}
     <OfflineStatus key={boot.user.id} refresh={refresh} notify={notify} />
-    {toast && <div className={`toast ${toast.error ? 'error' : ''}`} role={toast.error ? 'alert' : 'status'}><Icon name={toast.error ? 'offline' : 'check'} size={20} /><span>{toast.message}</span><IconButton icon="x" label="Hinweis schließen" onClick={() => setToast(null)} /></div>}
+    {toast && <div className={`toast ${toast.error ? 'error' : ''}`} role={toast.error ? 'alert' : 'status'}><Icon name={toast.error ? 'offline' : 'check'} size={20} /><span>{tr(toast.message)}</span><IconButton icon="x" label={tr('Hinweis schließen')} onClick={() => setToast(null)} /></div>}
   </>;
 }

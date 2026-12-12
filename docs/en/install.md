@@ -1,6 +1,6 @@
 # Install and update Vokora with Docker
 
-Vokora 0.2.2 · English
+Vokora 0.3.0 · English
 
 Self-hosting, HTTPS, persistent storage and safe updates.
 
@@ -35,7 +35,7 @@ Choose persistent data and backup paths and an available port. Then start:
 docker compose up -d
 ```
 
-Open http://localhost:8080 locally or your server address. Create the first admin account on first launch. The admin creates additional private accounts in Settings. The application interface is currently German.
+Open http://localhost:8080 locally or your server address. Create the first admin account on first launch. The admin creates additional private accounts in Settings. The app is available in English and German; switch the language under Settings → Appearance.
 
 ## HTTPS and your own URL
 

@@ -1,6 +1,6 @@
 # Vokora mit Docker installieren und aktualisieren
 
-Vokora 0.2.2 · Deutsch
+Vokora 0.3.0 · Deutsch
 
 Installation auf dem eigenen Server, HTTPS, Datenordner und sichere Updates.
 
